@@ -6,6 +6,7 @@
 // (5) Cassetto magazzino in basso popolato con le costruzioni riposte;
 // (6) Riposizionamento e salvataggio layout atomico;
 // (7) Screenshot da PC e telefono 390×844.
+// Il giardino dietro casa è spento (#414, VISIONE §2): queste prove lo riaccendono con ?giardino=1.
 import fs from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';
@@ -46,7 +47,7 @@ export default async function (ctx) {
     const post = async (p, b, tok = 'tokL') => { const r = await fetch(BASE + p, { method: 'POST', headers: hdr(tok), body: JSON.stringify(b ?? {}) }); return { status: r.status, body: await r.json() }; };
 
     const open = async (viewport, tok = 'tokL') => {
-      const pg = await ctx.B.openPage(ctx.browser, `${BASE}/?t=${tok}&test=1`, { viewport });
+      const pg = await ctx.B.openPage(ctx.browser, `${BASE}/?t=${tok}&test=1&giardino=1`, { viewport });
       pages.push(pg); ctx._pages.push(pg);
       await ctx.waitReady(pg.page, 30000);
       await ctx.waitState(pg.page, (s) => s.lot && s.lot.ready, 30000);

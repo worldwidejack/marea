@@ -15,6 +15,7 @@ import type { GameWorld } from './world.ts';
 import type { Renderer } from '../render/scene.ts';
 import { M, P, merged, painted } from '../render/island_parts.ts';
 import { registerStateProvider } from '../test/testapi.ts';
+import { FLAGS } from '../flags.ts';
 import { NASCOSTI_DENTRO, costruisciStanza, createInquadratura } from './interno.ts';
 import type { Pianta } from './interno.ts';
 import { creaPortale } from '../render/portale.ts';
@@ -22,10 +23,11 @@ import type { Portale } from '../render/portale.ts';
 
 const ST = BORGO.stanza, [, , C1] = ST.corridoio;
 const STANZE_MAX = PIANTE_MAX; // le stanze più grandi che la casa avrà mai: per capire in quale sei
-/** La pianta di una stanza a un livello di casa (#386): gli ampliamenti la ingrandiscono. Il piano terra tiene il corridoio e la porta in fondo; cantina e secondo piano no. */
+/** La pianta di una stanza a un livello di casa (#386): gli ampliamenti la ingrandiscono. Il piano terra tiene il corridoio (e la porta in fondo verso il giardino,
+ *  solo con ?giardino=1: il giardino è spento, #414); cantina e secondo piano no. */
 const piantaDi = (livello: number, id: StanzaId = 'terra'): Pianta => {
   const s = stanzeDi(livello).find((r) => r.id === id) ?? stanzeDi(livello)[0]!;
-  return id === 'terra' ? { pavimento: s.pavimento, corridoio: ST.corridoio, altezza: ST.altezza, retro: ST.retro[0] } : { pavimento: s.pavimento, corridoio: null, altezza: ST.altezza, retro: null };
+  return id === 'terra' ? { pavimento: s.pavimento, corridoio: ST.corridoio, altezza: ST.altezza, retro: FLAGS.giardino ? ST.retro[0] : null } : { pavimento: s.pavimento, corridoio: null, altezza: ST.altezza, retro: null };
 };
 /** Una scala (#386), in coordinate locali del lotto: una botola con la ringhiera che scende, o una rampa che sale, sulla cella della scala. */
 function scala(s: CasaScala, T: number): THREE.BufferGeometry[] {
@@ -87,7 +89,7 @@ export function createStanza(o: { world: GameWorld; renderer: Renderer; slots: r
   // il portale interdimensionale del giardino verso la stanza (#404), posizionato sopra al pontile
   const gx = ST.giardino[0] * T, gz = (ST.giardino[1] + 0.5) * T;
   const portaliGiardino = new THREE.Group(); portaliGiardino.name = 'passaggi_giardino';
-  for (const s of o.slots) {
+  for (const s of FLAGS.giardino ? o.slots : []) { // il giardino è spento (#414): il portale c'è solo con ?giardino=1
     const l = arch.lots.find((q) => q.slot === s); if (!l) continue;
     const ox = l.origin[0] * T, oz = l.origin[1] * T;
     portaliGiardino.add(creaPortale({ x: ox + gx, y: w.groundY(ox + gx, oz + gz), z: oz + gz, ry: 0 }));

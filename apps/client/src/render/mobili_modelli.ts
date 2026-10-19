@@ -4,6 +4,7 @@
 // Convenzione dei modelli (come tutti i glb di lib.py): 1 m = 1 unità, pivot a terra al CENTRO dell'ingombro (tutte le celle del mobile),
 // davanti −Z. Qui si gira di 180° perché in casa il mobile guarda verso +Z (la camera). Una cella è 2 m: 1 cella = 2×2 m, 2 celle = 4×2 m.
 import * as THREE from 'three';
+import { DECOR } from '@marea/content';
 import { createLoader } from './loader.ts';
 import type { Loader } from './loader.ts';
 import { parts } from '../rpg/dungeon_kit.ts';
@@ -17,7 +18,9 @@ export function modelloMobile(id: string): Promise<Part[] | null> {
   let p = cache.get(id);
   if (!p) {
     loaderP ??= createLoader({ base: '/assets/' }).then(async (l) => { await l.extend('manifest_mobili.json'); return l; });
-    p = loaderP.then((l) => parts(l, 'mob_' + id)).then((ps) => (ps ? ps.map((x) => ({ geo: x.geo.clone().rotateY(Math.PI), mat: x.mat })) : null)).catch(() => null);
+    // le decorazioni in casa (`decor:<id>`, #414) usano il modello del giardino (manifest.json principale, `DECOR.model`)
+    const nome = id.startsWith('decor:') ? DECOR.find((d) => 'decor:' + d.id === id)?.model ?? id : 'mob_' + id;
+    p = loaderP.then((l) => parts(l, nome)).then((ps) => (ps ? ps.map((x) => ({ geo: x.geo.clone().rotateY(Math.PI), mat: x.mat })) : null)).catch(() => null);
     cache.set(id, p);
   }
   return p;

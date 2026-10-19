@@ -4,6 +4,7 @@
 // In ogni posa: i rettangoli degli elementi fissi non si sovrappongono e stanno dentro lo schermo. Più la guida: si chiude con ×, resta
 // chiusa al ricaricamento, e chi aveva fatto i 4 passi vecchi (progresso numerico in localStorage) riparte dai passi nuovi, non da capo.
 // La guida non parte da sola (VISIONE §1): ogni ingresso nuovo controlla che sia spenta e la accende dalla riga delle Impostazioni.
+// Il giardino dietro casa è spento (#414, VISIONE §2): qui si riaccende con ?giardino=1 (cantiere, passi della guida sugli edifici), così si prova l'interfaccia più piena.
 import fs from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';
@@ -42,7 +43,7 @@ export default async function (ctx) {
     if (!up) throw new Error('wrangler dev non risponde:\n' + log.split('\n').slice(-20).join('\n'));
 
     const apri = async (tok, viewport) => {
-      const P = await ctx.B.openPage(ctx.browser, `${base}/?t=${tok}&test=1`, { viewport }); ctx._pages.push(P);
+      const P = await ctx.B.openPage(ctx.browser, `${base}/?t=${tok}&test=1&giardino=1`, { viewport }); ctx._pages.push(P);
       await ctx.waitReady(P.page, 30000);
       await ctx.waitState(P.page, (s) => s.lot && s.lot.ready === true && s.guida && s.mappa, 40000);
       return P;

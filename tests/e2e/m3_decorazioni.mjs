@@ -4,6 +4,7 @@
 // il server la sposta; (3) RUOTA gira di 90° (salvato); (4) RIVENDI con conferma: metà delle monete per difetto, la decorazione sparisce;
 // (5) API: niente sposta su cella occupata, niente id sconosciuti, isole degli altri senza scheda; (6) telefono 390×844: tocco sulla
 // decorazione, scheda e sagoma verde/rossa dentro lo schermo con bottoni ≥ 44 px, ANNULLA rimette com'era.
+// Il giardino dietro casa è spento (#414, VISIONE §2): queste prove lo riaccendono con ?giardino=1.
 import fs from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';
@@ -82,7 +83,7 @@ export default async function (ctx) {
     });
 
     const open = async (viewport) => {
-      const pg = await ctx.B.openPage(ctx.browser, `${BASE}/?t=tokL&test=1`, { viewport });
+      const pg = await ctx.B.openPage(ctx.browser, `${BASE}/?t=tokL&test=1&giardino=1`, { viewport });
       pages.push(pg); ctx._pages.push(pg);
       await ctx.waitReady(pg.page, 30000);
       await ctx.waitState(pg.page, (s) => s.lot && s.lot.ready && s.lot.decor.length === 2 && s.lot.decor.every((d) => d.model && d.at), 30000);

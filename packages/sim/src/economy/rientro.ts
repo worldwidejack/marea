@@ -1,6 +1,7 @@
 // «Mentre eri via» e libro degli ospiti (#86, GDD §2). Puro: l'ora la passa il chiamante (il DO del lotto, con l'ora del server).
 // - `rientra`: all'ingresso il server confronta l'ultima volta che il proprietario c'era (`visto`) con adesso; oltre RIENTRO.sogliaMinuti
-//   risponde con il riepilogo (depositi pieni, cantiere finito, chi ha firmato il libro, missioni nuove) e segna `visto = adesso`.
+//   risponde con il riepilogo (depositi pieni, cantiere finito, chi ha firmato il libro, missioni nuove) e segna `visto = adesso`. La prima volta
+//   dopo la conversione alle monete (#414) il riepilogo c'è sempre e dice quante monete sono arrivate dal cambio, una volta sola.
 // - `segnaVisto`: il «ci sono» del client mentre gioca (così l'assenza si misura da quando è uscito).
 // - `firmaLibro`: un amico firma il libro dell'isola (nome + emote), una volta al giorno UTC per isola; il libro tiene le ultime N firme.
 import { AVATAR, BUILDINGS, RIENTRO } from '@marea/content';
@@ -24,6 +25,8 @@ export type Riepilogo = {
   ospitiTot: number;
   /** Missioni nuove alla Bacheca del Porto (è cambiato il giorno UTC), 0 se sono le stesse di quando sei uscito. */
   missioniNuove: number;
+  /** Le monete del cambio dei salvataggi di prima (#414), solo la prima volta che si rientra dopo la conversione. */
+  cambio?: number;
 };
 
 const sogliaMs = (): number => RIENTRO.sogliaMinuti * 60_000;
@@ -63,8 +66,12 @@ export function segnaVisto(lot: LotState, nowMs: number): LotState {
 export function rientra(lot0: LotState, nowMs: number): { lot: LotState; riepilogo: Riepilogo | null } {
   const lot = advance(lot0, nowMs);
   const since = lot0.visto;
-  const riepilogo = since !== undefined && nowMs - since >= sogliaMs() ? riepilogoAssenza(lot, since, nowMs) : null;
-  return { lot: segnaVisto(lot, nowMs), riepilogo };
+  let riepilogo = since !== undefined && nowMs - since >= sogliaMs() ? riepilogoAssenza(lot, since, nowMs) : null;
+  // il cambio alle monete (#414) si dice una volta, anche se mancavi da poco
+  const cambio = lot.cambio && !lot.cambio.detto ? lot.cambio : null;
+  if (!cambio) return { lot: segnaVisto(lot, nowMs), riepilogo };
+  riepilogo = { ...(riepilogo ?? riepilogoAssenza(lot, since ?? nowMs, nowMs)), cambio: cambio.monete };
+  return { lot: segnaVisto({ ...lot, version: lot.version + 1, cambio: { ...cambio, detto: true } }, nowMs), riepilogo };
 }
 
 /** `chi` ha già firmato oggi (giorno UTC di `nowMs`) il libro di questo lotto. */

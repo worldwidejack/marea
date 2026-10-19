@@ -2,8 +2,8 @@
 // lotto (game/lot.ts, anche per le case degli amici: sola lettura). La mesh sta nella stanza (la stanza nasconde i figli del lotto a nord
 // del muro in fondo, game/stanza.ts), le forme vengono da render/mobili.ts (chunk caricato al primo mobile).
 import * as THREE from 'three';
-import { BORGO, MOBILI } from '@marea/content';
-import { casaDi, livelloCasa, stanzaAt } from '@marea/sim';
+import { BORGO } from '@marea/content';
+import { casaDi, livelloCasa, mobile, stanzaAt } from '@marea/sim';
 import type { Rect } from '@marea/sim';
 import type { LotState, PlacedMobile } from '@marea/sim';
 import type { MobileDef } from '@marea/content';
@@ -43,7 +43,7 @@ export function createArrediVista(o: { group: THREE.Group; origin: readonly [num
     const p0 = new THREE.Vector3(ox + rx0 * T, o.groundY(ox + (rx0 + 1) * T, oz + (rz0 + 1) * T), oz + rz0 * T + 0.01);
     const parti: THREE.BufferGeometry[] = [], gm = new THREE.Group();
     for (const a of lista) {
-      const d = MOBILI.find((x) => x.id === a.mobile); if (!d) continue;
+      const d = mobile(a.mobile); if (!d) continue; // anche le decorazioni (`decor:<id>`, #414)
       const p = postoArredo(a, T, d.celle, stanzaAt(livello, a.cell)?.pavimento), ps = vivi.get(d.id);
       if (ps) { // ha il suo modello 3D (manifest_mobili.json): mesh a parte, con la texture dell'atlas
         const g = mm.gruppoModello(ps); g.position.set(ox + p.x - p0.x, 0, oz + p.z - p0.z); g.rotation.y = p.ry; gm.add(g);

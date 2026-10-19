@@ -1,9 +1,9 @@
-// Libro degli ospiti e «Mentre eri via» (#86, GDD §2), la parte nel bundle iniziale (piccola): un leggio col libro aperto vicino al molo
-// di ogni isola abitata (cella RIENTRO.libro di content), cartello LIBRO da vicino, bottone FIRMA sull'isola di un amico (LIBRO sulla tua)
+// Libro degli ospiti e «Mentre eri via» (#86, GDD §2), la parte nel bundle iniziale (piccola): un leggio col libro aperto sulla via davanti
+// alla porta di ogni casa abitata del Borgo (#414: il giardino è spento; con ?giardino=1 torna vicino al molo del giardino, cella RIENTRO.libro), cartello LIBRO da vicino, bottone FIRMA sull'isola di un amico (LIBRO sulla tua)
 // quando ci sei accanto a piedi (A / E / Spazio). Il pannello del libro e la cartolina «Mentre eri via» stanno in ui/rientro.ts,
 // scaricato con import() solo quando servono (tetto del JS iniziale, TECH §5). Firmare = POST /api/libro/firma: decide il server.
 import * as THREE from 'three';
-import { RIENTRO } from '@marea/content';
+import { BORGO, RIENTRO } from '@marea/content';
 import { firmatoOggi } from '@marea/sim';
 import type { Riepilogo } from '@marea/sim';
 import type { EmoteId } from '@marea/protocol';
@@ -18,6 +18,8 @@ import { pixIcon } from '../ui/icons.ts';
 import { createLabelLayer, LABEL_NEAR_M } from '../ui/sheet.ts';
 import type { RientroUi } from '../ui/rientro.ts';
 import { registerStateProvider, registerTestHook } from '../test/testapi.ts';
+import { FLAGS } from '../flags.ts';
+import { portaDi } from './borgo.ts';
 
 /** Un'isola abitata col suo libro: `view` dà il LotState (firme comprese), `mine` = la tua. */
 export type LibroIsola = { slot: number; owner: string; ownerName: string; mine: boolean; view: LotView };
@@ -71,12 +73,20 @@ export function createLibri(o: LibriOpts): Libri {
   const arch = o.world.archipelago, cfg = RIENTRO.libro;
   const layer = createLabelLayer(o.root);
   const geos: THREE.BufferGeometry[] = [];
+  /** Dove sta il leggio e da che parte si legge (versore verso chi legge): sulla via davanti alla porta di casa, a FUORI m (oltre il raggio
+   *  della porta: A resta della porta finché ci sei davanti); col giardino acceso (?giardino=1) vicino al molo del giardino, come prima. */
+  const FUORI = 2.6;
+  const postoLibro = (slot: number): { x: number; z: number; dx: number; dz: number } => {
+    const c = BORGO.case[slot], porta = portaDi(o.world, slot, FUORI);
+    if (!FLAGS.giardino && c && porta) { const dx = c.porta[0] - c.at[0], dz = c.porta[1] - c.at[1], n = Math.hypot(dx, dz) || 1; return { ...porta, dx: dx / n, dz: dz / n }; }
+    return { ...arch.lotCellToWorld(slot, cfg.lotto), dx: 0, dz: 1 };
+  };
   const libri = o.isole.map((is) => {
-    const w = arch.lotCellToWorld(is.slot, cfg.lotto), y = o.world.groundY(w.x, w.z);
-    geos.push(leggioGeometry().applyMatrix4(M(w.x, y, w.z, 0, 0, 0, 1.2, 1.2, 1.2)));
-    const label = layer.add(() => { if (dist(w.x, w.z) < cfg.raggio * 2.5) void open(lib); else o.hud.toast(`Libro degli ospiti${is.mine ? '' : ' di ' + is.ownerName}: vicino al molo`, 2200); });
+    const w = postoLibro(is.slot), y = o.world.groundY(w.x, w.z);
+    geos.push(leggioGeometry().applyMatrix4(M(w.x, y, w.z, 0, Math.atan2(w.dx, w.dz), 0, 1.2, 1.2, 1.2)));
+    const label = layer.add(() => { if (dist(w.x, w.z) < cfg.raggio * 2.5) void open(lib); else o.hud.toast(`Libro degli ospiti${is.mine ? '' : ' di ' + is.ownerName}: ${FLAGS.giardino ? 'vicino al molo' : 'davanti alla porta di casa, nel Borgo'}`, 2200); });
     label.set('bubble', [pixIcon('libro', 16), el('span', '', 'LIBRO')], 'libro'); label.el.classList.add('libro'); label.el.dataset['libro'] = is.owner;
-    const lib = { is, x: w.x, z: w.z + 0.9, px: w.x, pz: w.z, y, label }; // x, z = dove sta chi legge (davanti al leggio, verso il molo)
+    const lib = { is, x: w.x + w.dx * 0.9, z: w.z + w.dz * 0.9, px: w.x, pz: w.z, y, label }; // x, z = dove sta chi legge (davanti al leggio)
     return lib;
   });
   type Lib = (typeof libri)[number];
@@ -158,7 +168,7 @@ export function createLibri(o: LibriOpts): Libri {
     isBusy: () => !!ui?.isOpen(),
     close: () => ui?.close(),
     async cartolina(r, novita, raccogli) {
-      const vuota = r.depositi.legno + r.depositi.pietra + r.depositi.perle <= 0 && !r.cantiere && !r.ospitiTot && !r.missioniNuove && novita <= 0;
+      const vuota = r.depositi.legno + r.depositi.pietra + r.depositi.perle <= 0 && !r.cantiere && !r.ospitiTot && !r.missioniNuove && !r.cambio && novita <= 0;
       card = { riepilogo: r, novita, mostrata: false };
       if (vuota) return false;
       const u = await loadUi();

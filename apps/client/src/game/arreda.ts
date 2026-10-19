@@ -3,9 +3,9 @@
 // gira (quelli a terra). Quelli a parete vanno sul muro che guardi. Davanti a un mobile già posato A apre la sua scheda: SPOSTA, GIRA,
 // METTI VIA (torna nel magazzino); davanti al baule (il Forziere) anche APRI. Le regole sono quelle del server (economy/casa.ts).
 import * as THREE from 'three';
-import { BORGO, MOBILI } from '@marea/content';
+import { BORGO } from '@marea/content';
 import type { MobileDef } from '@marea/content';
-import { baule, casaDi, celleMobile, finitureScelte, inStanza, livelloCasa, possiedeFinitura, postoMobileError, stanzaAt, stanzaTerra } from '@marea/sim';
+import { baule, casaDi, celleMobile, finitureScelte, inStanza, livelloCasa, mobile, possiedeFinitura, postoMobileError, stanzaAt, stanzaTerra } from '@marea/sim';
 import type { LotState, Muro, PlacedMobile, PostoMobile } from '@marea/sim';
 import type { GameWorld } from './world.ts';
 import type { LotView } from './lot.ts';
@@ -65,7 +65,7 @@ export function createArreda(o: { world: GameWorld; root: HTMLElement; hud: Hud;
   let modo: Modo | null = null, aperto = false, busy = false, aWas = false, bWas = false, vicino: Vicino | null = null, target: PostoMobile | null = null, ok = false, prevKey = '';
   const lot = (): LotState | null => o.lotto?.state() ?? null;
   const mia = () => !!o.api && !!o.lotto && o.slot !== null && o.stanza.dentro() === o.slot && w.mode === 'walk';
-  const def = (id: string) => MOBILI.find((m) => m.id === id) ?? null;
+  const def = (id: string) => mobile(id); // mobili.json o decorazione (`decor:<id>`, #414)
   /** Il pavimento della stanza che contiene la cella (a quel livello di casa), o quello del piano terra. */
   const rettDi = (cell: readonly [number, number]) => { const l = livelloCasa(casaDi(lot())); return (stanzaAt(l, cell) ?? stanzaTerra(l)).pavimento; };
 

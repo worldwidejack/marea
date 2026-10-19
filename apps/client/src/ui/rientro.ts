@@ -129,6 +129,7 @@ export function createRientroUi(o: { root: HTMLElement; hud: Hud; now(): number;
       li.append(ic, tx); list.appendChild(li);
     };
     const dep = r.depositi.legno + r.depositi.pietra + r.depositi.perle;
+    if (r.cambio) riga('cambio', [resIcon('monete', 24)], el('b', '', `Una valuta sola: ${r.cambio} monete per te`), el('div', '', 'Legno, Pietra, Perle e gli edifici del giardino sono diventati monete. Quello che avevi comprato resta tuo.'));
     if (dep > 0) { const d = el('div'); d.append(...resSpans(r.depositi)); riga('depositi', [resIcon(r.depositi.legno > 0 ? 'legno' : r.depositi.pietra > 0 ? 'pietra' : 'perle', 24)], el('b', '', 'Nei depositi della tua isola'), d); }
     if (r.cantiere) {
       const nome = building(r.cantiere.building).nome + (r.cantiere.level > 1 ? ` L${r.cantiere.level}` : '');
@@ -143,7 +144,7 @@ export function createRientroUi(o: { root: HTMLElement; hud: Hud; now(): number;
         s.append(el('span', '', `${f.nome}: «${isEmote(f.emote) ? EMOTE_WORDS[f.emote] : '…'}»`), el('i', '', relTime(o.now() - f.quando)));
         fr.appendChild(s);
       }
-      riga('ospiti', [pixIcon('libro', 24)], el('b', '', `${testa} ${chi.length === 1 ? 'è passato' : 'sono passati'} sulla tua isola`), fr);
+      riga('ospiti', [pixIcon('libro', 24)], el('b', '', `${testa} ${chi.length === 1 ? 'è passato' : 'sono passati'} da te`), fr);
     }
     if (novita > 0) riga('novita', [pixIcon('parla', 24)], el('b', '', novita === 1 ? '1 novità nella campanella' : `${novita} novità nella campanella`));
     if (r.missioniNuove > 0) riga('missioni', [pixIcon('bacheca', 24)], el('b', '', `${r.missioniNuove} missioni nuove alla Bacheca del Porto`));

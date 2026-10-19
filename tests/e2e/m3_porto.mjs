@@ -1,6 +1,6 @@
 // Porto più ricco (#63-#65) sul server locale (wrangler dev, TEST_CLOCK:1). Luca vince monete con tre Regate (API, autopilot), poi nel
 // browser: (1) piazza con banco del Mercante, Bacheca e la Gente del Porto (avatar veri, giro, nomi); (2) E al banco apre il Mercante:
-// prova un cappello esclusivo sull'avatar, COMPRA, INDOSSA (salvato sul server), compra una decorazione esclusiva → posata sull'isola;
+// prova un cappello esclusivo sull'avatar, COMPRA, INDOSSA (salvato sul server), compra una decorazione esclusiva → nel magazzino di casa (#414);
 // senza monete l'avviso gentile (#4) senza chiamate; (3) la Bacheca mostra le 3 missioni del giorno uguali a quelle della sim, una compiuta
 // si RISCUOTE una volta sola (premio nel lotto); (4) PARLA con Gigi: battute di gente.json, AVANTI fino a CIAO; (5) telefono 390×844:
 // bottone, pannello, scheda delle battute; (6) draw call in piazza ≤ 100. Screenshot di tutto.
@@ -138,11 +138,14 @@ export default async function (ctx) {
       await ctx.shot(page, 'desktop_mercante_comprato');
     });
 
-    await ctx.test('Mercante: decorazione esclusiva comprata e posata sull’isola; senza monete avviso gentile senza chiamate', async () => {
+    await ctx.test('Mercante: decorazione esclusiva comprata, va nel magazzino di casa (#414); senza monete avviso gentile senza chiamate', async () => {
       await page.locator('#mzPortoPanel [data-tab="decor"]').click();
       const p0 = (await st()).lot.monete;
       await page.locator('#mzPortoPanel [data-item="ancora"] [data-act="compra"]').click();
-      await ctx.waitState(page, (s, want) => s.lot.monete === want && s.lot.decor.length === 1, 8000, p0 - ancora.monete);
+      await ctx.waitState(page, (s, want) => s.lot.monete === want, 8000, p0 - ancora.monete);
+      const dopo = (await get('/api/lot')).body;
+      assert(dopo.casa?.magazzino?.['decor:ancora'] === 1 && dopo.decor.length === 0, 'l’ancora non è nel magazzino di casa: ' + JSON.stringify({ casa: dopo.casa, decor: dopo.decor }));
+      assert(/magazzino di casa/.test(await page.locator('#mzPortoPanel').innerText()), 'il Mercante non dice dove è finita');
       await ctx.shot(page, 'desktop_mercante_decor');
       // un cappello che costa troppo: avviso gentile, niente richiesta
       await page.locator('#mzPortoPanel [data-tab="cappelli"]').click();
@@ -159,14 +162,7 @@ export default async function (ctx) {
       await page.keyboard.press('Escape');
       await ctx.waitState(page, (s) => s.porto.open === null, 3000);
       assert((await st()).wp2_avatar.look.cappello === KASA, 'dopo la chiusura il cappello indossato deve restare');
-      // a casa: la decorazione c'è, col segnaposto
-      await hook('goto', 'lotto:0'); await hook('setZoom', 1.2);
-      await ctx.waitState(page, (s) => s.lot.decor.length === 1 && !!s.lot.decor[0].model, 8000);
-      const d = (await st()).lot.decor[0];
-      assert(d.decor === 'ancora' && /segnaposto_ancora|prop_ancora/.test(d.model), 'decorazione: ' + JSON.stringify(d));
-      await sleep(800);
-      await ctx.shot(page, 'desktop_decor_isola');
-      await hook('goto', 'porto');
+      // la decorazione si posa in casa con ARREDA: lo prova m3_arredi (il giardino è spento, #414)
     });
 
     await ctx.test('Bacheca: le 3 missioni di oggi uguali alla sim; una compiuta si RISCUOTE una volta sola', async () => {

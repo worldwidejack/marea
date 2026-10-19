@@ -4,6 +4,7 @@
 // Sei ore dopo Bea rientra dal telefono: la cartolina «Mentre eri via» dice da quanto mancava, i depositi, il cantiere finito, che Marco
 // è passato; RACCOGLI TUTTO e le risorse salgono quanto i depositi. Nel feed di Bea la visita; al suo leggio il libro con la firma.
 // API: firma sul proprio libro 409, saluto sconosciuto 400, isola inesistente 404. Screenshot del telefono di libro, cartolina e feed.
+// Il giardino dietro casa è spento (#414, VISIONE §2): queste prove lo riaccendono con ?giardino=1.
 import fs from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';
@@ -75,7 +76,7 @@ export default async function (ctx) {
 
     // ---- Marco, un'ora dopo, sull'isola di Bea (telefono) ----
     await ctx.test('telefono, Marco: al leggio di Bea FIRMA → saluto → firma nel libro; la seconda nello stesso giorno 409', async () => {
-      const M = await openAt(ctx, `${B}/?t=tokM&test=1&rientro=1`, ctx.B.IPHONE, H), page = M.page;
+      const M = await openAt(ctx, `${B}/?t=tokM&test=1&rientro=1&giardino=1`, ctx.B.IPHONE, H), page = M.page;
       const st = () => ctx.getState(page), hook = (n, ...a) => page.evaluate(([n, a]) => window.__game.test[n](...a), [n, a]);
       await ctx.waitReady(page, 30000);
       await ctx.waitState(page, (s) => s['lot:bea'] && s['lot:bea'].ready && s.libro && s.libro.libri.length === 2, 20000);
@@ -113,7 +114,7 @@ export default async function (ctx) {
     // ---- Bea rientra dopo sei ore (telefono) ----
     const OFF = 6 * H;
     await ctx.test('telefono, Bea dopo 6 h: cartolina con assenza, depositi, cantiere, la firma di Marco; RACCOGLI TUTTO alza le risorse', async () => {
-      const P = await openAt(ctx, `${B}/?t=tokB&test=1&rientro=1`, ctx.B.IPHONE, OFF), page = P.page;
+      const P = await openAt(ctx, `${B}/?t=tokB&test=1&rientro=1&giardino=1`, ctx.B.IPHONE, OFF), page = P.page;
       const st = () => ctx.getState(page), hook = (n, ...a) => page.evaluate(([n, a]) => window.__game.test[n](...a), [n, a]);
       await ctx.waitReady(page, 30000);
       await ctx.waitState(page, (s) => s.lot && s.lot.ready, 20000);
@@ -183,6 +184,27 @@ export default async function (ctx) {
       assert(b.body.riepilogo === null, 'giocava fino a poco fa');
       const c = await bea(OFF + 3 * H, 'POST', '/api/rientro', {});
       assert(c.body.riepilogo && c.body.riepilogo.ospitiTot === 0, 'firme già viste non tornano: ' + JSON.stringify(c.body.riepilogo));
+    });
+
+    await ctx.test('telefono, Marco dopo il cambio alle monete (#414, giardino spento): la cartolina dice quante monete, una volta sola', async () => {
+      assert((await marco(OFF, 'POST', '/api/test/monete', { n: 1709, cambio: true })).status === 200, 'monete di prova col cambio');
+      const P = await openAt(ctx, `${B}/?t=tokM&test=1&rientro=1`, ctx.B.IPHONE, OFF + 10 * MIN), page = P.page;
+      const st = () => ctx.getState(page), hook = (n, ...a) => page.evaluate(([n, a]) => window.__game.test[n](...a), [n, a]);
+      await ctx.waitReady(page, 30000);
+      await ctx.waitState(page, (s) => s.lot && s.lot.ready, 20000);
+      await hook('rientroPronto');
+      await ctx.waitState(page, (s) => s.libro.cartolina && s.libro.cartolina.mostrata && s.libro.open === 'cartolina', 15000);
+      assert((await st()).libro.cartolina.riepilogo.cambio === 1709, 'riepilogo: ' + JSON.stringify((await st()).libro.cartolina.riepilogo));
+      const card = page.locator('#mzRientro'), txt = await card.innerText();
+      assert(/1709 monete per te/.test(txt) && /resta tuo/.test(txt), 'cartolina del cambio: ' + txt);
+      const box = await card.boundingBox();
+      assert(box && box.x >= 0 && box.x + box.width <= 390 && box.y >= 0 && box.y + box.height <= 844, 'cartolina fuori schermo: ' + JSON.stringify(box));
+      await sleep(400);
+      await ctx.shot(page, 'iphone_cartolina_cambio');
+      ctx.noErrors(P, 'Marco');
+      await P.close();
+      const di = await marco(OFF + 12 * MIN, 'POST', '/api/rientro', {});
+      assert(!di.body.riepilogo?.cambio, 'il cambio si dice una volta sola: ' + JSON.stringify(di.body.riepilogo));
     });
   } finally {
     if (dev) { try { process.kill(-dev.pid, 'SIGTERM'); } catch { /* già finito */ } await sleep(500); try { process.kill(-dev.pid, 'SIGKILL'); } catch { /* ok */ } }

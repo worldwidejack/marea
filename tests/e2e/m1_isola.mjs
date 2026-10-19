@@ -2,6 +2,7 @@
 // Pagina di prova apps/client/src/ui/lot_harness.html (costruita qui con vite): isola del template + LotView, senza world.ts.
 // Flusso: entra → barra risorse = partenza del balance → tap vero su uno slot → build mode → Segheria → timer → errore del server in italiano
 // → cantiere finito → deposito ≥ 1 → tap vero sull'edificio → raccogli (volo) → migliora → «ti mancano» → visita in sola lettura → link non valido.
+// Il giardino dietro casa è spento (#414, VISIONE §2): queste prove lo riaccendono con ?giardino=1.
 import fs from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';
@@ -72,7 +73,7 @@ export default async function (ctx) {
     ctx.log('wrangler dev pronto su ' + base);
     // orologio di prova del server (richiesta a M1-server): se c'è, si salta il tempo invece di aspettarlo
 
-    const P = await openPage(ctx.browser, `${base}/${htmlRel}?t=tokI&test=1`, ctx.B.IPHONE); pages.push(P);
+    const P = await openPage(ctx.browser, `${base}/${htmlRel}?t=tokI&test=1&giardino=1`, ctx.B.IPHONE); pages.push(P);
     const page = P.page;
     // orologio di prova (#9): wrangler con TEST_CLOCK:1, ogni richiesta della pagina porta X-Test-Now-Offset; skip(ms) lo sposta avanti
     let offset = 0;
@@ -225,7 +226,7 @@ export default async function (ctx) {
     });
 
     await ctx.test('visita in sola lettura: niente barra, niente azioni', async () => {
-      const V = await openPage(ctx.browser, `${base}/${htmlRel}?t=tokA&test=1&ro=isola`, ctx.B.IPHONE); pages.push(V);
+      const V = await openPage(ctx.browser, `${base}/${htmlRel}?t=tokA&test=1&ro=isola&giardino=1`, ctx.B.IPHONE); pages.push(V);
       await ctx.waitReady(V.page, 20000);
       await ctx.waitState(V.page, (s) => s['lot:isola'] && s['lot:isola'].ready, 10000);
       const s = (await ctx.getState(V.page))['lot:isola'];

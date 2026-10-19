@@ -1,15 +1,16 @@
-// Mercante del Porto (#63), corpo del pannello: cappelli (prova sul tuo avatar, COMPRA, INDOSSA) e decorazioni (COMPRA → posata
-// sulla tua isola, nella cella libera più vicina a casa) e colori esclusivi della barca (#107: prova sulla tua barca, COMPRA, poi SCAFO o
+// Mercante del Porto (#63), corpo del pannello: cappelli (prova sul tuo avatar, COMPRA, INDOSSA) e decorazioni (COMPRA → nel magazzino
+// di casa, si posano con ARREDA, #414; con ?giardino=1 posate sull'isola, nella cella libera più vicina a casa) e colori esclusivi della barca (#107: prova sulla tua barca, COMPRA, poi SCAFO o
 // VELA). Le esclusive del Mercante (avatar.json / decor.json `mercante: true`) in cima.
 // Tutto deciso dal server: monete (#414), posseduti, celle. Fa parte del chunk dei pannelli del Porto (ui/porto_ui.ts).
 import { AVATAR, DECOR } from '@marea/content';
-import { barcaDi, cellsOf, decorCellError, defaultTemplate, possiedeColore } from '@marea/sim';
+import { DECOR_ID, barcaDi, casaDi, cellsOf, decorCellError, defaultTemplate, possiedeColore } from '@marea/sim';
 import type { LotState } from '@marea/sim';
 import type { Look } from '@marea/protocol';
 import { ApiError, mancaText, moneteText } from '../net/api.ts';
 import type { PortoCtx } from '../game/porto.ts';
 import { el } from './style.ts';
 import { resIcon } from './icons.ts';
+import { FLAGS } from '../flags.ts';
 
 export type Tab = 'cappelli' | 'decor' | 'barca';
 export const TABS: readonly Tab[] = ['cappelli', 'decor', 'barca'];
@@ -115,13 +116,15 @@ export function mercanteBody(ctx: PortoCtx, st: MercanteState, redraw: () => voi
     }
   } else {
     for (const d of DECORS) {
-      const quante = lot?.decor.filter((x) => x.decor === d.id).length ?? 0;
+      // senza giardino (#414) le decorazioni stanno in casa: nel magazzino o posate con ARREDA
+      const quante = FLAGS.giardino ? lot?.decor.filter((x) => x.decor === d.id).length ?? 0 : (casaDi(lot).magazzino?.[DECOR_ID + d.id] ?? 0) + (casaDi(lot).arredi ?? []).filter((a) => a.mobile === DECOR_ID + d.id).length;
       const row = el('div', 'mz-pt-row'); row.dataset['item'] = d.id;
       const nm = el('div', 'nm');
-      nm.append(el('b', '', d.nome), el('small', d.mercante ? 'tag' : 'tag dim', [d.mercante ? 'ESCLUSIVA' : '', quante ? `ne hai ${quante}` : ''].filter(Boolean).join(' · ') || 'per la tua isola'));
+      nm.append(el('b', '', d.nome), el('small', d.mercante ? 'tag' : 'tag dim', [d.mercante ? 'ESCLUSIVA' : '', quante ? `ne hai ${quante}` : ''].filter(Boolean).join(' · ') || (FLAGS.giardino ? 'per la tua isola' : 'per la tua casa')));
       row.append(nm, price(d.monete), act('COMPRA', 'compra', '', !online, () => {
         if (monete !== null && monete < d.monete) { st.note = { id: d.id, text: moneteText(d.monete - monete), bad: true }; redraw(); return; }
         void busyRun(d.id, async () => {
+          if (!FLAGS.giardino) { const l = await ctx.api!.casa('decor', { id: d.id }); ctx.setLot(l); return `${d.nome}: è nel magazzino di casa. La posi con ARREDA`; }
           const cur = ctx.getLot(); const cell = cur ? cellaLibera(cur) : null;
           if (!cell) throw new ApiError(409, 'Sulla tua isola non c’è più posto per le decorazioni');
           const l = await ctx.api!.decor(d.id, cell, 0); ctx.setLot(l);

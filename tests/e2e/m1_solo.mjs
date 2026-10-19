@@ -3,6 +3,7 @@
 // l'autopilot, il server rigioca gli input e paga il premio della medaglia (balance.solo); la guida passa a «Costruisci col premio».
 // Senza ?sfide=1 niente Tavolo con posta: né al Porto né nel pannello Costruisci. API: play senza partita aperta 409, input rotti 400.
 // La guida non parte da sola (VISIONE §1): al primo ingresso è spenta, c'è solo il toast che la indica; Luca la accende dalle Impostazioni.
+// Il giardino dietro casa è spento (#414, VISIONE §2): queste prove lo riaccendono con ?giardino=1.
 import fs from 'node:fs';
 import net from 'node:net';
 import path from 'node:path';
@@ -49,7 +50,7 @@ export default async function (ctx) {
       assert(d.status === 400, `input rotti: ${d.status}`);
     });
 
-    const P = await ctx.B.openPage(ctx.browser, `${base}/?t=tokL&test=1`, { viewport: ctx.B.DESKTOP });
+    const P = await ctx.B.openPage(ctx.browser, `${base}/?t=tokL&test=1&giardino=1`, { viewport: ctx.B.DESKTOP });
     luca = P; ctx._pages.push(P);
     const page = P.page;
     await ctx.waitReady(page, 30000);
@@ -155,7 +156,7 @@ export default async function (ctx) {
       await ctx.waitReady(G.page, 30000);
       await ctx.waitState(G.page, (s) => s.lot && s.lot.ready === true && s.guida && s.arch, 15000);
       const s = await ctx.getState(G.page);
-      assert(s.arch.slot === 2 && s.guida.chiusa === true && s.guida.current === null && s.guida.total === 8, 'Giò: ' + JSON.stringify({ slot: s.arch.slot, guida: s.guida }));
+      assert(s.arch.slot === 2 && s.guida.chiusa === true && s.guida.current === null && s.guida.total === 6, 'Giò (senza giardino la guida non ha i passi degli edifici, #414): ' + JSON.stringify({ slot: s.arch.slot, guida: s.guida }));
       const tok = await G.page.evaluate(() => localStorage.getItem('marea:token'));
       const me = await (await fetch(base + '/api/me', { headers: { 'x-token': tok } })).json();
       assert(me.nome === 'Giò Bianchi' && /^gio-bianchi-[0-9a-f]{4}$/.test(me.id), 'persona: ' + JSON.stringify({ id: me.id, nome: me.nome }));

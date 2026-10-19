@@ -26,7 +26,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { AVATAR, BUILDINGS, DECOR } from '@marea/content';
 import { applyBuildingLayout, build, buyHat, collect, moveBuilding, moveDecor, newLot, placeDecor, placeStoredBuilding, rotateBuilding, rotateDecor, sellDecor, stowAllBuildings, stowBuilding, upgrade } from '@marea/sim/economy/actions.ts';
 import { compraColoreBarca } from '@marea/sim/economy/barca.ts';
-import { ampliaCasa, compraFinituraDelGiorno, compraMobileDelGiorno, posaMobile, ritiraMobile, ruotaBaule, ruotaMobile, scegliFinitura, spostaBaule, spostaMobile } from '@marea/sim/economy/casa.ts';
+import { ampliaCasa, compraDecorazione, compraFinituraDelGiorno, compraMobileDelGiorno, decorazioniInCasa, posaMobile, ritiraMobile, ruotaBaule, ruotaMobile, scegliFinitura, spostaBaule, spostaMobile } from '@marea/sim/economy/casa.ts';
 import type { PostoMobile } from '@marea/sim/economy/casa.ts';
 import { advance } from '@marea/sim/economy/advance.ts';
 import { convertiMonete } from '@marea/sim/economy/cambio.ts';
@@ -80,7 +80,7 @@ function isRelease(v: unknown): v is Release {
 function eventiAzione(act: string, prima: LotState, dopo: LotState): EventiMissione {
   if (act === 'collect') return eventiRaccolta(prima, dopo);
   if (act === 'build' || act === 'upgrade') return { cantiere: 1 };
-  if (act === 'decor' || act === 'hat' || act === 'barca' || act === 'casa_compra' || act === 'casa_finitura') return { mercante: 1 }; // anche il negozio dei mobili (#265)
+  if (act === 'decor' || act === 'hat' || act === 'barca' || act === 'casa_compra' || act === 'casa_decor' || act === 'casa_finitura') return { mercante: 1 }; // anche il negozio dei mobili (#265)
   return {};
 }
 /** Stato HTTP di un errore economico: richiesta rotta 400, cosa inesistente 404, il resto è un conflitto con lo stato (409). */
@@ -102,15 +102,16 @@ export class Lot extends DurableObject<Env> {
   private load(owner: string, now: number, nome?: string): LotState {
     const row = this.ctx.storage.sql.exec<{ json: string }>('SELECT json FROM stato WHERE k = 1').toArray()[0];
     if (!row) {
-      const lot = this.checkGemmeRiccc(owner, newLot(owner, now), nome);
+      const lot = this.checkGemmeRiccc(owner, decorazioniInCasa(newLot(owner, now)), nome); // un lotto nuovo non ha decorazioni in giardino da spostare
       this.save(lot);
       return lot;
     }
     const lot = JSON.parse(row.json) as LotState;
-    // salvataggi di prima delle monete (#414): risorse, edifici spenti e monete del personaggio diventano monete, una volta sola;
+    // salvataggi di prima delle monete (#414): risorse, edifici spenti e monete del personaggio diventano monete, una volta sola, e le
+    // decorazioni del giardino passano nel magazzino di casa;
     // lotti nati prima del template `lotto` (celle arbitrarie): Molo sul molo, edifici sugli slot L; poi resta com'è
     // e personaggi con abilità o perk che non esistono più (Navigazione): via, i perk tornano punti
-    const fit = this.checkGemmeRiccc(owner, fitHero(fitToTemplate(convertiMonete(lot), defaultTemplate())), nome);
+    const fit = this.checkGemmeRiccc(owner, fitHero(fitToTemplate(decorazioniInCasa(convertiMonete(lot)), defaultTemplate())), nome);
     // spedizione abbandonata da un pezzo con un altare toccato: si chiude tenendo il bottino dell'altare
     const chiusa = chiudiScaduta(fit, now);
     if (chiusa) { this.save(chiusa.lot); return chiusa.lot; }
@@ -176,7 +177,9 @@ export class Lot extends DurableObject<Env> {
       if (act === 'test_monete') { // solo dalla rotta di prova del Worker (wrangler dev locale con TEST_CLOCK)
         const n = body['n'];
         if (typeof n !== 'number' || !Number.isInteger(n) || n < 1 || n > 1_000_000) return json({ error: 'Quante monete?' }, 400);
-        const next = guadagna(lot, n);
+        const piu = guadagna(lot, n), zero = { legno: 0, pietra: 0, perle: 0 };
+        // `cambio: true`: come un salvataggio di prima appena convertito, per provare la cartolina del rientro che lo dice una volta
+        const next: LotState = body['cambio'] === true ? { ...piu, cambio: { ms: now, monete: n, risorse: zero, edifici: zero, edificiSpenti: [], eroe: 0 } } : piu;
         this.save(next);
         return json(next);
       }
@@ -388,6 +391,8 @@ export class Lot extends DurableObject<Env> {
       }
       // la casa arredabile (#265, economy/casa.ts): compra (negozio dei mobili), posa, sposta, gira, ritira; finiture; il baule
       case 'casa_compra': return isId(body['id']) ? compraMobileDelGiorno(lot, body['id'], now) : json({ error: 'Mobile sconosciuto' }, 400);
+      // le decorazioni del Mercante del Porto vanno nel magazzino di casa (#414: il giardino è spento)
+      case 'casa_decor': return isId(body['id']) ? compraDecorazione(lot, body['id'], now) : json({ error: 'Decorazione sconosciuta' }, 400);
       case 'casa_finitura': case 'casa_scegli': {
         const tipo = body['tipo'], id = body['id'];
         if ((tipo !== 'pavimento' && tipo !== 'carta') || !isId(id)) return json({ error: 'Finitura non valida' }, 400);

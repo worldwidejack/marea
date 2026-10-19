@@ -140,6 +140,29 @@ export default async function (ctx) {
       ctx.noErrors(V.pg, 'pc');
     });
 
+    await ctx.test('PC: una decorazione del Mercante (#414: il giardino è spento) va nel magazzino di casa e ARREDA la posa come un mobile', async () => {
+      const V = globalThis.__pc, ancora = 'decor:ancora', prezzo = read('decor.json').find((d) => d.id === 'ancora').monete;
+      const m = (await get('/api/lot')).body.monete;
+      if (m < prezzo) assert((await post('/api/test/monete', { n: prezzo - m })).status === 200, 'monete di prova');
+      const r = await post('/api/lot/casa/decor', { id: 'ancora' });
+      assert(r.status === 200 && r.body.casa.magazzino[ancora] === 1, 'compra la decorazione: ' + JSON.stringify(r.body).slice(0, 200));
+      assert((await post('/api/lot/casa/decor', { id: 'nave_spaziale' })).status === 404, 'decorazione sconosciuta');
+      await V.hook('lotRefresh');
+      await ctx.waitState(V.page, (q, id) => q.arreda.magazzino[id] === 1, 8000, ancora);
+      await V.page.locator('#mzArredaBtn').click();
+      await V.page.locator(`#mzArreda [data-mobile="${ancora}"]`).click();
+      await ctx.waitState(V.page, (q) => q.arreda.modo === 'posa', 3000);
+      await mettiti(V, X1 - 1.5, Z0 + 3.5);
+      await V.page.locator('#mzArredaBar button', { hasText: 'QUI' }).click();
+      await ctx.waitState(V.page, (q, id) => q.arreda.arredi.some((a) => a.mobile === id) && q.arreda.modo === null, 8000, ancora);
+      const casa = (await get('/api/lot')).body.casa;
+      assert(casa.arredi.some((a) => a.mobile === ancora) && !casa.magazzino[ancora], 'server: ' + JSON.stringify(casa));
+      await mettiti(V, X0 + 3.5, Z1 - 1.5);
+      await V.page.waitForTimeout(800);
+      await ctx.shot(V.page, 'pc_decorazione_in_casa');
+      ctx.noErrors(V.pg, 'pc');
+    });
+
     await ctx.test('telefono 390×844: ARREDA e il pannello dentro lo schermo, bottoni ≥ 44 px; la stanza arredata', async () => {
       const V = await open(ctx.B.IPHONE);
       await V.page.waitForTimeout(600);

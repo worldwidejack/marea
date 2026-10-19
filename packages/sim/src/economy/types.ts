@@ -12,7 +12,7 @@ export type Construction = { building: string; level: number; endsMs: number; pl
 /** Libro mastro: `generated`/`spent` = le risorse di prima (codice spento), `monete` = entrate e uscite di monete (#414; assente = 0 e 0). */
 export type LedgerTotals = { generated: Resources; spent: Resources; monete?: { generated: number; spent: number } };
 /** La conversione di un vecchio salvataggio (#414, `cambio.ts`): quando, quante monete in tutto e da cosa (risorse, edifici spenti, monete del personaggio). */
-export type CambioMonete = { ms: number; monete: number; risorse: Resources; edifici: Resources; edificiSpenti: string[]; eroe: number };
+export type CambioMonete = { ms: number; monete: number; risorse: Resources; edifici: Resources; edificiSpenti: string[]; eroe: number; /** Già detto al proprietario nella cartolina del rientro. */ detto?: true };
 /** Sfide lanciate oggi (giorno UTC = floor(nowMs / 86 400 000)): servono per le sfide gratis del Tavolo. */
 export type ChallengeCount = { day: number; used: number };
 /** Minigiochi da solo (senza posta): partita aperta dal server (seed) e conteggio del giorno UTC per il tetto dei premi. */

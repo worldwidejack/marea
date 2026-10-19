@@ -2,8 +2,10 @@
 // posano nella stanza (BORGO.stanza): quelli «a terra» su una cella del pavimento (si girano di 90°), quelli «a parete» su una cella di
 // muro (in fondo `n`, a sinistra `o`, a destra `e`). Pavimenti e carte da parati (borgo.json) si comprano una volta e poi si scelgono.
 // Il baule è il Forziere (edificio, livelli e capienza come prima): in casa si sposta e si gira come un mobile.
+// Le decorazioni (decor.json) stanno in casa dal #414 (il giardino è spento): `decor:<id>` è un arredo a terra di una cella, si compra dal
+// Mercante del Porto e va nel magazzino come un mobile; quelle che erano posate in giardino ci tornano da sole (decorazioniInCasa).
 // Puro: lo usano il DO del lotto (valida e salva) e il client (sagoma verde/rossa, anteprima). Tutto sta nel LotState, campo `casa`.
-import { BORGO, MOBILI } from '@marea/content';
+import { BORGO, DECOR, MOBILI } from '@marea/content';
 import type { MobileDef, StanzaFinitura } from '@marea/content';
 import { advance } from './advance.ts';
 import { spendi } from './monete.ts';
@@ -28,6 +30,8 @@ export type CasaState = {
   bauleRot?: number;
   /** Gli ampliamenti fatti dal mobiliere (#386, economy/stanze.ts): 0..max. Assente = 0, la stanza di sempre. */
   livello?: number;
+  /** Le decorazioni del giardino sono già passate nel magazzino di casa (#414). Assente = non ancora. */
+  decorDalGiardino?: true;
 };
 export type Finitura = 'pavimento' | 'carta';
 /** Dove va un mobile: cella del pavimento, più il muro se è da parete. */
@@ -49,7 +53,15 @@ const passaggi = (s: Stanza, livello: number): readonly (readonly [number, numbe
 /** Il livello della casa di un lotto. */
 export const livelloLotto = (lot: LotState | null | undefined): number => livelloCasa(lot?.casa);
 
-export const mobile = (id: string): MobileDef | null => MOBILI.find((m) => m.id === id) ?? null;
+/** Prefisso degli arredi che sono decorazioni (#414). */
+export const DECOR_ID = 'decor:';
+/** Una decorazione come arredo di casa: a terra, una cella, categoria «decorazioni» (il modello 3D è quello del giardino, `DECOR.model`). */
+export function decorComeMobile(decor: string): MobileDef | null {
+  const d = DECOR.find((x) => x.id === decor);
+  return d ? { id: DECOR_ID + d.id, nome: d.nome, categoria: 'decorazioni', monete: d.monete, posto: 'terra', colori: ['#C98A4B', '#8E5A2B'] } : null;
+}
+/** Un arredo di casa: un mobile di mobili.json o una decorazione (`decor:<id>`). */
+export const mobile = (id: string): MobileDef | null => (id.startsWith(DECOR_ID) ? decorComeMobile(id.slice(DECOR_ID.length)) : MOBILI.find((m) => m.id === id) ?? null);
 export const finitura = (tipo: Finitura, id: string): StanzaFinitura | null => (tipo === 'pavimento' ? BORGO.pavimenti : BORGO.carte).find((f) => f.id === id) ?? null;
 export const casaDi = (lot: LotState | null | undefined): CasaState => lot?.casa ?? {};
 /** Una finitura è tua: quella di serie (monete 0) o comprata. */
@@ -114,6 +126,23 @@ export function compraMobile(lot0: LotState, id: string, nowMs: number): LotStat
   const lot = spendi(advance(lot0, nowMs), m.monete), c = casaDi(lot), mag = { ...(c.magazzino ?? {}) };
   mag[id] = (mag[id] ?? 0) + 1;
   return conCasa(lot, { ...c, magazzino: mag });
+}
+/** Compra una decorazione dal Mercante del Porto (#414): monete spese, una in più nel magazzino di casa (si posa con ARREDA). */
+export function compraDecorazione(lot0: LotState, decor: string, nowMs: number): LotState {
+  const m = decorComeMobile(decor);
+  if (!m) throw new EconomyError('sconosciuto', 'Decorazione sconosciuta');
+  const lot = spendi(advance(lot0, nowMs), m.monete), c = casaDi(lot), mag = { ...(c.magazzino ?? {}) };
+  mag[m.id] = (mag[m.id] ?? 0) + 1;
+  return conCasa(lot, { ...c, magazzino: mag });
+}
+/** Le decorazioni posate nel giardino passano nel magazzino di casa (#414), una volta sola (poi `decorDalGiardino`): chi le aveva
+ *  comprate le ritrova lì e le posa con ARREDA. Un lotto già passato torna identico. */
+export function decorazioniInCasa(lot: LotState): LotState {
+  const c = casaDi(lot);
+  if (c.decorDalGiardino) return lot;
+  const mag = { ...(c.magazzino ?? {}) };
+  for (const d of lot.decor) if (decorComeMobile(d.decor)) mag[DECOR_ID + d.decor] = (mag[DECOR_ID + d.decor] ?? 0) + 1;
+  return { ...lot, version: lot.version + 1, decor: [], casa: { ...c, ...(Object.keys(mag).length ? { magazzino: mag } : {}), decorDalGiardino: true } };
 }
 /** Compra un mobile della vetrina di oggi (#384): il negozio vende solo quello che espone, il resto torna un altro giorno. */
 export function compraMobileDelGiorno(lot0: LotState, id: string, nowMs: number): LotState {

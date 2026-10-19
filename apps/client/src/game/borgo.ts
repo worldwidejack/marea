@@ -4,6 +4,7 @@
 // della stanza esci in città, contro il portale in fondo alla stanza vai in giardino, nel portale sul pontile del giardino torni in casa.
 // A fa lo stesso da vicino. Ogni passaggio è un
 // teletrasporto dietro al velo nero (ui/velo.ts). Casa di un amico = il suo giardino, in sola lettura come prima.
+// Il giardino è spento (#414, VISIONE §2): i due passaggi del giardino ci sono solo con ?giardino=1.
 import { BORGO } from '@marea/content';
 import { stanzaTerra } from '@marea/sim';
 import type { GameWorld } from './world.ts';
@@ -12,6 +13,7 @@ import type { Velo } from '../ui/velo.ts';
 import { el } from '../ui/style.ts';
 import { pixIcon } from '../ui/icons.ts';
 import { registerStateProvider, registerTestHook } from '../test/testapi.ts';
+import { FLAGS } from '../flags.ts';
 
 export type Borgo = {
   /** Un tick (60 Hz): vicino a una porta il fronte di salita di A entra/esce; camminando dentro un passaggio lo attraversi. true = A è delle porte. */
@@ -62,7 +64,7 @@ export function createBorgo(o: { world: GameWorld; hud: Hud; root: HTMLElement; 
     const f = w.avatar.state;
     let best: Vicino | null = null, bd = RAGGIO;
     const prova = (p: Porta, q: XZ, esci: boolean, dove: Dove) => { const d = Math.hypot(f.x - q.x, f.z - q.z); if (d < bd) { bd = d; best = { porta: p, esci, dove }; } };
-    for (const p of porte) { prova(p, p, false, 'entra'); prova(p, p.p, true, 'esci'); prova(p, p.retro, false, 'retro'); prova(p, p.giardino, false, 'giardino'); }
+    for (const p of porte) { prova(p, p, false, 'entra'); prova(p, p.p, true, 'esci'); if (FLAGS.giardino) { prova(p, p.retro, false, 'retro'); prova(p, p.giardino, false, 'giardino'); } }
     return best;
   };
   /** Passaggio attraversato camminando: contro la facciata di casa, in fondo al corridoio, contro la porta in fondo, nel passaggio del giardino. */
@@ -75,6 +77,7 @@ export function createBorgo(o: { world: GameWorld; hud: Hud; root: HTMLElement; 
       const cx = (f.x - p.o.x) / T, cz = (f.z - p.o.z) / T;
       // nella stanza: in fondo al corridoio verso sud si esce, contro la porta in fondo verso nord si va in giardino
       if (Math.abs(cx - CX - 0.5) < 0.9 && cz > C1 - 0.4 && cz < C1 && f.vz > 0) return { porta: p, esci: true, dove: 'esci' };
+      if (!FLAGS.giardino) continue;
       const rz = retroZ(p.slot);
       if (Math.abs(cx - ST.retro[0] - 0.5) < 0.45 && cz > rz && cz < rz + 0.3 && f.vz < 0) return { porta: p, esci: false, dove: 'retro' };
       // in giardino: nel portale sopra al pontile (#404)
@@ -95,7 +98,7 @@ export function createBorgo(o: { world: GameWorld; hud: Hud; root: HTMLElement; 
   const vai = (v: Vicino) => {
     if (v.dove === 'entra' && !v.esci && !v.porta.nome) { o.hud.toast('Questa casa non è ancora di nessuno', 2200); return; }
     void o.velo.passa(() => salto(v)).then((ok) => {
-      if (ok && v.dove === 'entra') o.hud.toast(v.porta.mia ? 'Casa tua: il giardino è oltre il portale in fondo' : `Sei da ${v.porta.nome}: guarda pure, non si tocca`, 2600);
+      if (ok && v.dove === 'entra') o.hud.toast(v.porta.mia ? (FLAGS.giardino ? 'Casa tua: il giardino è oltre il portale in fondo' : 'Casa tua: ARREDA per i mobili, il mobiliere ingrandisce la casa') : `Sei da ${v.porta.nome}: guarda pure, non si tocca`, 2600);
     });
   };
 

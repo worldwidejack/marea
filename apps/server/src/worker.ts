@@ -341,7 +341,7 @@ export default {
         return lotReq(env, p.id, now, 'decor_' + (dec[1] ?? ''), { id: body['id'], cell: body['cell'] });
       }
       // la casa arredabile (#265): negozio dei mobili e ARREDA (solo la propria casa: il DO è quello della persona)
-      const casa = path.match(/^\/api\/lot\/casa\/(compra|finitura|scegli|posa|sposta|ruota|ritira|baule|amplia)$/);
+      const casa = path.match(/^\/api\/lot\/casa\/(compra|decor|finitura|scegli|posa|sposta|ruota|ritira|baule|amplia)$/);
       if (casa && req.method === 'POST') {
         const body = await corpo();
         if (body instanceof Response) return body;
