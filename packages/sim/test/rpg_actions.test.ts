@@ -112,12 +112,11 @@ test('rpg azioni: alchimia con Tavolo, livello di Alchimia, ingredienti da zaino
   assert.ok(heroOf(l).skill.alchimia.xp > 0);
 });
 
-test('rpg azioni: bottega al Banco con le monete', () => {
+test('rpg azioni: le botteghe del Borgo vendono con le monete, aperte a tutti (#414)', () => {
   const h = newHero(), con30 = (l: LotState) => conMonete(senzaMonete(l), 30);
-  assert.throws(() => act(con30(lotWith({}, h)), { t: 'compra', item: 'lingotto_ferro', n: 1 }), isErr('edificio'));
-  assert.throws(() => act(con30(lotWith({ banco: 1 }, h)), { t: 'compra', item: 'lingotto_argento', n: 1 }), isErr('oggetto'));
-  assert.throws(() => act(con30(lotWith({ banco: 1 }, h)), { t: 'compra', item: 'lingotto_ferro', n: 2 }), isErr('risorse'));
-  const l = act(con30(lotWith({ banco: 1 }, h)), { t: 'compra', item: 'lingotto_bronzo', n: 2 });
+  assert.throws(() => act(con30(lotWith({}, h)), { t: 'compra', item: 'katana_bronzo', n: 1 }), isErr('oggetto'));
+  assert.throws(() => act(con30(lotWith({}, h)), { t: 'compra', item: 'lingotto_ferro', n: 2 }), isErr('risorse'));
+  const l = act(con30(lotWith({}, h)), { t: 'compra', item: 'lingotto_bronzo', n: 2 });
   assert.equal(heroOf(l).inv.lingotto_bronzo, 2);
   assert.equal(l.monete, 30 - 2 * RPG.bottega.lingotto_bronzo!);
   assert.equal(checkMonete([l]), null);

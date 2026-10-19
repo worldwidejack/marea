@@ -10,11 +10,13 @@ import { PAL, el } from '../ui/style.ts';
 import { button, fmtN, itemIcon, iconOf, row, sec, statLines } from './items_ui.ts';
 import type { View } from './items_ui.ts';
 import { whereTo } from './forge.ts';
+import { renderLivello, renderMerce } from './botteghe_ui.ts';
 
 const nome = (id: string): string => (hasItem(id) ? itemDef(id).nome : id);
 
 export function renderAlchemy(v: View, out: HTMLElement): void {
-  if (buildingLevel(v.lot, 'alchimia') < 1) { out.appendChild(el('div', 'mz-rp-note', 'Costruisci il Tavolo Alchemico sulla tua isola: poi qui prepari le pozioni.')); return; }
+  renderLivello(v, out, 'alchimista');
+  if (buildingLevel(v.lot, 'alchimia') < 1) { out.appendChild(el('div', 'mz-rp-note', 'Con l’Alchimista al livello 1 prepari le pozioni.')); renderMerce(v, out, 'alchimista'); return; }
   const lv = v.hero.skill.alchimia?.lv ?? 0;
   out.appendChild(sec('Ricette', `Alchimia ${lv} · forza ×${fmtN(potionPower(v.hero), 2)}`));
   for (const r of [...RECIPES].sort((a, b) => a.livello - b.livello)) {
@@ -42,7 +44,8 @@ export function renderAlchemy(v: View, out: HTMLElement): void {
     box.appendChild(b);
     out.appendChild(box);
   }
-  out.appendChild(el('div', 'mz-rp-cmp', 'Gli ingredienti base li fa la Serra o si comprano alla Bottega del Banco; quelli rari si trovano nei dungeon.'));
+  out.appendChild(el('div', 'mz-rp-cmp', 'Gli ingredienti base li vende l’Alchimista, qui sotto; quelli rari si trovano nei dungeon.'));
+  renderMerce(v, out, 'alchimista');
 }
 
 /** Ingredienti pronti nella Serra adesso (lotto proiettato all'ora del server). */

@@ -221,7 +221,9 @@ export type RpgAction =
   /** Contrabbandiere del Porto: compra la merce di oggi o gli vendi roba dello zaino (monete). */
   | { t: 'contrabbando'; op: 'compra' | 'vendi'; item: string; n: number }
   /** Arena: salva il set del duello (controllato con erroreLoadout di rpg/arena.ts). */
-  | { t: 'arena'; loadout: ArenaLoadout };
+  | { t: 'arena'; loadout: ArenaLoadout }
+  /** Botteghe del Borgo (#414): compra il livello dopo (`da` = il livello che vedi adesso). */
+  | { t: 'bottega'; bottega: 'fabbro' | 'alchimista' | 'cantiere' | 'baule'; da: number };
 
 /** Spedizione aperta dal server (dentro LotState.dungeon). */
 /** `salvataggio`: input fino all'ultimo altare (encodeDungeon), verificati dal server con POST /api/dungeon/save. Se la spedizione non

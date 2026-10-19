@@ -25,7 +25,7 @@ export function templariOf(lot: LotState, nowMs: number): TemplariLotto {
 export function prendiReliquia(lot: LotState, id = 'templari'): { lot: LotState; nuova: boolean } {
   if ((lot.reliquie ?? []).includes(id)) return { lot, nuova: false };
   const tempesta = ARCHIPELAGO.islands.find((i) => i.island === 'tempesta')?.tema?.sblocco;
-  if (tempesta && !sbloccoTema(tempesta, viaggiatore(lot, null)).aperta) throw new EconomyError('requisito', 'La tempesta non ti lascia arrivare al relitto: prima alza il Molo');
+  if (tempesta && !sbloccoTema(tempesta, viaggiatore(lot, null)).aperta) throw new EconomyError('requisito', 'La tempesta non ti lascia arrivare al relitto: prima potenzia la barca al Cantiere navale del Borgo');
   return { lot: { ...lot, version: lot.version + 1, reliquie: [...(lot.reliquie ?? []), id] }, nuova: true };
 }
 

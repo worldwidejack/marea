@@ -371,3 +371,10 @@ export type RpgBalance = {
     banco: Record<'arma' | 'armatura' | 'materiale' | 'ingrediente', string[]>;
   };
 };
+
+/** Una bottega del Borgo (#414): quale edificio di prima ne tiene il livello, il prezzo di ogni livello (monete; 0 = di serie) e, per Fabbro e
+ *  Alchimista, la vetrina del giorno (quanti oggetti, pescati da quale elenco). */
+export type BottegaDef = { nome: string; edificio: 'banco' | 'alchimia' | 'molo' | 'forziere'; livelli: number[]; vetrina?: { posti: number; pool: string[] } };
+export type BottegaId = 'fabbro' | 'alchimista' | 'cantiere' | 'baule';
+export type BottegheDef = { ricarico: number } & Record<BottegaId, BottegaDef>;
+

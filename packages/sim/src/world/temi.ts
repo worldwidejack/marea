@@ -1,6 +1,6 @@
 // Isole a tema (#68, GDD §3): chi ci può entrare e la barriera in mare che ferma chi non può. Pura e deterministica: niente DOM,
 // niente orologio, niente casualità. Il client la usa a ogni tick della barca (game/temi.ts); i numeri stanno in archipelago.json.
-//   Tempesta → Molo della tua isola al livello N (la tempesta ti respinge)
+//   Tempesta → la barca al livello N (il Molo di prima: si potenzia al Cantiere navale del Borgo, #414; la tempesta ti respinge)
 //   Ghiacci  → personaggio GDR al livello N (il mare gela, la barca si ferma)
 //   Vulcano  → un cappello indosso (niente barriera: sbarchi, gli abitanti ti cacciano e ti rimettono in barca)
 //   Giardino → una mappa (la nebbia ti fa girare in tondo e tornare indietro); la regala la prima medaglia d'oro da solo
@@ -39,7 +39,7 @@ export function sbloccoTema(s: TemaSblocco, v: Viaggiatore): Sblocco {
   switch (s.tipo) {
     case 'molo': {
       const ok = v.molo >= s.livello;
-      return { aperta: ok, motivo: ok ? 'Aperta' : `La tempesta ti respinge: serve il Molo al livello ${s.livello}${v.molo ? ` (il tuo è al ${v.molo})` : ' (della tua isola)'}`, manca: `Molo al livello ${s.livello}` };
+      return { aperta: ok, motivo: ok ? 'Aperta' : `La tempesta ti respinge: serve la barca potenziata (livello ${s.livello}${v.molo ? `, la tua è al ${v.molo}` : ''}): si fa al Cantiere navale del Borgo`, manca: `Barca al livello ${s.livello}` };
     }
     case 'livello': {
       const ok = v.livello >= s.livello;

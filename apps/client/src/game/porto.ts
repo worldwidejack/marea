@@ -3,6 +3,7 @@
 // su un giro avanti e indietro), il bottone PARLA / MERCANTE / BACHECA quando ci sei vicino (A / E / Spazio sulla tastiera).
 // I pannelli (negozio, missioni, battute) stanno in ui/porto_ui.ts, scaricato con import() alla prima apertura (tetto del JS, TECH §5).
 // Accanto alla Grotta il banco del Contrabbandiere (il Furetto): il suo pannello è GDR (monete, oggetti) e lo apre il chunk GDR via ui/eroe.ts.
+// In piazza le botteghe del Borgo (#414): il Fabbro e l'Alchimista davanti al Mercante, il Cantiere navale vicino al molo (pannelli GDR).
 import * as THREE from 'three';
 import { DECOR } from '@marea/content';
 import { GENTE } from '@marea/content/porto.ts';
@@ -24,7 +25,7 @@ import type { Label } from '../ui/sheet.ts';
 import type { PortoUi } from '../ui/porto_ui.ts';
 import { registerStateProvider, registerTestHook } from '../test/testapi.ts';
 
-export type PortoKind = 'mercante' | 'bacheca' | 'contrabbando';
+export type PortoKind = 'mercante' | 'bacheca' | 'contrabbando' | 'fabbro' | 'alchimista' | 'cantiere';
 export type Porto = {
   /** Banco e Bacheca in coordinate mondo (per la bussola). */
   readonly spots: readonly { id: PortoKind; nome: string; x: number; z: number }[];
@@ -117,18 +118,26 @@ export function createPorto(o: PortoOpts): Porto {
   // ---- banco e bacheca ----
   // banco e bacheca in un solo mesh (un draw call, uno per l'ombra)
   const geos: THREE.BufferGeometry[] = [];
-  const posti = (['mercante', 'bacheca', 'contrabbando'] as const).map((id) => {
+  const GEO: Partial<Record<PortoKind, () => THREE.BufferGeometry>> = { mercante: bancoGeometry, bacheca: bachecaGeometry, contrabbando: loscoGeometry };
+  const posti = (['mercante', 'bacheca', 'contrabbando', 'fabbro', 'alchimista', 'cantiere'] as const).map((id) => {
     const posto = GENTE.posti[id], w = at(posto.at), f = at(posto.fronte);
-    geos.push((id === 'mercante' ? bancoGeometry() : id === 'contrabbando' ? loscoGeometry() : bachecaGeometry()).applyMatrix4(M(w.x, o.world.groundY(w.x, w.z), w.z, 0, posto.rot, 0)));
+    const g = GEO[id]; if (g) geos.push(g().applyMatrix4(M(w.x, o.world.groundY(w.x, w.z), w.z, 0, posto.rot, 0)));
     const label = layer.add(() => { if (dist(f.x, f.z) < TAP_M) void open({ kind: 'posto', id, posto }); else o.hud.toast(`${posto.nome}: in piazza, al Porto`, 2200); });
     label.set('bubble', [pixIcon(id, 16), el('span', '', posto.cartello)], 'spot'); label.el.classList.add('spot'); label.el.dataset['porto'] = id;
     return { id, posto, x: w.x, z: w.z, fx: f.x, fz: f.z, label };
   });
   const props = new THREE.Mesh(merged(geos), mat); props.name = 'porto_banco_bacheca'; props.castShadow = true; props.receiveShadow = true; group.add(props);
+  // i banchi delle botteghe (#414) in un pezzo caricato dopo: un mesh solo anche loro
+  void import('./botteghe_banchi.ts').then((m) => {
+    const fatti = { fabbro: m.fabbroGeometry, alchimista: m.alchimistaGeometry, cantiere: m.cantiereGeometry } as const;
+    const gb = (Object.keys(fatti) as (keyof typeof fatti)[]).map((id) => { const posto = GENTE.posti[id], w = at(posto.at); return fatti[id]().applyMatrix4(M(w.x, o.world.groundY(w.x, w.z), w.z, 0, posto.rot, 0)); });
+    const b = new THREE.Mesh(merged(gb), mat); b.name = 'porto_botteghe'; b.castShadow = true; b.receiveShadow = true; group.add(b);
+  }).catch(() => { /* senza i banchi le botteghe si aprono lo stesso dal cartello */ });
 
   // ---- gente del Porto ----
   /** Chi sta a un banco: Maestro Ishi al Mercante, il Furetto al Contrabbando (null = gente che parla). */
-  const bancoDi = (p: PersonaPorto): PortoKind | null => (p.ruolo === 'mercante' ? 'mercante' : p.ruolo === 'contrabbandiere' ? 'contrabbando' : null);
+  const BANCO_DI: Partial<Record<PersonaPorto['ruolo'], PortoKind>> = { mercante: 'mercante', contrabbandiere: 'contrabbando', fabbro: 'fabbro', alchimista: 'alchimista', carpentiere: 'cantiere' };
+  const bancoDi = (p: PersonaPorto): PortoKind | null => BANCO_DI[p.ruolo] ?? null;
   const alBanco = (b: PortoKind): Target => ({ kind: 'posto', id: b, posto: GENTE.posti[b] });
   const npcs: Npc[] = GENTE.gente.map((p) => {
     const pts = p.giro.map((c) => at(c));
@@ -164,6 +173,13 @@ export function createPorto(o: PortoOpts): Porto {
   }
   async function open(t: Target): Promise<boolean> {
     if (ui?.isOpen() || eroeForPanels()?.isOpen() || o.world.race.on || performance.now() - closedAt < 350) return false;
+    if (t.kind === 'posto' && (t.id === 'fabbro' || t.id === 'alchimista' || t.id === 'cantiere')) { // le botteghe del Borgo (#414): pannelli GDR
+      const e = eroeForPanels();
+      if (!e) { o.hud.toast(`${t.posto.nome}: lavora solo per chi ha una casa nel Borgo, apri MAREA col tuo link personale`, 3000); return false; }
+      btn.classList.remove('on');
+      e.openBottega(t.id);
+      return true;
+    }
     if (t.kind === 'posto' && t.id === 'contrabbando') {
       const e = eroeForPanels();
       if (!e) { o.hud.toast('Il Furetto tratta solo con chi ha un\'isola: apri MAREA col tuo link personale', 3000); return false; }

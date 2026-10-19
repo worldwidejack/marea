@@ -7,11 +7,12 @@ import type { Resources } from './types.ts';
 
 export type PortoLook = { pelle: number; capelli: number; coloreCapelli: number; vestito: number; cappello: number };
 /** Una persona del Porto (`paesano`: abitanti del Borgo, il loro giro lo scrive tools/borgo_pianta.py): `giro` = punti da percorrere avanti e indietro (uno solo = ferma), `velocita` in m/s, `raggio` = da quanto vicino si parla. */
-export type PersonaPorto = { id: string; nome: string; ruolo: 'mercante' | 'contrabbandiere' | 'guida' | 'paesano'; look: PortoLook; giro: [number, number][]; velocita: number; raggio: number; battute: string[]; battuteAperto?: string[] };
+export type PersonaPorto = { id: string; nome: string; ruolo: 'mercante' | 'contrabbandiere' | 'fabbro' | 'alchimista' | 'carpentiere' | 'guida' | 'paesano'; look: PortoLook; giro: [number, number][]; velocita: number; raggio: number; battute: string[]; battuteAperto?: string[] };
 /** Banco del Mercante o Bacheca: dove sta il prop (`at`, `rot`) e dove si mette chi gioca per usarlo (`fronte`, entro `raggio` m). */
 export type PortoPosto = { nome: string; cartello: string; at: [number, number]; rot: number; fronte: [number, number]; raggio: number };
 /** `contrabbando`: banco del Contrabbandiere accanto alla Grotta (GDR: monete, merce in rpg/balance.json `contrabbando`). */
-export type GenteDef = { posti: { mercante: PortoPosto; bacheca: PortoPosto; contrabbando: PortoPosto }; gente: PersonaPorto[] };
+/** `fabbro`, `alchimista`, `cantiere`: le botteghe del Borgo (#414, pannelli GDR: livelli e merce in rpg/botteghe.json). */
+export type GenteDef = { posti: { mercante: PortoPosto; bacheca: PortoPosto; contrabbando: PortoPosto; fabbro: PortoPosto; alchimista: PortoPosto; cantiere: PortoPosto }; gente: PersonaPorto[] };
 /** Un tipo di missione: `testo` con {n}; `n` = [min, max] a passi di `passo`; `gruppo`: due tipi dello stesso gruppo non escono lo stesso giorno. */
 export type MissioneTipoDef = { tipo: string; testo: string; n: [number, number]; passo: number; gruppo?: string; monete: number };
 export type MissioniDef = { alGiorno: number; tipi: MissioneTipoDef[] };

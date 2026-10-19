@@ -1,0 +1,8 @@
+{
+  "_nota": "Le botteghe del Borgo (#414, VISIONE §2). Ogni bottega vende, uno alla volta e subito, i livelli di un edificio di prima che resta nel lotto: `banco` = Fabbro (sblocca i materiali della forgia, RPG §5), `alchimia` = Alchimista (le ricette, RPG §6), `molo` = la barca del Cantiere navale (velocità; dal livello 2 apre la Tempesta), `forziere` = il baule di casa (quanto ci sta). `livelli[i]` = monete per arrivare al livello i+1 (0 = di serie). Il Fabbro vende i materiali base e l'Alchimista gli ingredienti base di rpg/balance.json `bottega` (prezzi lì), più una vetrina del giorno: `vetrina.posti` oggetti pescati da `vetrina.pool` (uguali per tutti, cambiano a mezzanotte di Roma) al valore del Contrabbandiere × `ricarico`.",
+  "ricarico": 1.5,
+  "fabbro": { "nome": "Fabbro", "edificio": "banco", "livelli": [60, 250, 700], "vetrina": { "posti": 1, "pool": ["lingotto_argento", "pepita_oro", "frammento_vetro"] } },
+  "alchimista": { "nome": "Alchimista", "edificio": "alchimia", "livelli": [50, 220, 600], "vetrina": { "posti": 2, "pool": ["fungo_luminoso", "seta_ragno", "zanna_lupo", "polvere_ossa"] } },
+  "cantiere": { "nome": "Cantiere navale", "edificio": "molo", "livelli": [0, 250, 650] },
+  "baule": { "nome": "Baule di casa", "edificio": "forziere", "livelli": [40, 175, 525] }
+}

@@ -30,11 +30,11 @@ Per chi lavora: prima di aggiungere un minigioco piccolo e isolato, chiediti a q
 | Oggi | Dopo |
 |---|---|
 | Legno, Pietra, Perle (`resources.json`) + monete del GDR (`HeroState.monete`) | **monete**, un portafoglio solo nel lotto: **fatto** (passo 2; cambio e prezzi nel GDD §5) |
-| Banco da Lavoro (giardino) | **Fabbro** nel Borgo: forgia e migliora armi e armature; il livello del banco diventa il tuo livello col Fabbro (sblocca i materiali, RPG §5); il Legno da forgiare si compra da lui |
-| Tavolo Alchemico + Serra | **Alchimista** nel Borgo: pozioni (ricette di RPG §6) e vende gli ingredienti base al posto della Serra |
-| Molo a livelli | **Cantiere navale** nel Borgo: potenziamenti della barca (velocità); la **barca potenziata apre la Tempesta** (oggi Molo al livello 2) |
+| Banco da Lavoro (giardino) | **Fabbro** nel Borgo: forgia e migliora armi e armature; il livello del banco diventa il tuo livello col Fabbro (sblocca i materiali, RPG §5); il Legno da forgiare si compra da lui: **fatto** (passo 4) |
+| Tavolo Alchemico + Serra | **Alchimista** nel Borgo: pozioni (ricette di RPG §6) e vende gli ingredienti base al posto della Serra: **fatto** (passo 4) |
+| Molo a livelli | **Cantiere navale** nel Borgo: potenziamenti della barca (velocità); la **barca potenziata apre la Tempesta** (oggi Molo al livello 2): **fatto** (passo 4) |
 | Mercante delle Perle, mobiliere, Contrabbandiere | **restano**, prezzi in monete: **fatto** (passo 2) |
-| Forziere | il **baule della casa** (c'è già): il livello resta, quanto ci sta |
+| Forziere | il **baule della casa** (c'è già): il livello resta, quanto ci sta; lo rinforza il Fabbro: **fatto** (passo 4) |
 | Segheria, Cava, Magazzino, Faro (edificio), Tavolo delle Sfide, Casa (edificio) | **spenti**, non cancellati: niente produzione, niente cantieri |
 | Giardino dietro la casa + portale + modalità modifica dell'isola | **spenti**: **fatto** (passo 3, `?giardino=1` li riaccende per le prove); la **casa** nel Borgo resta (mobili, ampliamenti, visite) e il **libro degli ospiti** sta davanti alla porta |
 | Decorazioni del giardino | restano tue: si posano **in casa** con ARREDA, come i mobili a terra: **fatto** (passo 3); il Mercante le manda nel magazzino di casa |

@@ -5,8 +5,9 @@ import { PAL } from './style.ts';
 import { topButton } from './topbar.ts';
 import { registerStateProvider } from '../test/testapi.ts';
 
-/** openContrabbando: banco del Contrabbandiere al Porto (game/porto.ts), nello stesso foglio dei pannelli GDR. */
-export type Eroe = { open(): void; close(): void; isOpen(): boolean; openBuilding(kind: BuildingKind): void; openContrabbando(battuta: string): void };
+/** openContrabbando: banco del Contrabbandiere al Porto (game/porto.ts), nello stesso foglio dei pannelli GDR. openBottega: Fabbro, Alchimista,
+ *  Cantiere navale e baule del Borgo (#414). */
+export type Eroe = { open(): void; close(): void; isOpen(): boolean; openBuilding(kind: BuildingKind): void; openBottega(id: 'fabbro' | 'alchimista' | 'cantiere' | 'baule'): void; openContrabbando(battuta: string): void };
 type Chunk = typeof import('../rpg/index.ts');
 
 let forPanels: Eroe | null = null;
@@ -43,6 +44,7 @@ export function createEroe(o: PanelCtx): Eroe {
     close() { m?.closePanels(); },
     isOpen: () => !!m?.isPanelOpen(),
     openBuilding(kind) { run((c) => c.openBuilding(o, kind)); },
+    openBottega(id) { run((c) => c.openBottega(o, id)); },
     openContrabbando(battuta) { run((c) => c.openContrabbando(o, battuta)); },
   };
   // finché il chunk non c'è, uno stato minimo (il chunk lo sostituisce col suo)

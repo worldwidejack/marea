@@ -87,6 +87,18 @@ Umano semplice in **stile PS1 / Final Fantasy IX**: proporzioni quasi vere (6 te
 | Pavimenti e carte da parati (#265, `borgo.json`) | 60-90 monete. Quello di serie gratis; gli altri si comprano una volta al negozio dei mobili e si scelgono con ARREDA. **Come i mobili, ruotano ogni giorno** (#393): il negozio espone 3 carte e 4 pavimenti a pagamento pescati a caso da tutti quelli di `borgo.json` (uguale per tutti, mezzanotte di Roma) e si compra solo quello che è esposto |
 | Ampliamenti della casa (#386, `borgo.json` `casa.livelli`) | Dal mobiliere del Borgo, **uno alla volta e in ordine**, istantanei e **molto cari**: la stanza passa da 7×6 a 9×7, 11×7 e 13×7 celle (livelli 1-3); poi una scala scende in una cantina di pietra 5×4 (4), la cantina diventa 11×6 (5), un'altra scala sale a un secondo piano 5×4 (6) che diventa 11×6 (7). Le scale si prendono camminandoci sopra; i mobili si posano in ogni stanza. Dopo l'ampliamento si cammina nella stanza nuova e i mobili a muro si riappendono al muro nuovo. Prezzi: 1) **550** — 2) **1100** — 3) **1800** — 4) **2500** — 5) **3200** — 6) **4200** — 7) **5500** (18.850 in tutto; prima Perle × 3 più Legno e Pietra al cambio) |
 
+### Le botteghe del Borgo (#414 passo 4, `rpg/botteghe.json`)
+Al posto degli edifici del giardino che servivano al GDR, tre banchi nel Borgo (Fabbro e Alchimista nella via dietro la piazza, il Cantiere navale vicino al molo). Ogni bottega vende **un livello alla volta, subito, in monete** (MIGLIORA; due tocchi non pagano due volte); il livello resta quello dell'edificio di prima nel lotto, quindi chi aveva già il Banco, il Tavolo Alchemico o il Molo potenziato se lo ritrova.
+
+| Bottega | Livello 1 · 2 · 3 (monete) | Cosa dà | Cosa vende |
+|---|---|---|---|
+| **Fabbro** (era il Banco da Lavoro) | 60 · 250 · 700 | forgia (RPG §5): L1 legno, bronzo, ferro; L2 argento, oro, vetro; L3 ossa di mostro, meteorite | i materiali base (prezzi in `rpg/balance.json` `bottega`) + **1 oggetto del giorno** fra argento, oro e vetro |
+| **Alchimista** (era il Tavolo Alchemico + la Serra) | 50 · 220 · 600 | le ricette (RPG §6) | gli ingredienti base + **2 del giorno** fra fungo luminoso, seta di ragno, zanna di lupo, polvere d'ossa |
+| **Cantiere navale** (era il Molo) | di serie · 250 · 650 | barca +10 % di velocità a livello; **dal livello 2 apre la Tempesta** | — |
+| **Baule di casa** (era il Forziere; lo rinforza il Fabbro) | 40 · 175 · 525 | ci stanno 100 · 250 · 600 kg | — |
+
+La **vetrina del giorno** è uguale per tutti e cambia a mezzanotte di Roma (come il mobiliere e il Contrabbandiere); prezzo = valore del Contrabbandiere × **1,5** (`ricarico`), una sola alla volta; quello che oggi non è in vetrina non si compra.
+
 ### Giardino e risorse di prima (spenti, #414)
 Il giardino dietro la casa con gli edifici che producevano Legno e Pietra è **spento** (VISIONE §2): niente porta sul retro né portale, niente modifica dell'isola, i passi della guida sugli edifici spariscono; `?giardino=1` lo riaccende per le prove e per i suoi test. Il codice resta e si toglie a parte (#414 passo 5). Le risorse di prima restano solo nel codice spento (edifici, Faro comune, sfide con posta) e non si vedono più. Com'era:
 

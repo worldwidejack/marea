@@ -31,6 +31,9 @@ export function parseRpgAction(v: unknown): RpgAction | null {
     case 'contrabbando':
       return (o.op === 'compra' || o.op === 'vendi') && str(o.item) && qty(o.n) ? { t: 'contrabbando', op: o.op, item: o.item, n: o.n } : null;
     case 'arena': { const l = parseLoadout(o.loadout); return l ? { t: 'arena', loadout: l } : null; }
+    case 'bottega':
+      return (o.bottega === 'fabbro' || o.bottega === 'alchimista' || o.bottega === 'cantiere' || o.bottega === 'baule') && typeof o.da === 'number' && Number.isInteger(o.da) && o.da >= 0 && o.da <= 9
+        ? { t: 'bottega', bottega: o.bottega, da: o.da } : null;
     default: return null;
   }
 }

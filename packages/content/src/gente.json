@@ -2,7 +2,10 @@
   "posti": {
     "mercante": { "nome": "Mercante del Porto", "cartello": "MERCANTE", "at": [40, 43.4], "rot": 3.1416, "fronte": [40, 44.9], "raggio": 3.2 },
     "bacheca": { "nome": "Bacheca delle missioni", "cartello": "BACHECA", "at": [48, 43.6], "rot": 3.1416, "fronte": [48, 44.9], "raggio": 3.2 },
-    "contrabbando": { "nome": "Banco del Furetto", "cartello": "CONTRABBANDO", "at": [53.2, 38.4], "rot": 2.6, "fronte": [52.4, 39.7], "raggio": 2.6 }
+    "contrabbando": { "nome": "Banco del Furetto", "cartello": "CONTRABBANDO", "at": [53.2, 38.4], "rot": 2.6, "fronte": [52.4, 39.7], "raggio": 2.6 },
+    "fabbro": { "nome": "Fabbro", "cartello": "FABBRO", "at": [32.0, 43.4], "rot": 3.1416, "fronte": [32.0, 44.9], "raggio": 2.8 },
+    "alchimista": { "nome": "Alchimista", "cartello": "ALCHIMISTA", "at": [37.2, 43.4], "rot": 3.1416, "fronte": [37.4, 44.5], "raggio": 2.4 },
+    "cantiere": { "nome": "Cantiere navale", "cartello": "CANTIERE", "at": [38.4, 57.3], "rot": 3.1416, "fronte": [38.4, 58.8], "raggio": 2.8 }
   },
   "gente": [
     {
@@ -28,6 +31,36 @@
       ]
     },
     {
+      "id": "brunilde", "nome": "Brunilde la Fabbra", "ruolo": "fabbro",
+      "look": { "pelle": 3, "capelli": 2, "coloreCapelli": 1, "vestito": 1, "cappello": 0 },
+      "giro": [[33.3, 44.2]], "velocita": 0, "raggio": 0,
+      "battute": [
+        "Il ferro si batte finché è caldo. Le monete si spendono finché ci sono.",
+        "Ogni livello del mio banco ti apre metalli nuovi: bronzo e ferro subito, argento e oro poi, ossa di mostro e meteorite per chi ha fegato.",
+        "Il baule di casa te lo rinforzo io. Dentro ci metti quello che vuoi, non faccio domande."
+      ]
+    },
+    {
+      "id": "ottavio", "nome": "Ottavio l'Alchimista", "ruolo": "alchimista",
+      "look": { "pelle": 0, "capelli": 5, "coloreCapelli": 3, "vestito": 3, "cappello": 4 },
+      "giro": [[36.0, 44.3]], "velocita": 0, "raggio": 0,
+      "battute": [
+        "Erbe base sempre, e ogni giorno qualcosa di raro in vetrina. Domani? Chissà. Nemmeno io.",
+        "Una pozione al giorno toglie il dungeon di torno. O era il contrario?",
+        "Il calderone non si tocca. L'ultimo che l'ha fatto adesso è un fungo luminoso."
+      ]
+    },
+    {
+      "id": "chiodo", "nome": "Mastro Chiodo", "ruolo": "carpentiere",
+      "look": { "pelle": 2, "capelli": 0, "coloreCapelli": 2, "vestito": 2, "cappello": 7 },
+      "giro": [[40.1, 58.3]], "velocita": 0, "raggio": 0,
+      "battute": [
+        "Barca nuova? No. Barca migliore. Più veloce, più robusta, e la tempesta non ti rimanda a casa.",
+        "Tre chiodi e un'asse fanno una barca. Quattro chiodi fanno una barca che torna.",
+        "La Tempesta respinge le barchette. La tua, dopo che ci ho messo le mani, non è più una barchetta."
+      ]
+    },
+    {
       "id": "gigi", "nome": "Gigi il Mozzo", "ruolo": "guida",
       "look": { "pelle": 2, "capelli": 1, "coloreCapelli": 4, "vestito": 2, "cappello": 8 },
       "giro": [[43.4, 48.6], [43.4, 54.6]], "velocita": 1.1, "raggio": 3,
@@ -44,7 +77,7 @@
       "battute": [
         "Capitan Remo, quarant'anni di mare e zero naufragi. Due, se contiamo la vasca da bagno.",
         "Là fuori ci sono isole a tema da scoprire. Apri la mappa con M: la nebbia copre quelle dove non sei ancora stato.",
-        "Più in là c'è l'Isola della Tempesta: ci arriva solo chi ha il Molo al livello giusto. Io aspetto che passi. Da sei anni."
+        "Più in là c'è l'Isola della Tempesta: ci arriva solo chi si fa potenziare la barca al Cantiere navale. Io aspetto che passi. Da sei anni."
       ]
     },
     {

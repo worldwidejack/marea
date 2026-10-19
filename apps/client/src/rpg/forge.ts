@@ -1,4 +1,4 @@
-// Banco da Lavoro (R-pannelli): forgia per materiale e categoria, confronto con quello che hai, costo con quanti ne hai (zaino + Forziere;
+// Fabbro del Borgo (#414; prima il Banco da Lavoro del giardino) (R-pannelli): forgia per materiale e categoria, confronto con quello che hai, costo con quanti ne hai (zaino + Forziere;
 // il Legno si paga in monete, #414), «Forgia» (azione `forgia`). In fondo la Bottega: materiali base con le monete (azione `compra`).
 import { MATERIALS, RPG } from '@marea/content/rpg.ts';
 import { available, buildingLevel } from '@marea/sim/rpg/bag.ts';
@@ -10,6 +10,7 @@ import type { LotState } from '@marea/sim';
 import { el } from '../ui/style.ts';
 import { button, chip, fmtN, iconOf, row, sec, statLines } from './items_ui.ts';
 import type { View } from './items_ui.ts';
+import { renderLivello, renderMerce } from './botteghe_ui.ts';
 
 const CATS: readonly { id: string; nome: string; ok(it: ItemDef): boolean }[] = [
   { id: 'leggere', nome: 'Leggere', ok: (it) => it.kind === 'arma' && it.classe === 'leggera' },
@@ -67,8 +68,9 @@ export function whereTo(v: View, l: LotState, id: string): string {
 
 export function renderForge(v: View, out: HTMLElement): void {
   const lv = buildingLevel(v.lot, 'banco');
-  if (lv < 1) { out.appendChild(el('div', 'mz-rp-note', 'Costruisci il Banco da Lavoro sulla tua isola: poi qui forgi armi, archi, frecce e armature.')); return; }
-  out.appendChild(sec('Materiale', `Banco L${lv}`));
+  renderLivello(v, out, 'fabbro');
+  if (lv < 1) { out.appendChild(el('div', 'mz-rp-note', 'Col Fabbro al livello 1 forgi armi, archi, frecce e armature.')); renderMerce(v, out, 'fabbro'); renderLivello(v, out, 'baule'); return; }
+  out.appendChild(sec('Materiale', `Fabbro L${lv}`));
   const chips = el('div', 'mz-rp-chips');
   for (const m of MATERIALS) chips.appendChild(chip(`mat:${m.id}`, m.nome, v.ui.mat === m.id, () => { v.ui.mat = m.id; v.ui.item = null; v.rerender(); }, m.colore, m.banco > lv));
   out.appendChild(chips);
@@ -78,7 +80,7 @@ export function renderForge(v: View, out: HTMLElement): void {
   const cats = el('div', 'mz-rp-chips');
   for (const c of CATS) cats.appendChild(chip(`cat:${c.id}`, c.nome, v.ui.cat === c.id, () => { v.ui.cat = c.id; v.ui.item = null; v.rerender(); }));
   out.appendChild(cats);
-  if (locked) out.appendChild(el('div', 'mz-rp-note', `${mat.nome}: serve il Banco da Lavoro di livello ${mat.banco}. Miglioralo sull'isola.`));
+  if (locked) out.appendChild(el('div', 'mz-rp-note', `${mat.nome}: serve il Fabbro di livello ${mat.banco}. Miglioralo qui sopra.`));
   const cat = CATS.find((c) => c.id === v.ui.cat) ?? CATS[0]!;
   const list = ITEMS.filter((it) => it.forgia && it.materiale === mat.id && cat.ok(it));
   if (!list.length) out.appendChild(el('div', 'mz-rp-empty', 'Niente da forgiare qui.'));
@@ -100,33 +102,14 @@ export function renderForge(v: View, out: HTMLElement): void {
       box.appendChild(line);
     }
     const n = it.forgia?.n ?? 1;
-    const why = locked ? `serve Banco L${mat.banco}` : !ok ? 'materiale insufficiente' : n > 1 ? `×${n}` : '';
+    const why = locked ? `serve Fabbro L${mat.banco}` : !ok ? 'materiale insufficiente' : n > 1 ? `×${n}` : '';
     const b = button(`do:${it.id}`, 'Forgia', why, '', v.busy || locked || !ok,
       () => v.act({ t: 'forgia', item: it.id }, (l) => `Forgiato: ${it.nome}${n > 1 ? ` ×${n}` : ''} ${whereTo(v, l, it.id)}`));
     b.dataset['act'] = 'forgia';
     box.appendChild(b);
     out.appendChild(box);
   }
-  bottega(v, out);
+  renderMerce(v, out, 'fabbro');
+  renderLivello(v, out, 'baule'); // il baule di casa: lo rinforza il Fabbro
 }
 
-function bottega(v: View, out: HTMLElement): void {
-  out.appendChild(sec('Bottega', `${v.lot.monete} monete`));
-  for (const [id, prezzo] of Object.entries(RPG.bottega)) {
-    if (!hasItem(id)) continue;
-    const it = itemDef(id), have = available(v.lot, v.hero, id);
-    const head = el('div', 'mz-rp-row info'); head.dataset['shop'] = id;
-    const t = el('span', 't'); t.append(el('span', 'n', it.nome), el('span', 'q', `${prezzo} monete l'uno · hai ${have}`));
-    head.append(iconOf(it, 24), t);
-    out.appendChild(head);
-    const r = el('div', 'mz-row');
-    for (const n of [1, 5]) {
-      const tot = prezzo * n;
-      const b = button(`compra:${id}:${n}`, `Compra ${n}`, `${tot} monete`, n === 1 ? 'green' : 'ghost', v.busy || v.lot.monete < tot,
-        () => v.act({ t: 'compra', item: id, n }, (l) => `Comprato: ${n} × ${it.nome} ${whereTo(v, l, id)}`));
-      b.dataset['act'] = 'compra';
-      r.appendChild(b);
-    }
-    out.appendChild(r);
-  }
-}

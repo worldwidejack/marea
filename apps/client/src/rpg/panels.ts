@@ -20,10 +20,13 @@ import { renderForge } from './forge.ts';
 import { harvest, renderAlchemy, renderSerra } from './alchemy.ts';
 import { renderChest } from './chest.ts';
 import { renderContrabbando } from './contrabbando.ts';
+import { renderCantiere } from './botteghe_ui.ts';
 import type { UiState, View } from './items_ui.ts';
 
-type ViewId = 'eroe' | BuildingKind | 'contrabbando';
-const titolo = (v: ViewId): string => (v === 'eroe' ? 'Personaggio' : v === 'contrabbando' ? 'Il Furetto · contrabbando' : building(v).nome);
+type ViewId = 'eroe' | BuildingKind | 'contrabbando' | 'cantiere';
+/** I titoli: gli edifici del giardino sono diventati botteghe del Borgo (#414). */
+const NOMI: Partial<Record<ViewId, string>> = { eroe: 'Personaggio', contrabbando: 'Il Furetto · contrabbando', banco: 'Fabbro', alchimia: 'Alchimista', forziere: 'Baule di casa', cantiere: 'Cantiere navale' };
+const titolo = (v: ViewId): string => NOMI[v] ?? building(v as BuildingKind).nome;
 const TABS: readonly { id: UiState['tab']; nome: string }[] = [{ id: 'pg', nome: 'Personaggio' }, { id: 'abilita', nome: 'Abilità' }, { id: 'zaino', nome: 'Zaino' }];
 
 let ctx: PanelCtx | null = null, sheet: HTMLElement | null = null, view: ViewId | null = null;
@@ -84,7 +87,7 @@ function header(lot: LotState | null): HTMLElement {
   const head = el('div', 'mz-head');
   const h = bag ? bag.hero() : lot ? heroOf(lot) : null;
   const title = el('div', 'mz-title', view === 'eroe' || !view ? (bag ? 'Zaino · dungeon' : 'Personaggio') : titolo(view));
-  const lv = view === 'eroe' ? (h ? `L${h.livello}` : '') : lot && view && view !== 'contrabbando' ? `L${buildingLevel(lot, view)}` : '';
+  const lv = view === 'eroe' ? (h ? `L${h.livello}` : '') : lot && view && view !== 'contrabbando' ? `L${buildingLevel(lot, view === 'cantiere' ? 'molo' : view)}` : '';
   if (lv) title.append(' ', el('span', 'mz-lvl', lv));
   head.appendChild(title);
   if (h && lot) { const c = el('span', 'mz-rp-coins'); c.append(el('i'), String(lot.monete)); c.title = 'Monete'; head.appendChild(c); }
@@ -131,6 +134,7 @@ function render(): void {
     else if (view === 'alchimia') renderAlchemy(v, body);
     else if (view === 'forziere') renderChest(v, body);
     else if (view === 'contrabbando') renderContrabbando(v, body, battuta);
+    else if (view === 'cantiere') renderCantiere(v, body);
     else renderSerra(v, body);
   }
   const top = header(lot);
@@ -207,6 +211,11 @@ export function openBuilding(c: PanelCtx, kind: BuildingKind): void {
   ui.serra = null;
   const lot = curLot();
   if (lot && sheet?.querySelector('[data-act="serra"]:not(:disabled)')) harvest({ ctx: c, lot, hero: heroOf(lot), busy, ui, act, rerender: render, sotto: false });
+}
+/** Le botteghe del Borgo (#414, game/porto.ts via ui/eroe.ts): Fabbro (la forgia), Alchimista (le ricette), Cantiere navale (la barca), baule. */
+export function openBottega(c: PanelCtx, id: 'fabbro' | 'alchimista' | 'cantiere' | 'baule'): void {
+  if (bag) return;
+  show(c, id === 'fabbro' ? 'banco' : id === 'alchimista' ? 'alchimia' : id === 'baule' ? 'forziere' : 'cantiere');
 }
 /** Banco del Contrabbandiere al Porto (game/porto.ts via ui/eroe.ts). */
 export function openContrabbando(c: PanelCtx, frase: string): void {

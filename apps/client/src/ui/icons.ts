@@ -62,6 +62,7 @@ const ART: Record<ResId, string[]> = {
 /** Icone di luoghi e azioni (bussola, guida, cartelli degli slot). */
 export type PixId = 'casa' | 'porto' | 'regata' | 'martello' | 'scacchi' | 'ingresso' | 'lanterna' | 'mete' | 'pesca'
   | 'mercante' | 'bacheca' | 'parla' | 'contrabbando' // Porto (#63-#65), Contrabbandiere
+  | 'fabbro' | 'alchimista' | 'cantiere' // le botteghe del Borgo (#414)
   | 'tempesta' | 'ghiacci' | 'vulcano' | 'giardino' | 'lucchetto' // Isole a tema (#68)
   | 'templari' // Isola dei Templari: croce patente rossa su bianco
   | 'corse' // Isola delle Corse: bandiera a scacchi
@@ -88,6 +89,9 @@ const PIX: Record<PixId, string[]> = {
   lanterna: ['...nn...', '.nnnnnn.', 'nRRRRRRn', 'nRYYRRRn', 'nRYYRRRn', 'nRRRRRRn', '.nnnnnn.', '...YY...'], // lanterna di carta del molo del Porto
   mete: ['..YYYY..', '.YnRRnY.', 'YnnRRnnY', 'YnnRRnnY', 'YnnwwnnY', 'YnnwwnnY', '.YnwwnY.', '..YYYY..'], // bussola: ago rosso a nord (menù delle mete)
   pesca: ['........', '..DDD...', '.AAAAA.D', 'AnAAAADD', 'AAAAAADD', '.wwwwA.D', '..DDD...', '........'], // pesce (Pesca dalla barca, #66)
+  fabbro: ['.qqq....', '.qqqb...', '....b...', '.....b..', 'rrrrrrr.', '.rrrrrr.', '...rr...', '..rrrr..'], // martello e incudine (Fabbro)
+  alchimista: ['...ww...', '...pp...', '...pp...', '..pAAp..', '.pAAAAp.', 'pAAwAAAp', 'pAAAAAAp', '.pppppp.'], // boccetta azzurra (Alchimista)
+  cantiere: ['....c...', '...sc...', '..ssc...', '.sssc...', '....c...', 'bbbbbbbb', '.bbbbbb.', '..b..b..'], // barca a vela (Cantiere navale)
   contrabbando: ['...cc...', '..crrc..', '.rnnnnr.', 'rnnnnnnr', 'rnnnnnnr', 'rnnnnYYY', '.rnnYOOY', '..rrYYYY'], // sacco scuro e monete d'oro (Contrabbandiere)
   mercante: ['..cccc..', '.c....c.', 'aaaaaaaa', 'abbbbbba', 'abpwwpba', 'abpwwpba', 'abbppbba', '.aaaaaa.'], // sacchetto con le Perle (Mercante del Porto)
   bacheca: ['cccccccc', 'cwwRawwc', 'cwwawwwc', 'cawwRwwc', 'cwwwawwc', 'cccccccc', '.c....c.', '.c....c.'], // bacheca con i foglietti delle missioni

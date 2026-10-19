@@ -12,6 +12,7 @@ import { caricoMaxOf, carriedOf, modsOf } from './derived.ts';
 import { gainSkillXp, heroOf } from './hero.ts';
 import { hasItem, itemDef } from './items.ts';
 import { inVendita, offertaLosca, prezzoLosco } from './contrabbando.ts';
+import { miglioraBottega, prezzoBottega } from './botteghe.ts';
 import { erroreLoadout, pulisciLoadout } from './arena.ts';
 import type { EquipSlot, HeroState, ItemDef, RpgAction } from './types.ts';
 
@@ -24,15 +25,17 @@ function needItem(id: string): ItemDef {
   if (!hasItem(id)) throw err('oggetto', 'Oggetto sconosciuto');
   return itemDef(id);
 }
+/** Dove si prende quello che serve (#414: gli edifici del giardino sono diventati botteghe del Borgo). */
+const DOVE: Record<string, string> = { banco: 'il Fabbro del Borgo (livello 1)', alchimia: 'l’Alchimista del Borgo (livello 1)', forziere: 'il baule di casa (dal Fabbro del Borgo)' };
 function needBuilding(lot: LotState, id: string): number {
   const lv = buildingLevel(lot, id);
-  if (lv < 1) throw err('edificio', `Serve: ${building(id).nome}`);
+  if (lv < 1) throw err('edificio', `Serve: ${DOVE[id] ?? building(id).nome}`);
   return lv;
 }
 /** Ripone tutto (zaino, poi Forziere) o lancia 'peso' senza toccare niente. */
 function stowAll(lot: LotState, h: HeroState, id: string, n: number): { hero: HeroState; forziere: Bag } {
   const s = stow(lot, h, id, n);
-  if (s.perso > 0) throw err('peso', chestCap(lot) > 0 ? 'Zaino e Forziere sono pieni' : 'Zaino troppo pesante: costruisci un Forziere');
+  if (s.perso > 0) throw err('peso', chestCap(lot) > 0 ? 'Zaino e Forziere sono pieni' : 'Zaino troppo pesante: il baule di casa si compra dal Fabbro del Borgo');
   return { hero: s.hero, forziere: s.forziere };
 }
 /** Toglie i materiali da zaino e Forziere; lancia 'materiale' se ne manca anche uno solo. */
@@ -72,7 +75,7 @@ function forgia(lot: LotState, h: HeroState, id: string, n: number): { hero: Her
   const it = needItem(id);
   if (!it.forgia) throw err('oggetto', `${it.nome} non si può forgiare`);
   const lv = needBuilding(lot, 'banco');
-  if (lv < it.forgia.banco) throw err('livello', `Serve il Banco da Lavoro di livello ${it.forgia.banco}`);
+  if (lv < it.forgia.banco) throw err('livello', `Serve il Fabbro di livello ${it.forgia.banco}`);
   const sconto = Math.max(-0.9, modsOf(h).materialiForgia ?? 0);
   let legno = 0;
   const cost: Record<string, number> = {};
@@ -157,10 +160,10 @@ export function applyRpgAction(lot0: LotState, a: RpgAction, nowMs: number): Lot
     case 'forgia': ({ hero: h, forziere, lot } = forgia(lot, h, a.item, a.n ?? 1)); break;
     case 'alchimia': ({ hero: h, forziere } = alchimia(lot, h, a.ricetta, a.n ?? 1)); break;
     case 'compra': {
-      const prezzo = RPG.bottega[a.item];
-      if (prezzo === undefined || !hasItem(a.item)) throw err('oggetto', 'Il Banco non lo vende');
-      needBuilding(lot, 'banco');
-      const pagato = spendi(lot, prezzo * a.n);
+      // dal Fabbro (materiali) o dall'Alchimista (ingredienti) del Borgo (#414): la merce di sempre e la vetrina di oggi, aperti a tutti
+      const p = hasItem(a.item) ? prezzoBottega(nowMs, a.item) : null;
+      if (!p) throw err('oggetto', 'Oggi le botteghe non lo vendono');
+      const pagato = spendi(lot, p.prezzo * a.n);
       ({ hero: h, forziere } = stowAll(lot, h, a.item, a.n));
       lot = pagato;
       break;
@@ -168,7 +171,7 @@ export function applyRpgAction(lot0: LotState, a: RpgAction, nowMs: number): Lot
     case 'deposita': {
       const it = needItem(a.item);
       const cap = chestCap(lot);
-      if (cap <= 0) throw err('edificio', `Serve: ${building('forziere').nome}`);
+      if (cap <= 0) throw err('edificio', `Serve: ${DOVE['forziere']}`);
       if ((h.inv[it.id] ?? 0) < a.n) throw err('oggetto', `Non hai abbastanza: ${it.nome}`);
       const eq = Object.entries(h.equip).filter(([s, id]) => s !== 'magia' && id === it.id).length;
       if ((h.inv[it.id] ?? 0) - a.n < eq) throw err('equip', `Togli prima ${it.nome} dall'equipaggiamento`);
@@ -180,7 +183,7 @@ export function applyRpgAction(lot0: LotState, a: RpgAction, nowMs: number): Lot
     }
     case 'preleva': {
       const it = needItem(a.item);
-      if (chestCap(lot) <= 0) throw err('edificio', `Serve: ${building('forziere').nome}`);
+      if (chestCap(lot) <= 0) throw err('edificio', `Serve: ${DOVE['forziere']}`);
       const f = lot.forziere ?? {};
       if ((f[it.id] ?? 0) < a.n) throw err('oggetto', `Nel Forziere non c'è abbastanza: ${it.nome}`);
       if (carriedOf(h) + it.peso * a.n > caricoMaxOf(h) + 1e-9) throw err('peso', 'Zaino troppo pesante');
@@ -223,6 +226,8 @@ export function applyRpgAction(lot0: LotState, a: RpgAction, nowMs: number): Lot
       }
       break;
     }
+    // le botteghe del Borgo (#414): un livello in più, in monete (il lotto cambia da sé: niente zaino)
+    case 'bottega': return miglioraBottega(lot0, a.bottega, a.da, nowMs);
     default: throw err('sconosciuto', 'Azione sconosciuta');
   }
   const out: LotState = { ...lot, version: lot.version + 1, hero: fixEquip(h) };
