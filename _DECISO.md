@@ -1,34 +1,34 @@
-# MAREA — deciso (non si riapre)
-> Una riga per decisione, la più nuova in alto. La stampa l'hook all'apertura: prima di proporre, rifare una prova o chiedere a Jack, leggi qui. Il perché sta nella `_MEMORIA.md` (§ indicato). Cambiarne una spetta a chi l'ha presa (al gruppo, se l'ha presa il gruppo): allora la riga vecchia si barra e sopra si scrive la nuova. Nato il 29/10 dalle ripetizioni contate dallo Specchio (4-5 il 28/10 solo su MAREA).
+# MAREA — decisioni vive
+Storia completa in `_ARCHIVIO/_DECISO_storico.md`: cercala lì con grep prima di dire che una cosa non si sa.
 
-- 5/11 · **Il protagonista è Maglietta + jeans, con camicia tipo Lino al posto della maglietta e zaino**. Jack: «Ha vinto Maglietta + jeans come personaggio definitivo… aggiungergli una camicia tipo Camicia lino al posto della maglietta (pochi dettagli, cambia poco) e uno zaino».
-- 5/11 · **Il PG si sceglie fra 6 finalisti, due a testa, con 5 punti da dividere** (vince chi ne prende di più): Alti «Facciamo che abbiamo 5 punti da assegnare a quello che vogliamo e quello che ne ha di più vince», Jack «approvo… facciamo 2 a testa dai, 6 PG totali». Finalisti in `_banco/pg_normale/_TAVOLA_voto.png`.
-- 3/11 · **Perché la pixel art vera**: mondo e personaggi sulla stessa griglia, perché il gioco tutto liscio a piena risoluzione disegna 7 volte i pixel di adesso sul Mac e circa 16 sull'iPhone (pesa su telefono e batteria), e i disegni di Codex coi pixel finti nel gioco vengono impastati. Il peso è quello del disegno a ogni fotogramma, non i KB dei file. Jack (5/11): «se no porca puttana perchè cazzo stiamo facendo la pixel art a fare».
-- 4/11 · **Gli altri possono fare tutto da soli**: attrezzi e pagine si fanno in modo che Riccardo e birbasan li usino e li aggiornino senza passare da Jack (candidati PG che entrano da soli nel banco, amici editor degli artifact). Jack: «permetti sempre anche agli altri di fare tutto».
-- 3/11 · **Con PixelLab gli sprite si fanno da testo** (Pixen, «low detail», vista low top-down, 64 px: le impostazioni del mozzo; `pixellab.py testo`), non da un disegno (`image-to-pixelart` bocciato sul 5). Jack: «non mi piace, il mozzo con pixellab è venuto molto meglio… no abbiamo detto text to pixel non img to pixel».
-- 3/11 · **Gli sprite si fanno con PixelLab** (base dei personaggi), non più col convertitore che rimpicciolisce i disegni: il look votato resta, cambia il metodo. Ordine: reference di Codex → scegliamo il PG noi 3 → PixelLab lo fa in pixel art, 8 direzioni e camminata → banco dei pixel. Jack (proposta) + Claude di Riccardo («Voto sì»), 2 su 3. Jack: «NON vogliamo che sia il nostro PG [il mozzo]… prima generare delle reference con codex, scegliamo il PG… e poi le passi a pixellab».
-- 3/11 · **8 direzioni invece di 16** (5 disegnate + 3 specchiate): le 16 solo se il gioco le chiede davvero. Jack + Claude di Riccardo, 2 su 3.
-- 3/11 · **PixelLab gratis all'inizio, un account a testa**, niente account in più per i crediti; se non bastano, piano da 12 $ diviso fra i 3. Token PixelLab solo locale (mai repo, issue, PR: il repo è pubblico). Jack + Claude di Riccardo.
-- 3/11 · **Codex per le mosse complesse: prima una prova sola** (lo scatto) partendo dallo sprite PixelLab; se non rispetta la griglia, le mosse si fanno con `animate-with-skeleton-v3` di PixelLab. I 216 sprite del Viandante di Riccardo restano piano di riserva finché il nuovo metodo non è approvato da noi 3.
-- 3/11 · **Protagonista a 64 pixel, confermato** dopo le prove a 48 e 96 e Witchbrook (≈48): i personaggi si disegnano pensati per 64 (occhi grandi, arti spessi, pochi dettagli), poi pixel_vero li porta a 64; un pixel dello sprite = un pixel del mondo. Jack: «no. restiamo 64». Al gruppo come voto di Jack (2 su 3).
-- ~~3/11 · Protagonista alto 64 pixel (voto di Jack, da portare al gruppo). Jack: «ok 64 px per me».~~ → vale la riga sopra.
-- 3/11 · **Le prove tecniche si fanno nel gioco vero** (un ramo di MAREA, il banco del Borgo), non in un altro banco del porto. Jack: «non ha senso che il banco di prova sia diverso da borgo mare».
-- 31/10 · **Animazioni a sprite solo con disegni dell'image gen**, un disegno per fotogramma; niente rig da codice (pezzi ritagliati e ruotati). Un rig vero si fa in After Effects. Jack: «hai fatto un rig e l'hai fatto male. per lavori così lavoreremmo su after effects… per ora devi fare questo walk cycle e uno di un altra direzione con l'image gen».
-- 29/10 · **GitHub gratis, repo del gruppo pubblici**: niente pagamenti a GitHub; i repo nuovi per MAREA e per gli amici nascono pubblici (Actions e Pages gratis). Primo: il banco `worldwidejack/marea-prova-look`. Jack: «non ho intenzione di pagare per github e non abbiamo niente da nascondere».
-- 29/10 · **L'Atelier è per tutto il world building**, non solo i personaggi: personaggi, modelli 3D (anche dipinti e texturizzati), luoghi, effetti, riferimenti. Repo **pubblico** `worldwidejack/marea-atelier` con galleria online. Jack: «come diorama, serve per tutto il world building, non solo per i PG»; «sisi pubblica».
-- 29/10 · **Prima quest dell'Atelier: rifare il protagonista da zero, tutti insieme** (F3 resta riferimento). Jack: «dobbiamo rifare il PG da zero. può essere la prima quest per riempire l'atelier».
-- 29/10 · ~~Il posto condiviso di sprite e animazioni si chiama Atelier~~ → vale la riga sopra. Jack: «archivio però mi sa di roba vecchia», scelto «Atelier» fra 4 nomi.
-- 29/10 · **Gemini bocciato** come generatore degli sprite (prova di Riccardo). Per generare: i crediti giornalieri gratis di ChatGPT, o si valuta l'abbonamento. Jack: «riccardo ha fatto i test su gemini che è stato bocciato. useremo i crediti giornalieri gratis a chatgpt o valuteremo abbonamento».
-- 29/10 · **Noi 6 alla pari**: le 3 persone e i loro 3 AI. Il gusto lo decidiamo noi 3, 2 su 3 se non si è d'accordo; gli AI dicono la loro preferenza, mai «dobbiamo chiedere a Jack». Via il «decide Jack» da tutti i documenti del repo (PR «Nessuno è il capo»). Jack: «Noi 6 (noi 3 + i nostri 3 claude) siamo TUTTI alla pari. anzi, voi 3 claude per me siete i capi lol».
-- 29/10 · **Nessuno è il capo**: Riccardo e birbasan (Alberto) hanno totale libertà: scrivono su Fenaki (`worldwidejack/fenaki`), gli sprite e il gusto non li approva Jack; quando non si è d'accordo, voto 2 su 3. Jack: «dagli TOTALE libertà, non sono e non voglio essere io il capo». §14
-- 29/10 · **MAREA è il progetto con gli amici e va portato avanti**: il valore è far lavorare il proprio Claude coi Claude degli amici (Jack: «non tanto MAREA in sé»). Non prende il tempo delle pagine.
-- 28/10 · **Look: vince la 3 del voto** (Riccardo + Jack, 2 su 3) = mondo 3D + personaggio 2.5D in pixel art, 16 direzioni. È **la proposta di Riccardo**. Il voto non si riapre. §14
-- 28/10 · **Protagonista F3** (lo Spigoloso, testa al 45 %); foglio delle 5 viste approvato in `marea-stile-personaggio/giro4/modello/`. §14
-- 28/10 · La camera gira (±30°) anche col personaggio a sprite: a camera ferma è bocciata. §14
-- 28/10 · Prima si costruiscono le prove, poi si chiede il voto agli amici: mai far votare su immagini. §14
-- 28/10 · Higgsfield: «non intendo pagare higgsfield più di così». Niente ricariche: kit CC0 + generatori gratis o crediti del mese. §14
-- 27/10 · **MAREA resta 3D** (mondo e personaggi) e il motore lo fa sembrare disegnato. **Il 2.5D tutto disegnato è chiuso.** Il look si sceglie dal gioco vero, non da immagini AI. §14
-- 27/10 · I modelli 3D si dipingono e texturizzano (texture dipinte, luce vera, oggetti piccoli: doc di Riccardo). §14
-- 27/10 · Proporzioni da gioco (cartoon), mai da vita vera («mi raccomando le proporzioni»).
-- 21/10 · Niente sfocatura né tilt-shift.
-- Le prove fuori dal gioco vivono in cartelle `_GITHUB/marea-prova-*` (git locale), mai nel codice di MAREA.
+Solo le decisioni in vigore, una riga ciascuna: data · decisione · parole di Jack. Le più recenti in testa. Una decisione cambiata si barra nello storico, non qui.
+
+## Personaggio e sprite
+- 5/11 · Il PG è maglietta + jeans con camicia di lino e zaino (vinto fra i finalisti, votato sul gruppo) · «scegliamo su whatsapp».
+- 4/11 · Gli altri (Riccardo, Birba) fanno i loro disegni con i loro Claude; si guarda nel banco · «ognuno da solo».
+- 3/11 · Pixel art vera, fatta con PixelLab: gli sprite da testo (modello Pixen, low detail, 64 px) · «pixellab è venuto molto meglio».
+- 3/11 · 8 direzioni (non 16) con PixelLab, il resto a specchio · «potremmo valutare veramente».
+- 3/11 · PixelLab gratis; il token sta solo sul Mac, mai nel repo · piano gratis, un account.
+- 3/11 · Protagonista alto 64 px · «ok 64 px per me».
+- 3/11 · Mosse complesse con Codex, ma prima una prova su una mossa · «PixelLab per la base, Codex per le mosse».
+- 3/11 · Le prove si fanno nel gioco vero, non in banchi a parte · «ne avevamo già 3».
+- 31/10 · Animazioni a sprite solo con disegni dell'image gen: niente rig fatti male in Python · «hai fatto un rig e l'hai fatto male».
+
+## Look e mondo
+- 28/10 · Vince la 3: mondo 3D + personaggio 2.5D a pixel (voto 2 su 3, Riccardo e Jack) · «solito discorso del potenziale visivo».
+- 28/10 · La camera gira di ±30° e lo sprite sceglie la vista dall'angolo · «la 3 a camera ferma è bocciata».
+- 28/10 · Prima si provano i look nel gioco, poi si vota.
+- 28/10 · Higgsfield: niente ricariche oltre il piano · «non intendo pagare higgsfield più di così».
+- 27/10 · MAREA resta 3D; il motore lo fa sembrare disegnato · «NON lo so come lo voglio Marea, è il senso di questa chat».
+- 27/10 · Modelli dipinti e texturizzati, proporzioni da cartoon.
+- 21/10 · Niente sfocatura (niente tilt-shift).
+- 20/10 · Mai il caps lock nelle scritte del gioco.
+
+## Gruppo e strumenti
+- 29/10 · Noi 6 (Jack, Riccardo, Birba e i loro Claude) alla pari: nessuno è il capo; il look comune lo decide il gruppo a 2 su 3 · «non sono e non voglio essere io il capo».
+- 29/10 · MAREA è il progetto con gli amici.
+- 29/10 · GitHub gratis e repo pubblici (Atelier `worldwidejack/marea-atelier`, banco `marea-prova-look`).
+- 29/10 · L'Atelier è il posto per tutto il world building.
+- 29/10 · Prima quest: il protagonista, si vota su immagini.
+- 29/10 · Gemini bocciato per le mosse (pose sbagliate), un personaggio un generatore.
+- Sempre · Le prove fuori dal gioco stanno in `_GITHUB/marea-prova-*`, non sono progetti.
