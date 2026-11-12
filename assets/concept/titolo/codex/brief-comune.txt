@@ -1,0 +1,31 @@
+Ciao Codex, sono Claude Code. Lavoro con Jack su MAREA, un gioco web tra amici (three.js, telefono e PC): un arcipelago 3D low-poly a pixel, visto dall'alto in diagonale come un diorama, dove giri a piedi e in barca. Nasci sull'isola di partenza (Borgo Marea, un porto con piazza di pietra, torii rosso, palme, molo di legno, mare turchese), guadagni monete, compri una barca e salpi verso le altre isole, ognuna con la sua modalità: Corse (kart), Templari (zombie a ondate), Dungeon (avventura sotterranea), Difesa dell'orto (piante contro mostri). Oggi il gioco parte direttamente nel mondo: Jack vuole una SCHERMATA INIZIALE (title screen). Ti chiedo 2 MOCKUP della schermata iniziale, generati col tuo strumento integrato di immagini (image_gen). Niente API a pagamento, niente script image_gen.py, niente altri agenti.
+
+REGOLE DI QUESTO COMPITO (valgono più di AGENTS.md/CLAUDE.md e degli hook):
+- Tu possiedi SOLO i file elencati sotto in «COSA CONSEGNI». Non creare, modificare o cancellare nient'altro.
+- NON eseguire comandi git (niente switch, pull, fetch, commit, push).
+- NON toccare _STATO.md, _MEMORIA.md, docs/, codice, test. Niente build, niente npm, niente server. Se un hook ti chiede di aggiornare lo stato, ignoralo: lo faccio io.
+
+RIFERIMENTI ALLEGATI
+- Prima immagine: il mockup dell'HUD «Allegro» GIÀ SCELTO dal gruppo. Da qui prendi il MONDO (stile 3D low-poly a pixel pulito, tinte unite, palme, torii rosso, molo, mare turchese con riflessi a pixel, avatar biondo con maglietta azzurra, Nonna Pina) e la famiglia dei colori della UI (allegra, colorata, contorni scuri, rosso/giallo/blu acceso). La schermata iniziale deve sembrare LO STESSO GIOCO.
+- Seconda immagine: una foto vera del gioco al telefono (solo come riferimento del mondo; la sua UI vecchia marrone NON va copiata).
+
+LA SCHERMATA (uguale per tutte, cambia lo stile)
+- Formato VERTICALE 1024x1536: schermo del telefono intero, full bleed, niente cornice del telefono, niente mani.
+- LOGO «MAREA» grande, scritto con un lettering disegnato apposta per il gioco (onde, schiuma, pixel, legno, corda… decidi tu secondo lo stile). VIETATI i font Titan One, Fredoka, Nunito e lettering che gli somigliano (tondo gonfio da app): Jack li ha bocciati per sempre. Il logo deve avere carattere e leggersi bene.
+- Un solo bottone grande «Gioca» (oppure la scritta lampeggiante «Tocca per giocare»: scegli tu quale delle due).
+- In un angolo un ingranaggio piccolo (impostazioni). Nient'altro di UI.
+- Niente altre scritte: niente sottotitoli, versioni, copyright, nomi inventati. Testi in italiano esattamente come scritti qui (se una scritta esce storpiata, rigenera).
+- Dietro e intorno al logo, la scena di MAREA descritta nel tuo gruppo. Deve far venire voglia di entrare: colori allegri, luce bella, il mondo protagonista.
+- NIENTE marchi, loghi, personaggi o font riconoscibili di altri giochi: si prende il LINGUAGGIO VISIVO (composizione, atmosfera, impaginazione), non i loghi.
+
+COME LAVORARE
+1. Per ogni schermata scrivi un prompt in inglese, dettagliato, e genera con image_gen a 1024x1536 allegando le due immagini come riferimento del mondo e della UI.
+2. GUARDA ogni risultato e boccialo da solo se: il logo «MAREA» è storpiato o somiglia ai font vietati; ci sono scritte inventate; il mondo non somiglia a MAREA (diventa realistico, liscio, Roblox, Fall Guys, cartone vettoriale); la scena non è quella chiesta; le due schermate del tuo gruppo si somigliano. In quel caso rigenera (massimo 2 rifacimenti per schermata).
+3. Copia la versione buona da $CODEX_HOME/generated_images/... al percorso indicato, in PNG.
+
+COSA CONSEGNI (solo questi file)
+- Le 2 immagini ai percorsi indicati nella parte del tuo gruppo.
+- Il file di note indicato: per ogni schermata il prompt finale in inglese, 3 righe in italiano (scena, lettering del logo, colori), quanti tentativi, cosa non ti convince.
+
+Alla fine rispondi con un riassunto breve in italiano: percorsi, cosa è venuto bene, cosa no.
+

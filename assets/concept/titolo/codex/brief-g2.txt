@@ -1,0 +1,7 @@
+IL TUO GRUPPO: G2. Percorsi: assets/concept/titolo/titolo_3_tramonto.png e assets/concept/titolo/titolo_4_cartolina.png. Note: assets/concept/titolo/codex/NOTE-g2.md.
+
+SCHERMATA 3 — «Si salpa al tramonto» (titolo_3_tramonto.png)
+Il mare al tramonto, cielo arancio-rosa-viola a fasce di pixel (niente gradiente liscio: bande di colore piatte). In primo piano l'avatar sulla sua barchetta di legno con la vela, visto di tre quarti dall'alto, che lascia una scia bianca. All'orizzonte le sagome delle isole (una con un faro, una con un castello). Logo «MAREA» grande nel cielo, lettering caldo con riflessi del tramonto e un contorno scuro, un piccolo gabbiano a pixel sulla A. Bottone «Gioca» in basso.
+
+SCHERMATA 4 — «Cartolina da viaggio» (titolo_4_cartolina.png)
+Impaginata come un poster turistico vintage anni '50-'60 rifatto a pixel: grande cornice crema, dentro l'isola del porto vista dall'alto in diagonale (torii rosso, palme, molo, mare turchese), colori pochi e decisi. Il logo «MAREA» in alto con un lettering da poster di viaggio (lettere alte e strette, ombra piena sfalsata), un francobollo a pixel con un'ancora in un angolo. «Tocca per giocare» in basso dentro la cornice come una riga di timbro postale.

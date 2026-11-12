@@ -1,0 +1,7 @@
+IL TUO GRUPPO: G3. Percorsi: assets/concept/titolo/titolo_5_falo.png e assets/concept/titolo/titolo_6_isole.png. Note: assets/concept/titolo/codex/NOTE-g3.md.
+
+SCHERMATA 5 — «Falò sulla spiaggia, di sera» (titolo_5_falo.png)
+È un gioco tra amici: sera blu sulla spiaggia del porto, un falò al centro con quattro avatar diversi (stesso stile low-poly a pixel, capelli e magliette diverse) seduti intorno su tronchi, lanterne accese sul molo, la barca ormeggiata, stelle a pixel nel cielo. Atmosfera calda e accogliente ma colori vivi, non cupi. Logo «MAREA» in alto come un'insegna luminosa calda (lettere di legno illuminate dal fuoco, contorno scuro). Bottone «Gioca» in basso, giallo acceso.
+
+SCHERMATA 6 — «Quattro isole, quattro giochi» (titolo_6_isole.png)
+Logo «MAREA» al centro su una fascia di mare turchese. Lo schermo è diviso in quattro spicchi diagonali, come le copertine dei giochi con più modalità, ognuno una scena low-poly a pixel: in alto a sinistra un kart che derapa su una pista tra le palme; in alto a destra un templare con lo scudo contro zombie verdi tra le rovine; in basso a sinistra un eroe con la torcia nell'ingresso di un dungeon; in basso a destra un orto a file con piante che sparano semi contro mostriciattoli. In ognuno l'avatar biondo con la maglietta azzurra. Logo con lettering a onde e un contorno spesso blu scuro che tiene insieme le quattro scene. «Tocca per giocare» in basso.

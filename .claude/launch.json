@@ -1,0 +1,302 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "marea-client",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "borgo-isola",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd .claude/worktrees/borgo-isola/apps/client && npx vite --port 5191 --strictPort"
+      ],
+      "port": 5191
+    },
+    {
+      "name": "corse-oggetti",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd .claude/worktrees/corse-oggetti/apps/client && npx vite --port 5323 --strictPort"
+      ],
+      "port": 5323
+    },
+    {
+      "name": "corse-pulizia",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd .claude/worktrees/corse-pulizia/apps/client && npx vite --port 5331 --strictPort"
+      ],
+      "port": 5331
+    },
+    {
+      "name": "corse-salto",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd .claude/worktrees/corse-salto/apps/client && npx vite --port 5341 --strictPort"
+      ],
+      "port": 5341
+    },
+    {
+      "name": "corse-rulli",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd .claude/worktrees/corse-rulli/apps/client && npx vite --port 5343 --strictPort"
+      ],
+      "port": 5343
+    },
+    {
+      "name": "corse-giungla",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd .claude/worktrees/corse-giungla/apps/client && npx vite --port 5345 --strictPort"
+      ],
+      "port": 5345
+    },
+    {
+      "name": "corse-hud",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd apps/client && npx vite --port 5351 --strictPort"
+      ],
+      "port": 5351
+    },
+    {
+      "name": "novita",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd .claude/worktrees/novita/apps/client && npx vite --port 5361 --strictPort"
+      ],
+      "port": 5361
+    },
+    {
+      "name": "corse-asset-hd",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd .claude/worktrees/corse-asset-hd/apps/client && npx vite --port 5371 --strictPort"
+      ],
+      "port": 5371
+    },
+    {
+      "name": "mondo-pulito",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd .claude/worktrees/mondo-pulito/apps/client && npx vite --port 5391 --strictPort"
+      ],
+      "port": 5391
+    },
+    {
+      "name": "avatar-3d",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd .claude/worktrees/avatar-3d/apps/client && npx vite --port 5381 --strictPort"
+      ],
+      "port": 5381
+    },
+    {
+      "name": "difesa-banco",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd .claude/worktrees/difesa-banco/apps/client && npx vite --port 5401 --strictPort"
+      ],
+      "port": 5401
+    },
+    {
+      "name": "difesa-cornice",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd /private/tmp/claude-501/-Users-giacomolevi-Desktop-JACK--GITHUB-marea/334a9629-383a-4c9e-92d8-3c3f2e180954/scratchpad/difesa_artifact_build && python3 -m http.server 5402 --bind 127.0.0.1"
+      ],
+      "port": 5402
+    },
+    {
+      "name": "sparo-comandi",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd .claude/worktrees/sparo-comandi/apps/client && npx vite --port 5411 --strictPort"
+      ],
+      "port": 5411
+    },
+    {
+      "name": "hud-mario",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd ../marea-hud/apps/client && npx vite --port 5421 --strictPort"
+      ],
+      "port": 5421
+    },
+    {
+      "name": "botteghe-mondo",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd .claude/worktrees/botteghe-mondo/apps/client && npx vite --port 5433 --strictPort"
+      ],
+      "port": 5433
+    },
+    {
+      "name": "prova-cartoon",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd ../marea-prova-cartoon && npx vite --port 5452 --strictPort"
+      ],
+      "port": 5452
+    },
+    {
+      "name": "prova-25d",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd ../marea-prova-25d && npx vite --port 5451 --strictPort"
+      ],
+      "port": 5451
+    },
+    {
+      "name": "prova-st",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd ../marea-prova-st && npx vite --port 5460 --strictPort"
+      ],
+      "port": 5460
+    },
+    {
+      "name": "prova-st-build",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd ../marea-prova-st && npx vite preview --port 5461 --strictPort"
+      ],
+      "port": 5461
+    },
+    {
+      "name": "prova-corse",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd ../marea-prova-corse && npx vite --port 5470 --strictPort"
+      ],
+      "port": 5470
+    },
+    {
+      "name": "prova-corse-build",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd ../marea-prova-corse && npx vite preview --port 5471 --strictPort"
+      ],
+      "port": 5471
+    },
+    {
+      "name": "prova-corse-kart-tagliato",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd ../marea-prova-corse-kart-tagliato && npx vite --port 5472 --strictPort"
+      ],
+      "port": 5472
+    },
+    {
+      "name": "prova-corse-fotogrammi",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd ../marea-prova-corse-fotogrammi && npx vite --port 5473 --strictPort"
+      ],
+      "port": 5473
+    },
+    {
+      "name": "prova-corse-effetti",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd ../marea-prova-corse-effetti && npx vite --port 5474 --strictPort"
+      ],
+      "port": 5474
+    },
+    {
+      "name": "prova-corse-fondale",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd ../marea-prova-corse-fondale && npx vite --port 5475 --strictPort"
+      ],
+      "port": 5475
+    },
+    {
+      "name": "prova-look",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd ../marea-prova-look && npx vite --port 5480 --strictPort"
+      ],
+      "port": 5480
+    },
+    {
+      "name": "prova-look-build",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd ../marea-prova-look && npx vite preview --port 5481 --strictPort"
+      ],
+      "port": 5481
+    },
+    {
+      "name": "atelier",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd ../marea-prova-look && npx vite ../marea-atelier --port 5490 --strictPort"
+      ],
+      "port": 5490
+    },
+    {
+      "name": "banco-borgo",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd .claude/worktrees/banco-borgo/apps/client && npx vite --port 5173 --strictPort --force"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "banco-pixel",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd .claude/worktrees/banco-pixel/apps/client && npx vite --port 5176 --strictPort --force"
+      ],
+      "port": 5176
+    },
+    {
+      "name": "banco-dei-pixel",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd .claude/worktrees/banco-pixel/_banco/pixel_lab && node server.mjs 5177"
+      ],
+      "port": 5177
+    }
+  ]
+}

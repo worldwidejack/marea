@@ -1,0 +1,502 @@
+<title>Mappa del codice di MAREA</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Carta nautica del codice: una colonna da leggere, quattro «acque» colorate (sala, cucina, condiviso, officina) che tornano uguali in ogni sezione. */
+:root {
+  --bg: #EEF5F3; --surface: #FFFFFF; --sunk: #E2EDEB; --ink: #13263D; --muted: #4D6070; --line: #C6D8D6;
+  --client: #2478A8; --server: #8E5A2B; --shared: #3B8740; --workshop: #776D61; --meta: #8B4FC8; --accent: #E8433F;
+  --client-bg: #DCEEF7; --server-bg: #F3E6D8; --shared-bg: #E0F0DA; --workshop-bg: #EAE6E0; --meta-bg: #EEE3F8;
+  --display: 'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif;
+  --body: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0D1A2A; --surface: #14263A; --sunk: #102033; --ink: #E3EEEC; --muted: #9FB2BE; --line: #29425C;
+  --client: #62BCE8; --server: #D9A066; --shared: #86C770; --workshop: #B9AFA3; --meta: #C59BF2; --accent: #FF6B5E;
+  --client-bg: #15344A; --server-bg: #3A2A1C; --shared-bg: #1C3A22; --workshop-bg: #2C2A28; --meta-bg: #2E2340;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0D1A2A; --surface: #14263A; --sunk: #102033; --ink: #E3EEEC; --muted: #9FB2BE; --line: #29425C;
+  --client: #62BCE8; --server: #D9A066; --shared: #86C770; --workshop: #B9AFA3; --meta: #C59BF2; --accent: #FF6B5E;
+  --client-bg: #15344A; --server-bg: #3A2A1C; --shared-bg: #1C3A22; --workshop-bg: #2C2A28; --meta-bg: #2E2340;
+  color-scheme: dark }
+
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 400 1rem/1.55 var(--body); }
+.wrap { max-width: 980px; margin: 0 auto; padding-block: 40px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.1 }
+h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 800; letter-spacing: -0.02em }
+h2 { font-size: clamp(1.5rem, 3.4vw, 2rem); font-weight: 700; letter-spacing: -0.01em }
+h3 { font-size: 1.1rem; font-weight: 700 }
+p { margin: 0 }
+code, .mono { font-family: var(--mono); font-size: 0.88em }
+.eyebrow { font: 600 0.75rem/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted) }
+.lead { font-size: 1.15rem; color: var(--muted); max-width: 62ch }
+section { display: grid; gap: 18px; margin-top: 64px }
+.sec-head { display: grid; gap: 8px }
+.sec-head p { color: var(--muted); max-width: 64ch }
+
+header { display: grid; gap: 16px }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 6px }
+.legend span { display: inline-flex; align-items: center; gap: 8px; font-size: 0.92rem }
+.dot { width: 12px; height: 12px; border-radius: 3px; flex: none; background: var(--k, var(--muted)) }
+.k-client { --k: var(--client); --kb: var(--client-bg) }
+.k-server { --k: var(--server); --kb: var(--server-bg) }
+.k-shared { --k: var(--shared); --kb: var(--shared-bg) }
+.k-workshop { --k: var(--workshop); --kb: var(--workshop-bg) }
+.k-meta { --k: var(--meta); --kb: var(--meta-bg) }
+
+/* --- La foto in grande --- */
+.big { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0 12px; align-items: stretch }
+.zone { background: var(--kb); border: 2px solid var(--k); border-radius: 14px; padding: 18px; display: grid; gap: 10px; align-content: start; min-width: 0 }
+.zone .where { font: 600 0.72rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--k) }
+.zone h3 { font-size: 1.35rem }
+.zone ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px }
+.zone li::marker { color: var(--k) }
+.wire { display: grid; align-content: center; justify-items: center; gap: 6px; color: var(--muted); font: 600 0.75rem/1.2 var(--mono); text-align: center; padding: 8px 0 }
+.wire .arrow { font-size: 1.6rem; color: var(--ink); line-height: 1 }
+.shared-band { grid-column: 1 / -1; margin-top: 12px; position: relative }
+.shared-band::before { content: ""; position: absolute; left: 25%; right: 25%; top: -12px; height: 12px;
+  border-left: 2px dashed var(--shared); border-right: 2px dashed var(--shared) }
+.shared-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px }
+.mini { background: var(--surface); border-radius: 10px; padding: 12px 14px; display: grid; gap: 4px; min-width: 0 }
+.mini b { font-family: var(--display); font-size: 1.05rem }
+.mini small { color: var(--muted); font-size: 0.9rem; line-height: 1.4 }
+.workshop-row { grid-column: 1 / -1; margin-top: 12px; border-style: dashed }
+.workshop-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px }
+
+/* --- Peso --- */
+.weight { display: flex; height: 34px; border-radius: 8px; overflow: hidden; border: 1px solid var(--line) }
+.weight div { background: var(--k); min-width: 0; position: relative }
+.weight div + div { border-left: 2px solid var(--bg) }
+.weight-key { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px 18px; font-size: 0.92rem }
+.weight-key span { display: flex; gap: 8px; align-items: center }
+.weight-key em { font-style: normal; color: var(--muted); margin-left: auto; font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: 0.82rem }
+
+/* --- Albero --- */
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
+.search { flex: 1 1 260px; display: flex; align-items: center; gap: 8px; background: var(--surface); border: 2px solid var(--line); border-radius: 10px; padding: 0 12px }
+.search:focus-within { border-color: var(--client) }
+.search input { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: 400 1rem var(--body); padding: 11px 0; outline: none }
+.search svg { flex: none; color: var(--muted) }
+button { font: 600 0.9rem var(--body); color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 10px; padding: 9px 14px; cursor: pointer }
+button:hover { border-color: var(--ink) }
+button:focus-visible, summary:focus-visible, .search input:focus-visible { outline: 3px solid var(--client); outline-offset: 2px }
+.chips { display: flex; flex-wrap: wrap; gap: 6px }
+.chip { font: 600 0.8rem var(--mono); padding: 5px 10px; border-radius: 999px; background: var(--sunk); border: 1px solid var(--line); color: var(--ink); cursor: pointer }
+.chip:hover { border-color: var(--ink) }
+.tree-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 10px 14px 6px; overflow-x: auto }
+.tree, .tree ul { list-style: none; margin: 0; padding: 0 }
+.tree ul { margin-left: 15px; padding-left: 14px; border-left: 2px solid var(--line) }
+.tree li { margin: 2px 0 }
+.tree summary { list-style: none; cursor: pointer }
+.tree summary::-webkit-details-marker { display: none }
+.node { display: grid; grid-template-columns: 18px minmax(0, 1fr) 92px; gap: 4px 8px; align-items: start; padding: 7px 8px; border-radius: 8px }
+.node:hover { background: var(--sunk) }
+.caret { width: 18px; height: 22px; display: grid; place-items: center; color: var(--muted); transition: transform .15s }
+details[open] > summary .caret { transform: rotate(90deg) }
+.leaf .caret { visibility: hidden }
+.title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; min-width: 0 }
+.fname { font: 600 0.95rem var(--mono); color: var(--k, var(--ink)); overflow-wrap: anywhere }
+.tag { font-size: 0.82rem; font-weight: 700; color: var(--k, var(--muted)); background: var(--kb, var(--sunk)); padding: 1px 8px; border-radius: 6px }
+.desc { grid-column: 2 / 4; color: var(--muted); font-size: 0.93rem; line-height: 1.45; max-width: 70ch }
+.size { display: grid; gap: 3px; justify-items: end; padding-top: 4px }
+.size i { display: block; height: 6px; border-radius: 3px; background: var(--k, var(--muted)); opacity: .75; justify-self: end }
+.size span { font: 400 0.7rem var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap }
+.tree .hit > .node, .tree .hit > summary > .node { background: var(--kb, var(--sunk)); box-shadow: inset 3px 0 0 var(--accent) }
+.empty { color: var(--muted); padding: 12px 16px }
+
+/* --- Isole --- */
+.isles { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px }
+.isle { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: grid; gap: 10px; align-content: start; min-width: 0 }
+.isle p { color: var(--muted); font-size: 0.92rem }
+.isle dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 5px 10px; font-size: 0.86rem }
+.isle dt { display: flex; align-items: center; gap: 6px; color: var(--muted); white-space: nowrap }
+.isle dd { margin: 0; font-family: var(--mono); font-size: 0.8rem; overflow-wrap: anywhere; padding-top: 1px }
+
+/* --- Viaggio --- */
+.journey { display: grid; gap: 0; counter-reset: s }
+.step { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 14px; position: relative; padding-bottom: 18px }
+.step:not(:last-child)::after { content: ""; position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: var(--line) }
+.num { width: 44px; height: 44px; border-radius: 50%; background: var(--kb); border: 2px solid var(--k); display: grid; place-items: center; font: 800 1.1rem var(--display); color: var(--k) }
+.step div:last-child { display: grid; gap: 4px; padding-top: 8px; min-width: 0 }
+.step p { color: var(--muted); font-size: 0.95rem }
+.callout { background: var(--shared-bg); border-left: 4px solid var(--shared); border-radius: 0 10px 10px 0; padding: 14px 16px; display: grid; gap: 6px }
+.callout p { color: var(--ink) }
+
+/* --- Consegna --- */
+.pipe { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px }
+.pipe div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: grid; gap: 4px; align-content: start; min-width: 0; position: relative }
+.pipe b { font-family: var(--display); font-size: 1rem }
+.pipe small { color: var(--muted); font-size: 0.85rem; line-height: 1.35 }
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px }
+.rules div { border-top: 3px solid var(--accent); padding-top: 10px; display: grid; gap: 4px }
+.rules p { color: var(--muted); font-size: 0.93rem }
+footer { margin-top: 64px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 16px }
+
+@media (max-width: 820px) {
+  .workshop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .pipe { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .rules { grid-template-columns: 1fr }
+}
+@media (max-width: 640px) {
+  .big { grid-template-columns: 1fr }
+  .wire { grid-auto-flow: column; gap: 10px; padding: 10px 0 }
+  .wire .arrow { transform: rotate(90deg) }
+  .shared-band::before { display: none }
+  .shared-grid { grid-template-columns: 1fr }
+  .node { grid-template-columns: 18px minmax(0, 1fr) 58px }
+  .size span { font-size: 0.64rem }
+}
+@media (prefers-reduced-motion: reduce) { .caret { transition: none } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">worldwidejack/marea · fotografia del 20 ottobre 2026 · 1.375 file</span>
+    <h1>Mappa del codice di MAREA</h1>
+    <p class="lead">Com'è fatto il gioco dentro, spiegato senza codice. Ogni cartella ha un compito; qui sotto trovi il quadro generale, l'albero completo con cosa fa ogni pezzo, e dove sta ogni isola.</p>
+    <div class="legend">
+      <span class="k-client"><i class="dot"></i>La sala: quello che vedi sul telefono</span>
+      <span class="k-server"><i class="dot"></i>La cucina: il server su internet</span>
+      <span class="k-shared"><i class="dot"></i>Condiviso: lo usano tutti e due</span>
+      <span class="k-workshop"><i class="dot"></i>L'officina: serve a fare il gioco, non va online</span>
+      <span class="k-meta"><i class="dot"></i>Istruzioni per i Claude</span>
+    </div>
+  </header>
+
+  <section id="foto">
+    <div class="sec-head">
+      <span class="eyebrow">1 · La foto in grande</span>
+      <h2>Come un ristorante: sala, cucina e ricettario</h2>
+      <p>MAREA sono due programmi che si parlano. Uno gira nel browser di chi gioca, l'altro su Cloudflare. In mezzo, tre pacchetti di regole e dati che usano tutti e due.</p>
+    </div>
+    <div class="big">
+      <div class="zone k-client">
+        <span class="where">nel tuo telefono o PC</span>
+        <h3>La sala · <code>apps/client</code></h3>
+        <ul>
+          <li>disegna il mondo 3D (con la libreria Three.js)</li>
+          <li>legge il pollice, la tastiera e il mouse</li>
+          <li>mostra bottoni, menù, pannelli e minigiochi</li>
+          <li>fa girare le partite in tempo reale</li>
+        </ul>
+      </div>
+      <div class="wire"><span class="arrow">⇄</span><span>internet<br>richieste e<br>connessione<br>in diretta</span></div>
+      <div class="zone k-server">
+        <span class="where">su Cloudflare</span>
+        <h3>La cucina · <code>apps/server</code></h3>
+        <ul>
+          <li>sa chi sei dal tuo link personale</li>
+          <li>salva la tua isola, monete e oggetti</li>
+          <li>rigioca le partite per controllare che nessuno bari</li>
+          <li>fa vedere gli amici online e organizza gare e sfide</li>
+        </ul>
+      </div>
+      <div class="zone k-shared shared-band">
+        <span class="where">packages · usati da sala e cucina</span>
+        <div class="shared-grid">
+          <div class="mini"><b>Il regolamento · <code>sim</code></b><small>Le regole pure: movimento, economia, minigiochi, dungeon, corse. Identiche ovunque.</small></div>
+          <div class="mini"><b>Il ricettario · <code>content</code></b><small>Numeri e liste in file di dati: prezzi, premi, isole, mobili, testi.</small></div>
+          <div class="mini"><b>Le comande · <code>protocol</code></b><small>Il formato dei messaggi tra telefono e server, per parlare la stessa lingua.</small></div>
+        </div>
+      </div>
+      <div class="zone k-workshop workshop-row">
+        <span class="where">l'officina · servono a costruire, non finiscono nel gioco</span>
+        <div class="workshop-grid">
+          <div class="mini"><b><code>assets</code></b><small>Modelli 3D in Blender e concept art</small></div>
+          <div class="mini"><b><code>tests</code></b><small>Robot che giocano e controllano</small></div>
+          <div class="mini"><b><code>tools</code></b><small>Script che fanno lavori</small></div>
+          <div class="mini"><b><code>docs</code></b><small>Le decisioni scritte</small></div>
+          <div class="mini"><b><code>.github</code></b><small>Controlli e messa online</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="peso">
+    <div class="sec-head">
+      <span class="eyebrow">2 · Quanto pesa ogni parte</span>
+      <h2>Circa 137.000 righe, 4 su 10 nella sala</h2>
+      <p>Una riga è più o meno un'istruzione. I numeri sono arrotondati e non contano immagini e modelli 3D.</p>
+    </div>
+    <div class="weight" id="weight" role="img" aria-label="Righe di codice per parte del progetto"></div>
+    <div class="weight-key" id="weight-key"></div>
+  </section>
+
+  <section id="albero">
+    <div class="sec-head">
+      <span class="eyebrow">3 · L'albero</span>
+      <h2>Ogni cartella, cosa ci sta dentro</h2>
+      <p>Tocca una cartella per aprirla. La barretta a destra dice quanto è grande. Cerca una parola (per esempio «corse», «monete», «barca») per vedere dove se ne parla.</p>
+    </div>
+    <div class="toolbar">
+      <label class="search" for="q">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <input id="q" type="search" placeholder="Cerca nell'albero…" autocomplete="off">
+      </label>
+      <button type="button" id="open-all">Apri tutto</button>
+      <button type="button" id="close-all">Chiudi tutto</button>
+    </div>
+    <div class="chips" id="chips" aria-label="Ricerche veloci"></div>
+    <div class="tree-box"><ul class="tree" id="tree"></ul><p class="empty" id="empty" hidden>Nessuna cartella parla di questo. Prova con un'altra parola.</p></div>
+  </section>
+
+  <section id="isole">
+    <div class="sec-head">
+      <span class="eyebrow">4 · Dove sta ogni isola</span>
+      <h2>Un gioco è sparso in quattro o cinque posti</h2>
+      <p>Quando chiedi a Claude di cambiare le Corse, lui tocca di solito più cartelle insieme: l'aspetto nella sala, le regole nel regolamento, i numeri nel ricettario, a volte la cucina. Qui c'è la mappa per ogni modalità.</p>
+    </div>
+    <div class="isles" id="isles"></div>
+  </section>
+
+  <section id="viaggio">
+    <div class="sec-head">
+      <span class="eyebrow">5 · Un viaggio dentro il codice</span>
+      <h2>Cosa succede quando finisci una regata</h2>
+      <p>Seguiamo una partita dal pollice fino alle monete in tasca, per vedere le parti lavorare insieme.</p>
+    </div>
+    <div class="journey">
+      <div class="step k-client"><span class="num">1</span><div><h3>Giochi sul telefono</h3><p><code>game/regata.ts</code> legge il pollice 60 volte al secondo e chiede al regolamento (<code>sim/minigames/regata</code>) dove va la barca. <code>render/</code> la disegna, <code>ui/</code> mostra boe e tempo.</p></div></div>
+      <div class="step k-client"><span class="num">2</span><div><h3>Il telefono si segna ogni mossa</h3><p>Non manda il punteggio: manda la lista dei comandi che hai dato (<code>sim/replay.ts</code> la impacchetta) e il «seme» della partita. Ci pensa <code>net/api.ts</code>.</p></div></div>
+      <div class="step k-server"><span class="num">3</span><div><h3>La cucina riceve</h3><p><code>worker.ts</code> smista la richiesta, <code>auth.ts</code> capisce chi sei dal tuo link, e la passa al tuo cassetto personale, <code>do/Lot.ts</code>.</p></div></div>
+      <div class="step k-shared"><span class="num">4</span><div><h3>La cucina rigioca la tua partita</h3><p>Il cassetto usa lo stesso identico regolamento del telefono e rifà la regata coi tuoi comandi. Se il tempo torna, la medaglia è vera.</p></div></div>
+      <div class="step k-shared"><span class="num">5</span><div><h3>Paga, secondo il ricettario</h3><p>Il premio in monete viene da <code>content/balance.json</code>; i conti li tiene <code>sim/economy</code>, che controlla sempre che nessuna moneta nasca dal nulla.</p></div></div>
+      <div class="step k-client"><span class="num">6</span><div><h3>Le monete compaiono in alto a sinistra</h3><p>La risposta torna al telefono e <code>ui/hud_allegro.ts</code> aggiorna la pillola delle monete.</p></div></div>
+    </div>
+    <div class="callout">
+      <h3>Perché ai Claude si dice «sim deve restare puro»</h3>
+      <p>Il passo 4 funziona solo se il regolamento dà gli stessi numeri, al millesimo, sul telefono e sul server. Per questo in <code>packages/sim</code> sono vietati il caso vero, l'orologio e alcune funzioni matematiche che su computer diversi danno risultati leggermente diversi. Il caso si fa con un dado «col seme» (<code>rng.ts</code>), che rifà sempre la stessa sequenza.</p>
+    </div>
+  </section>
+
+  <section id="consegna">
+    <div class="sec-head">
+      <span class="eyebrow">6 · Da una richiesta al gioco online</span>
+      <h2>Il giro di ogni modifica</h2>
+      <p>È quello che fa il comando <code>/consegna</code>. Nessuno mette online a mano: lo fa GitHub, solo se tutti i controlli sono verdi.</p>
+    </div>
+    <div class="pipe">
+      <div><span class="eyebrow">tu</span><b>Chiedi</b><small>a Claude cosa vuoi cambiare. Si apre una issue.</small></div>
+      <div><span class="eyebrow">Claude</span><b>Ramo</b><small>una copia a parte di <code>main</code>, col tuo nome.</small></div>
+      <div><span class="eyebrow">Claude</span><b>Pull request</b><small>la proposta di modifica, con screenshot.</small></div>
+      <div><span class="eyebrow">GitHub</span><b>Controlli</b><small><code>pr.yml</code> fa girare i test robot.</small></div>
+      <div><span class="eyebrow">GitHub</span><b>Merge</b><small>la modifica entra in <code>main</code>, la versione ufficiale.</small></div>
+      <div><span class="eyebrow">GitHub</span><b>Online</b><small><code>deploy.yml</code> la manda su Cloudflare.</small></div>
+    </div>
+    <div class="rules">
+      <div><h3>main mai rotto</h3><p>Se i controlli sono rossi non si unisce niente: prima si sistema.</p></div>
+      <div><h3>I numeri stanno nel ricettario</h3><p>Prezzi e premi si cambiano in <code>packages/content</code>, non dentro il codice.</p></div>
+      <div><h3>Prima il telefono</h3><p>Tutto si prova a misura di telefono, con un pollice solo.</p></div>
+    </div>
+  </section>
+
+  <footer>Fatta leggendo il repo il 20 ottobre 2026 (ramo <code>jack/hud-fedele</code>). Il dettaglio tecnico per i Claude sta in <code>docs/CONTRACTS.md</code> e <code>docs/TECH.md</code>. Il codice cambia ogni giorno: se una cartella nuova non è qui, chiedete a Claude di aggiornare la mappa.</footer>
+</div>
+
+<script>
+// k: client | server | shared | workshop | meta · r: righe approssimate · o: aperto di partenza
+const T = [
+ { n: 'apps/', t: 'le due app vere', k: 'client', o: true, d: 'Il gioco che si apre nel browser e il server che sta su internet.', c: [
+  { n: 'client/', t: 'la sala', k: 'client', r: 55500, o: true, d: 'Tutto quello che succede nel telefono o nel PC di chi gioca. Usa Three.js per il 3D e Vite per impacchettare. Niente logica dei soldi: quella la decide il server.', c: [
+   { n: 'index.html', t: 'porta d\'ingresso', k: 'client', d: 'La pagina che il browser apre per prima quando vai sul link del gioco.' },
+   { n: 'prova*.html', t: 'banchi di prova', k: 'client', d: '10 pagine a parte (provapiste, provagarage, provahub, provasparo, provadifesa, provadiscesa3d, prova3d, provapixel, provascena, provahubvista) per provare un pezzo da solo, fuori dal mondo vero. Si aprono aggiungendo il nome al link.' },
+   { n: 'public/', t: 'scenografie pronte', k: 'client', d: 'File serviti così come sono: le icone dell\'app e la cartella assets/ con 325 modelli 3D pronti (.glb), l\'atlas dei colori, i font, gli sprite. Circa 20 MB.' },
+   { n: 'vite.config.ts', t: 'impacchettatore', k: 'client', d: 'Impostazioni di Vite, il programma che trasforma il codice in file leggeri per il browser.' },
+   { n: 'src/', t: 'il codice della sala', k: 'client', o: true, d: 'Diviso per mestiere (disegno, mondo, interfaccia, rete) e per isola.', c: [
+    { n: 'main.ts', t: 'l\'accensione', k: 'client', r: 455, d: 'Avvia il disegno, il mondo e il ciclo che gira 60 volte al secondo. È il primo pezzo di codice che parte.' },
+    { n: 'flags.ts', t: 'interruttori', k: 'client', r: 36, d: 'Opzioni lette dal link, per esempio ?fps per vedere i fotogrammi al secondo o ?test per i robot dei test.' },
+    { n: 'game/', t: 'il mondo che vivi', k: 'client', r: 9700, d: 'Avatar, barca, la tua isola, Borgo Marea e le botteghe, il porto, la casa e gli arredi, la pala, le emote, gli ingressi delle isole, i minigiochi universali (pesca, perle, regata, consegne). world.ts è il direttore d\'orchestra che mette insieme mondo, persone e rete.' },
+    { n: 'render/', t: 'luci e macchina da presa', k: 'client', r: 5600, d: 'La scena 3D: camera a diorama, acqua, cielo, effetto pixel a metà risoluzione, isole viste da vicino e da lontano, nuvole, meteo, contorni, ciclo giorno e notte.' },
+    { n: 'ui/', t: 'tutto ciò che sta sopra il 3D', k: 'client', r: 9400, d: 'HUD (monete, campanella, bottoni), menù, pannelli delle botteghe, minimappa, editor dell\'avatar e della barca, schermate dei minigiochi, impostazioni, modalità foto, guida. Fatta in HTML e CSS, senza librerie.' },
+    { n: 'net/', t: 'il postino', k: 'client', r: 600, d: 'Parla col server. api.ts manda le richieste (compra, salva, consegna la partita); client.ts tiene la connessione in diretta che ti fa vedere gli amici muoversi.' },
+    { n: 'audio/', t: 'suoni e musica', k: 'client', r: 1100, d: 'Musica, rumori d\'ambiente, effetti, l\'inno, il motore dei kart.' },
+    { n: 'corse/', t: 'Isola delle Corse', k: 'client', r: 9300, d: 'Il kart alla Mario Kart: piste 3D, hub alla Diddy Kong Racing, veicoli e animali piloti, oggetti da lanciare, fondali, HUD e risultati, gara tra amici, discesa.' },
+    { n: 'rpg/', t: 'Mondo Sotterraneo', k: 'client', r: 8000, d: 'La parte GDR: i dungeon, il personaggio con armi e livelli, il combattimento, il forziere, il Tavolo Alchemico e la Serra.' },
+    { n: 'templari/', t: 'Isola dei Templari', k: 'client', r: 4900, d: 'Le ondate di crociati zombie attorno alla chiesa, le classi dell\'eroe, le partite insieme.' },
+    { n: 'adrenalina/', t: 'Isola dell\'Adrenalina', k: 'client', r: 1300, d: 'Snowboard e bici giù dalla montagna: comandi a un pollice, funivia, cartelli delle piste, il fantasma del record da battere.' },
+    { n: 'difesa/', t: 'Isola della Difesa', k: 'client', r: 1400, d: 'Il tower defense a corsie alla Plants vs Zombies: l\'orto davanti al casale.' },
+    { n: 'sparo/', t: 'sparatutto (prova)', k: 'client', r: 1700, d: 'Sparatutto a missioni alla GoldenEye. Per ora vive nel banco di prova provasparo.html, non nel mondo.' },
+    { n: 'prova3d/ · provapixel/', t: 'prove di stile', k: 'client', r: 2050, d: 'Il codice dei banchi di prova sul look: il «3D dipinto» al tramonto e le prove a pixel.' },
+    { n: 'test/', t: 'aggancio per i robot', k: 'client', r: 27, d: 'Una piccola porta che permette ai test automatici di comandare il gioco dall\'esterno.' }
+   ]}
+  ]},
+  { n: 'server/', t: 'la cucina e la cassa', k: 'server', r: 3400, o: true, d: 'Gira su Cloudflare (piano gratuito). Tiene i salvataggi, decide l\'ora ufficiale, controlla i punteggi e mette in contatto gli amici.', c: [
+   { n: 'src/worker.ts', t: 'il centralino', k: 'server', d: 'Ogni richiesta che arriva dai telefoni passa da qui e viene smistata verso la stanza giusta.' },
+   { n: 'src/auth.ts', t: 'il buttafuori', k: 'server', d: 'Dal tuo link personale (col codice segreto) capisce chi sei. Niente password.' },
+   { n: 'src/clock.ts', t: 'l\'orologio ufficiale', k: 'server', d: 'L\'ora la decide il server, non il telefono: così spostare l\'orologio non fa produrre di più l\'isola.' },
+   { n: 'src/db.ts', t: 'lo schedario', k: 'server', d: 'Legge e scrive nel database D1: persone, inviti, case del Borgo.' },
+   { n: 'src/feed.ts · porto_amici.ts · adrenalina.ts', t: 'servizi', k: 'server', d: 'I testi del feed delle sfide, il porto tra amici (tabellone dei record e Faro comune), le classifiche delle discese.' },
+   { n: 'src/do/', t: 'le stanze sempre accese', k: 'server', o: true, d: 'Ogni «Durable Object» è una stanza sul server che ricorda una cosa e la tiene in ordine, una richiesta alla volta.', c: [
+    { n: 'Lot.ts', t: 'la tua isola', k: 'server', d: 'Un cassetto per ogni giocatore: monete, casa, oggetti, salvataggi. Rigioca le partite per controllarle. lot_rpg, lot_templari e lot_arena sono gli scomparti del cassetto per GDR, Templari e Arena.' },
+    { n: 'Zone.ts', t: 'la piazza', k: 'server', d: 'Chi è online e dove si trova, aggiornato 10 volte al secondo. È quello che ti fa vedere gli amici.' },
+    { n: 'Sfide.ts', t: 'il notaio dell\'arcipelago', k: 'server', d: 'Unica per tutti: sfide con posta, feed, tabellone del porto, buche scavate con la pala, record delle discese (bucheStore, disceseStore, feedStore, portoStore).' },
+    { n: 'GaraAmici.ts', t: 'sala d\'attesa delle corse', k: 'server', d: 'Raccoglie chi vuole correre insieme e dà il via a tutti nello stesso istante.' },
+    { n: 'Spedizioni.ts', t: 'squadre dei dungeon', k: 'server', d: 'Mette insieme la squadra all\'ingresso di un dungeon e la tiene sincronizzata.' },
+    { n: 'TemplariInsieme.ts', t: 'Templari in compagnia', k: 'server', d: 'La sala alla porta della chiesa e le partite a ondate in più giocatori.' },
+    { n: 'Arena.ts', t: 'duelli 1 contro 1', k: 'server', d: 'Coda veloce e sale con codice per i duelli PvP dell\'Arena.' }
+   ]},
+   { n: 'migrations/', t: 'storia del database', k: 'server', d: '5 file che descrivono come è cambiata la struttura del database. Ogni modifica è un file nuovo col numero successivo: i vecchi non si riscrivono mai.' },
+   { n: 'wrangler.jsonc', t: 'scheda per Cloudflare', k: 'server', d: 'Dice a Cloudflare quali stanze esistono, quale database usare e dove sono i file del gioco.' },
+   { n: 'scripts/', t: 'attrezzi del server', k: 'server', d: 'Per esempio invito_gruppo.mjs, che crea i codici d\'invito per gli amici.' }
+  ]}
+ ]},
+ { n: 'packages/', t: 'pezzi condivisi', k: 'shared', o: true, d: 'Li usano sia la sala che la cucina. Sono il motivo per cui telefono e server vanno d\'accordo.', c: [
+  { n: 'sim/', t: 'il regolamento', k: 'shared', r: 21200, d: 'Le regole del gioco in forma pura: come si muovono avatar e barca, come funzionano monete e minigiochi, dungeon, corse, ondate. Non sa niente di grafica. Gira identico sul telefono e sul server, così il server può rigiocare la tua partita.', c: [
+   { n: 'rng.ts', t: 'il dado col seme', k: 'shared', r: 47, d: 'La casualità del gioco: partendo dallo stesso «seme» rifà sempre la stessa sequenza di numeri.' },
+   { n: 'trig.ts', t: 'matematica fatta in casa', k: 'shared', r: 89, d: 'Seni, coseni e angoli calcolati in un modo che dà lo stesso risultato su ogni computer.' },
+   { n: 'replay.ts', t: 'il registratore', k: 'shared', r: 60, d: 'Impacchetta i comandi di una partita e la rigioca da capo.' },
+   { n: 'world/', t: 'mappa e movimento', k: 'shared', r: 600, d: 'La griglia delle isole (celle da 2 metri), dove si può camminare o navigare, come si muovono avatar e barca.' },
+   { n: 'economy/', t: 'il libro contabile', k: 'shared', r: 2300, d: 'Monete, casa e ampliamenti, decorazioni, record, Faro comune, sfide con posta. Controlla sempre che nessuna moneta nasca dal nulla.' },
+   { n: 'minigames/', t: 'regole dei minigiochi', k: 'shared', r: 3600, d: 'Regata, pesca, caccia alle perle, consegne, ingorgo al porto, pinguini, carpe koi, arrembaggio, fuga dalla lava. Ognuno ha anche un «pilota automatico» che i test usano per giocarlo.' },
+   { n: 'dungeon/ · rpg/', t: 'regole del GDR', k: 'shared', r: 7200, d: 'Dungeon, nemici, combattimento, livelli e oggetti del personaggio.' },
+   { n: 'corse/ · templari/ · adrenalina/ · arena/ · difesa/ · sparo/', t: 'regole delle isole', k: 'shared', r: 7000, d: 'La fisica del kart, le ondate dei Templari, la discesa in snowboard, i duelli, le corsie della Difesa, lo sparatutto.' },
+   { n: 'meteo.ts', t: 'il tempo che fa', k: 'shared', r: 209, d: 'Dove sono le nuvole e dove piove, calcolato uguale per tutti dall\'ora del server.' },
+   { n: 'test/', t: 'esami del regolamento', k: 'shared', r: 13500, d: '93 file di test che controllano che le regole diano sempre i risultati attesi. Le «fixture d\'oro» sono partite registrate col risultato giusto.' }
+  ]},
+  { n: 'content/', t: 'il ricettario', k: 'shared', r: 6600, d: 'Numeri e liste del gioco in file di dati (.json), non in codice. Per cambiare un prezzo o un premio si tocca qui.', c: [
+   { n: 'balance.json', t: 'l\'economia', k: 'shared', d: 'Monete di partenza, premi dei minigiochi, poste delle sfide.' },
+   { n: 'islands.json · archipelago.json', t: 'le mappe', k: 'shared', d: 'Le isole disegnate a caratteri (~ acqua, . sabbia, g erba…) e dove stanno nell\'arcipelago.' },
+   { n: 'avatar.json · mobili.json · decor.json · borgo.json', t: 'cataloghi', k: 'shared', d: 'Pelle, capelli, vestiti e cappelli; mobili della casa; decorazioni; le botteghe e le 30 case del Borgo.' },
+   { n: 'gente.json · missioni.json · diario.json · traguardi.json', t: 'personaggi e testi', k: 'shared', d: 'Le persone del porto e le loro battute, le missioni della bacheca, il diario del capitano, i traguardi.' },
+   { n: 'corse/ · rpg/ · templari/ · adrenalina/ · arena/ · minigames/', t: 'dati delle isole', k: 'shared', d: 'Piste, veicoli, armi, nemici, ondate e impostazioni di ogni minigioco.' },
+   { n: 'schema.ts · index.ts', t: 'il correttore', k: 'shared', d: 'Controlla che i dati siano scritti bene (niente prezzo mancante, niente nome doppio) e li mette a disposizione del resto.' }
+  ]},
+  { n: 'protocol/', t: 'le comande', k: 'shared', r: 440, d: 'Il formato dei messaggi tra telefono e server: cosa si può dire e come. Se le versioni non combaciano, il telefono ricarica il gioco.' }
+ ]},
+ { n: 'assets/', t: 'laboratorio scenografie', k: 'workshop', d: 'I sorgenti della grafica (circa 355 MB). Qui si fabbrica; la versione leggera finisce in apps/client/public/assets.', c: [
+  { n: 'blender/', t: 'fabbrica dei modelli 3D', k: 'workshop', r: 13400, d: 'Script Python che costruiscono in Blender edifici, kart, piloti, dungeon, mobili, terreno, oggetti. Si lanciano e Blender sforna i modelli.' },
+  { n: 'atlas/', t: 'la tavolozza', k: 'workshop', d: 'L\'unica immagine con tutti i colori e le texture del gioco: ogni modello pesca da qui.' },
+  { n: 'concept/', t: 'concept art', k: 'workshop', d: 'Proposte e reference generate: avatar, corse, difesa, botteghe, minimappa, schermata iniziale, interfaccia.' },
+  { n: 'ai/', t: 'modelli fatti con l\'AI', k: 'workshop', d: 'L\'avatar low-poly generato con l\'AI e approvato.' },
+  { n: 'licenses.md', t: 'licenze', k: 'workshop', d: 'Da dove viene ogni asset esterno e con quale licenza si può usare.' }
+ ]},
+ { n: 'tests/', t: 'gli ispettori', k: 'workshop', r: 14700, d: 'Robot che aprono il gioco in un browser invisibile, lo giocano da soli e controllano che funzioni.', c: [
+  { n: 'run.mjs', t: 'il capo degli ispettori', k: 'workshop', d: 'Lancia i test: quelli veloci (static, types, sim, boot) in un minuto, tutti insieme in circa 10 minuti.' },
+  { n: 'e2e/', t: 'le prove sul campo', k: 'workshop', d: '83 prove, una per pezzo di gioco: avatar, barca, borgo, casa, pala, corse, templari, minimappa, HUD… Salvano screenshot in tests/out/ da guardare.' },
+  { n: 'lib/', t: 'attrezzi degli ispettori', k: 'workshop', d: 'Il browser finto, il server di prova, il controllo della palette.' }
+ ]},
+ { n: 'tools/', t: 'l\'officina', k: 'workshop', r: 5000, d: 'Script che fanno lavori pesanti al posto nostro.', c: [
+  { n: 'build.mjs', t: 'impacchetta e pesa', k: 'workshop', d: 'Prepara il gioco per andare online e fa fallire tutto se diventa troppo pesante per il telefono.' },
+  { n: 'check_static.mjs', t: 'il vigile', k: 'workshop', d: 'Controlla le regole di codice, per esempio che nel regolamento non ci sia il caso vero o l\'orologio.' },
+  { n: 'build_assets.mjs · export_gltf.py', t: 'da Blender al gioco', k: 'workshop', d: 'Portano i modelli fatti in Blender nel formato leggero che usa il gioco.' },
+  { n: 'corse_piste.mjs · ingorgo_livelli.mjs · …', t: 'generatori', k: 'workshop', d: 'Disegnano piste, sentieri di discesa, livelli dell\'ingorgo e dei pinguini, sprite e icone.' }
+ ]},
+ { n: 'docs/', t: 'la biblioteca', k: 'workshop', d: 'Le decisioni scritte. I Claude le leggono prima di lavorare.', c: [
+  { n: 'GDD.md', t: 'com\'è il gioco', k: 'workshop', d: 'Il documento di design: vince su tutto.' },
+  { n: 'VISIONE.md', t: 'dove va il gioco', k: 'workshop', d: 'La rotta decisa da Jack il 14 ottobre: per un lavoro nuovo si legge prima questa.' },
+  { n: 'ART_BIBLE.md', t: 'il look', k: 'workshop', d: 'La palette di 24 colori, i pixel, lo stile dei modelli.' },
+  { n: 'TECH.md · CONTRACTS.md · PROTOCOL.md', t: 'per i Claude', k: 'workshop', d: 'Architettura, mappa tecnica del codice, messaggi tra telefono e server.' },
+  { n: 'ROADMAP.md · BACKLOG.md · CONTRIBUIRE.md', t: 'tappe e regole', k: 'workshop', d: 'Le tappe fatte e le deviazioni, le idee parcheggiate, come si lavora in gruppo.' },
+  { n: 'CORSE · RPG · TEMPLARI · ADRENALINA · ARENA · DIFESA · SPARO · MOBILI', t: 'una bibbia per isola', k: 'workshop', d: 'Il design di ogni modalità, scritto da chi l\'ha proposta.' },
+  { n: 'mappa_codice.html', t: 'questa pagina', k: 'workshop', d: 'La mappa che stai leggendo.' }
+ ]},
+ { n: '.github/', t: 'il caposala automatico', k: 'workshop', d: 'Le regole che GitHub esegue da solo.', c: [
+  { n: 'workflows/pr.yml', t: 'controlla ogni proposta', k: 'workshop', d: 'A ogni pull request fa girare i test. Rosso = non si unisce.' },
+  { n: 'workflows/deploy.yml', t: 'mette online', k: 'workshop', d: 'Quando main passa tutti i test, manda il gioco su Cloudflare.' },
+  { n: 'workflows/rollback.yml', t: 'torna indietro', k: 'workshop', d: 'Rimette online la versione di prima se quella nuova ha un problema.' },
+  { n: 'ISSUE_TEMPLATE · pull_request_template.md', t: 'moduli', k: 'workshop', d: 'Lo schema da riempire per una issue o una PR.' }
+ ]},
+ { n: 'CLAUDE.md · AGENTS.md · AI_LEGGI_PRIMA.md · .claude/ · .agents/', t: 'istruzioni per i Claude', k: 'meta', d: 'Le regole del gruppo che ogni Claude (o Codex) legge da solo all\'apertura, e il comando /consegna.' },
+ { n: 'package.json · package-lock.json', t: 'la lista della spesa', k: 'meta', d: 'Quali librerie servono (Three.js, Vite, Wrangler…) e i comandi come npm run dev o npm test.' },
+ { n: 'README.md', t: 'la copertina', k: 'meta', d: 'La presentazione del progetto.' }
+];
+
+const ISLES = [
+ { t: 'Arcipelago, la tua isola e la barca', d: 'Il mondo di base: camminare, navigare, la casa che produce.', sala: 'game/world.ts · avatar · boat · lot · render/', reg: 'sim/world · sim/economy', ric: 'islands.json · archipelago.json · balance.json', cuc: 'do/Lot.ts · do/Zone.ts' },
+ { t: 'Borgo Marea e le botteghe', d: 'La città delle 30 case, i negozi, la pala e le buche.', sala: 'game/borgo.ts · negozio.ts · pala.ts · arreda.ts', reg: 'sim/economy', ric: 'borgo.json · mobili.json · decor.json', cuc: 'do/Sfide.ts (bucheStore) · do/Lot.ts' },
+ { t: 'Minigiochi universali e a tema', d: 'Pesca, perle, regata, consegne, ingorgo, pinguini, koi, arrembaggio, lava.', sala: 'game/pesca · perle · regata · ui/ (schermate)', reg: 'sim/minigames', ric: 'content/minigames/', cuc: 'do/Lot.ts (rigioca) · do/Sfide.ts' },
+ { t: 'Isola delle Corse', d: 'Kart alla Mario Kart, hub, gare tra amici.', sala: 'apps/client/src/corse/', reg: 'sim/corse', ric: 'content/corse/', cuc: 'do/GaraAmici.ts', doc: 'docs/CORSE.md' },
+ { t: 'Mondo Sotterraneo', d: 'Dungeon, personaggio, forziere, alchimia.', sala: 'apps/client/src/rpg/', reg: 'sim/dungeon · sim/rpg', ric: 'content/rpg/', cuc: 'do/lot_rpg.ts · do/Spedizioni.ts', doc: 'docs/RPG.md' },
+ { t: 'Isola dei Templari', d: 'Ondate di crociati zombie attorno alla chiesa.', sala: 'apps/client/src/templari/', reg: 'sim/templari', ric: 'content/templari/', cuc: 'do/lot_templari.ts · do/TemplariInsieme.ts', doc: 'docs/TEMPLARI.md' },
+ { t: 'Isola dell\'Adrenalina', d: 'Snowboard e bici giù dalla montagna.', sala: 'apps/client/src/adrenalina/', reg: 'sim/adrenalina', ric: 'content/adrenalina/', cuc: 'do/Sfide.ts (disceseStore)', doc: 'docs/ADRENALINA.md' },
+ { t: 'Isola dell\'Arena', d: 'Duelli PvP 1 contro 1.', sala: 'game/arena.ts', reg: 'sim/arena', ric: 'content/arena/', cuc: 'do/Arena.ts · do/lot_arena.ts', doc: 'docs/ARENA.md' },
+ { t: 'Isola della Difesa', d: 'L\'orto a corsie alla Plants vs Zombies.', sala: 'apps/client/src/difesa/ · game/difesa.ts', reg: 'sim/difesa', ric: 'difesa.json', cuc: 'do/Lot.ts', doc: 'docs/DIFESA.md' },
+ { t: 'Sparatutto a missioni', d: 'Ancora nel banco di prova provasparo.html.', sala: 'apps/client/src/sparo/', reg: 'sim/sparo', ric: 'sparo.json', cuc: 'non ancora', doc: 'docs/SPARO.md' }
+];
+
+const WEIGHT = [
+ ['La sala (client)', 'client', 55500], ['Regolamento (sim)', 'shared', 21200], ['Esami del regolamento', 'shared', 13500],
+ ['Ispettori (tests)', 'workshop', 14700], ['Modelli Blender', 'workshop', 13400], ['Ricettario (content)', 'shared', 6600],
+ ['Officina (tools)', 'workshop', 5000], ['Biblioteca (docs)', 'workshop', 3500], ['Cucina (server)', 'server', 3400], ['Comande (protocol)', 'shared', 440]
+];
+
+const $ = s => document.querySelector(s);
+const fmt = n => n >= 1000 ? (Math.round(n / 100) / 10).toString().replace('.', ',') + ' mila' : String(n);
+const MAX = 9700; // la cartella più grande dentro l'albero (game/)
+
+// Peso
+const tot = WEIGHT.reduce((a, w) => a + w[2], 0);
+$('#weight').innerHTML = WEIGHT.map(([l, k, r]) => `<div class="k-${k}" style="flex:${r}" title="${l}: ${fmt(r)} righe"></div>`).join('');
+$('#weight-key').innerHTML = WEIGHT.map(([l, k, r]) => `<span class="k-${k}"><i class="dot"></i>${l}<em>${fmt(r)}</em></span>`).join('');
+
+// Albero
+const nodes = [];
+function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;') }
+function row(n, hasKids) {
+  const w = n.r ? Math.max(4, Math.min(100, Math.sqrt(n.r / MAX) * 100)) : 0;
+  const size = n.r ? `<span class="size"><i style="width:${w}%"></i><span>${fmt(n.r)} righe</span></span>` : '<span></span>';
+  return `<div class="node k-${n.k}${hasKids ? '' : ' leaf'}"><span class="caret" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M3 1.5 7 5l-4 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="title"><span class="fname">${esc(n.n)}</span><span class="tag">${esc(n.t)}</span></span>${size}<p class="desc">${esc(n.d)}</p></div>`;
+}
+function build(list, ul, parent) {
+  for (const n of list) {
+    const li = document.createElement('li');
+    const rec = { n, li, parent, kids: [], text: (n.n + ' ' + n.t + ' ' + n.d).toLowerCase() };
+    if (parent) parent.kids.push(rec);
+    nodes.push(rec);
+    if (n.c) {
+      const d = document.createElement('details');
+      d.open = !!n.o;
+      d.innerHTML = `<summary>${row(n, true)}</summary>`;
+      const sub = document.createElement('ul');
+      d.appendChild(sub);
+      li.appendChild(d);
+      rec.details = d;
+      build(n.c, sub, rec);
+    } else li.innerHTML = row(n, false);
+    ul.appendChild(li);
+  }
+}
+build(T, $('#tree'), null);
+
+function filter(q) {
+  q = q.trim().toLowerCase();
+  let any = false;
+  for (const r of nodes) { r.li.classList.remove('hit'); r.li.hidden = false; }
+  if (!q) {
+    for (const r of nodes) if (r.details) r.details.open = !!r.n.o;
+    $('#empty').hidden = true; return;
+  }
+  const show = new Set();
+  for (const r of nodes) if (r.text.includes(q)) {
+    any = true; r.li.classList.add('hit');
+    for (let p = r; p; p = p.parent) show.add(p);
+  }
+  for (const r of nodes) {
+    r.li.hidden = !show.has(r) && !(r.parent && r.parent.li.classList.contains('hit') && show.has(r.parent));
+    if (r.details) r.details.open = show.has(r) && r.kids.some(k => show.has(k));
+  }
+  $('#empty').hidden = any;
+}
+$('#q').addEventListener('input', e => filter(e.target.value));
+$('#open-all').addEventListener('click', () => { $('#q').value = ''; filter(''); nodes.forEach(r => r.details && (r.details.open = true)); });
+$('#close-all').addEventListener('click', () => { $('#q').value = ''; filter(''); nodes.forEach(r => r.details && (r.details.open = false)); });
+['corse', 'monete', 'barca', 'amici', 'test', 'blender', 'templari', 'minimappa'].forEach(w => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = w;
+  b.addEventListener('click', () => { $('#q').value = w; filter(w); });
+  $('#chips').appendChild(b);
+});
+
+// Isole
+$('#isles').innerHTML = ISLES.map(i => `<article class="isle"><h3>${esc(i.t)}</h3><p>${esc(i.d)}</p><dl>
+  <dt class="k-client"><i class="dot"></i>Sala</dt><dd>${esc(i.sala)}</dd>
+  <dt class="k-shared"><i class="dot"></i>Regole</dt><dd>${esc(i.reg)}</dd>
+  <dt class="k-shared"><i class="dot"></i>Numeri</dt><dd>${esc(i.ric)}</dd>
+  <dt class="k-server"><i class="dot"></i>Cucina</dt><dd>${esc(i.cuc)}</dd>
+  ${i.doc ? `<dt class="k-workshop"><i class="dot"></i>Design</dt><dd>${esc(i.doc)}</dd>` : ''}
+</dl></article>`).join('');
+</script>

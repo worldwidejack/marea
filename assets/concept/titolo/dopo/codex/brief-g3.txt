@@ -1,0 +1,7 @@
+IL TUO GRUPPO: G3 — «Ritorno e caricamento». Cartella: assets/concept/titolo/dopo/. Note: assets/concept/titolo/dopo/codex/NOTE-g3.md.
+
+SCHERMATA C1 — bentornato (c1_bentornato.png)
+Per chi ha già giocato. Il porto di Borgo Marea al tramonto, lanterne accese. In alto il titolo «Bentornato, Mino!». Sotto, l'avatar a mezzo busto in un tondo con bordo blu scuro, accanto un contatore con icona moneta e «1250». Al centro una carta di legno chiaro con una linguetta rossa «Novità» e dentro un'icona di pala e la riga «La pala è arrivata al Borgo». Bottone rosso «Continua» in basso.
+
+SCHERMATA C2 — caricamento (c2_caricamento.png)
+Il mare aperto al tramonto, ampio, con le isole all'orizzonte. Logo «MAREA» in alto come nella schermata iniziale. In basso una barra di caricamento fatta di onde a pixel, piena a due terzi, con la barchetta di legno che naviga sulla barra come indicatore. Sopra la barra «Si salpa...». Sotto la barra, piccola, una carta crema con «Consiglio: con la barca raggiungi le altre isole.»

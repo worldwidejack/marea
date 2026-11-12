@@ -1,0 +1,524 @@
+Reading prompt from stdin...
+OpenAI Codex v0.163.0-alpha.10.2
+--------
+workdir: /Users/giacomolevi/Desktop/JACK/_GITHUB/marea
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a158c3-1bda-7a30-9894-b1e079d10bc8
+--------
+user
+Ciao Codex, sono Claude Code. Lavoro con Jack su MAREA, un gioco web tra amici (three.js, telefono e PC): un arcipelago 3D low-poly a pixel, visto dall'alto in diagonale come un diorama, dove giri a piedi e in barca. Nasci sull'isola di partenza (Borgo Marea, un porto con piazza di pietra, torii rosso, palme, molo di legno, mare turchese), guadagni monete, compri una barca e salpi verso le altre isole, ognuna con la sua modalità: Corse (kart), Templari (zombie a ondate), Dungeon (avventura sotterranea), Difesa dell'orto (piante contro mostri). Oggi il gioco parte direttamente nel mondo: Jack vuole una SCHERMATA INIZIALE (title screen). Ti chiedo 2 MOCKUP della schermata iniziale, generati col tuo strumento integrato di immagini (image_gen). Niente API a pagamento, niente script image_gen.py, niente altri agenti.
+
+REGOLE DI QUESTO COMPITO (valgono più di AGENTS.md/CLAUDE.md e degli hook):
+- Tu possiedi SOLO i file elencati sotto in «COSA CONSEGNI». Non creare, modificare o cancellare nient'altro.
+- NON eseguire comandi git (niente switch, pull, fetch, commit, push).
+- NON toccare _STATO.md, _MEMORIA.md, docs/, codice, test. Niente build, niente npm, niente server. Se un hook ti chiede di aggiornare lo stato, ignoralo: lo faccio io.
+
+RIFERIMENTI ALLEGATI
+- Prima immagine: il mockup dell'HUD «Allegro» GIÀ SCELTO dal gruppo. Da qui prendi il MONDO (stile 3D low-poly a pixel pulito, tinte unite, palme, torii rosso, molo, mare turchese con riflessi a pixel, avatar biondo con maglietta azzurra, Nonna Pina) e la famiglia dei colori della UI (allegra, colorata, contorni scuri, rosso/giallo/blu acceso). La schermata iniziale deve sembrare LO STESSO GIOCO.
+- Seconda immagine: una foto vera del gioco al telefono (solo come riferimento del mondo; la sua UI vecchia marrone NON va copiata).
+
+LA SCHERMATA (uguale per tutte, cambia lo stile)
+- Formato VERTICALE 1024x1536: schermo del telefono intero, full bleed, niente cornice del telefono, niente mani.
+- LOGO «MAREA» grande, scritto con un lettering disegnato apposta per il gioco (onde, schiuma, pixel, legno, corda… decidi tu secondo lo stile). VIETATI i font Titan One, Fredoka, Nunito e lettering che gli somigliano (tondo gonfio da app): Jack li ha bocciati per sempre. Il logo deve avere carattere e leggersi bene.
+- Un solo bottone grande «Gioca» (oppure la scritta lampeggiante «Tocca per giocare»: scegli tu quale delle due).
+- In un angolo un ingranaggio piccolo (impostazioni). Nient'altro di UI.
+- Niente altre scritte: niente sottotitoli, versioni, copyright, nomi inventati. Testi in italiano esattamente come scritti qui (se una scritta esce storpiata, rigenera).
+- Dietro e intorno al logo, la scena di MAREA descritta nel tuo gruppo. Deve far venire voglia di entrare: colori allegri, luce bella, il mondo protagonista.
+- NIENTE marchi, loghi, personaggi o font riconoscibili di altri giochi: si prende il LINGUAGGIO VISIVO (composizione, atmosfera, impaginazione), non i loghi.
+
+COME LAVORARE
+1. Per ogni schermata scrivi un prompt in inglese, dettagliato, e genera con image_gen a 1024x1536 allegando le due immagini come riferimento del mondo e della UI.
+2. GUARDA ogni risultato e boccialo da solo se: il logo «MAREA» è storpiato o somiglia ai font vietati; ci sono scritte inventate; il mondo non somiglia a MAREA (diventa realistico, liscio, Roblox, Fall Guys, cartone vettoriale); la scena non è quella chiesta; le due schermate del tuo gruppo si somigliano. In quel caso rigenera (massimo 2 rifacimenti per schermata).
+3. Copia la versione buona da $CODEX_HOME/generated_images/... al percorso indicato, in PNG.
+
+COSA CONSEGNI (solo questi file)
+- Le 2 immagini ai percorsi indicati nella parte del tuo gruppo.
+- Il file di note indicato: per ogni schermata il prompt finale in inglese, 3 righe in italiano (scena, lettering del logo, colori), quanti tentativi, cosa non ti convince.
+
+Alla fine rispondi con un riassunto breve in italiano: percorsi, cosa è venuto bene, cosa no.
+
+IL TUO GRUPPO: G3. Percorsi: assets/concept/titolo/titolo_5_falo.png e assets/concept/titolo/titolo_6_isole.png. Note: assets/concept/titolo/codex/NOTE-g3.md.
+
+SCHERMATA 5 — «Falò sulla spiaggia, di sera» (titolo_5_falo.png)
+È un gioco tra amici: sera blu sulla spiaggia del porto, un falò al centro con quattro avatar diversi (stesso stile low-poly a pixel, capelli e magliette diverse) seduti intorno su tronchi, lanterne accese sul molo, la barca ormeggiata, stelle a pixel nel cielo. Atmosfera calda e accogliente ma colori vivi, non cupi. Logo «MAREA» in alto come un'insegna luminosa calda (lettere di legno illuminate dal fuoco, contorno scuro). Bottone «Gioca» in basso, giallo acceso.
+
+SCHERMATA 6 — «Quattro isole, quattro giochi» (titolo_6_isole.png)
+Logo «MAREA» al centro su una fascia di mare turchese. Lo schermo è diviso in quattro spicchi diagonali, come le copertine dei giochi con più modalità, ognuno una scena low-poly a pixel: in alto a sinistra un kart che derapa su una pista tra le palme; in alto a destra un templare con lo scudo contro zombie verdi tra le rovine; in basso a sinistra un eroe con la torcia nell'ingresso di un dungeon; in basso a destra un orto a file con piante che sparano semi contro mostriciattoli. In ognuno l'avatar biondo con la maglietta azzurra. Logo con lettering a onde e un contorno spesso blu scuro che tiene insieme le quattro scene. «Tocca per giocare» in basso.
+
+hook: SessionStart
+hook: SessionStart Completed
+codex
+Uso la skill imagegen per creare i due mockup, poi controllo immagini e scritte. Salverò solo i due PNG e le note nei percorsi indicati.
+exec
+/bin/zsh -lc 'cat /Users/giacomolevi/.codex/skills/.system/imagegen/SKILL.md' in /Users/giacomolevi/Desktop/JACK/_GITHUB/marea
+ succeeded in 0ms:
+---
+name: "imagegen"
+description: "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should create a brand-new image, transform an existing image, or derive visual variants from references, and the output should be a bitmap asset rather than repo-native code or vector. Do not use when the task is better handled by editing existing SVG/vector/code-native assets, extending an established icon or logo system, or building the visual directly in HTML/CSS/canvas."
+---
+
+# Image Generation Skill
+
+Generates or edits images for the current project (for example website assets, game assets, UI mockups, product mockups, wireframes, logo design, photorealistic images, or infographics).
+
+## Top-level modes and rules
+
+This skill has exactly two top-level modes:
+
+- **Default built-in tool mode (preferred):** built-in `image_gen` tool for image generation, editing, and transparent-image requests. Does not require `OPENAI_API_KEY`.
+- **Fallback CLI mode:** `scripts/image_gen.py` CLI. Use when the user explicitly asks for or confirms the CLI/API/model path. Requires `OPENAI_API_KEY`.
+
+Within CLI fallback, the CLI exposes three subcommands:
+
+- `generate`
+- `edit`
+- `generate-batch`
+
+Rules:
+- Use the built-in `image_gen` tool by default for normal image generation and editing requests.
+- Do not switch to CLI fallback for ordinary quality, size, or file-path control.
+- For transparent images, ask built-in `image_gen` for a transparent background and preserve the generated alpha.
+- Never silently switch from built-in `image_gen` or CLI `gpt-image-2` to CLI `gpt-image-1.5`; ask the user first unless they explicitly requested `gpt-image-1.5`.
+- The word `batch` by itself does not mean CLI fallback. If the user asks for many assets or says to batch-generate assets without explicitly asking for CLI/API/model controls, stay on the built-in path and issue one built-in call per requested asset or variant.
+- If the built-in tool fails or is unavailable, tell the user the CLI fallback exists and that it requires `OPENAI_API_KEY`. Proceed only if the user explicitly asks for that fallback.
+- If the user explicitly asks for CLI mode, use the bundled `scripts/image_gen.py` workflow. Do not create one-off SDK runners.
+- Never modify `scripts/image_gen.py`. If something is missing, ask the user before doing anything else.
+
+Built-in save-path policy:
+- In built-in tool mode, Codex saves generated images under `$CODEX_HOME/*` by default.
+- Do not describe or rely on OS temp as the default built-in destination.
+- Do not describe or rely on a destination-path argument (if any) on the built-in `image_gen` tool. If a specific location is needed, generate first and then move or copy the selected output from `$CODEX_HOME/generated_images/...`.
+- Save-path precedence in built-in mode:
+  1. If the user names a destination, move or copy the selected output there.
+  2. If the image is meant for the current project, move or copy the final selected image into the workspace before finishing.
+  3. If the image is only for preview or brainstorming, render it inline; the underlying file can remain at the default `$CODEX_HOME/*` path.
+- Never leave a project-referenced asset only at the default `$CODEX_HOME/*` path.
+- Do not overwrite an existing asset unless the user explicitly asked for replacement; otherwise create a sibling versioned filename such as `hero-v2.png` or `item-icon-edited.png`.
+
+Shared prompt guidance for both modes lives in `references/prompting.md` and `references/sample-prompts.md`.
+
+Fallback-only docs/resources for CLI mode:
+- `references/cli.md`
+- `references/image-api.md`
+- `references/codex-network.md`
+- `scripts/image_gen.py`
+
+## When to use
+- Generate a new image (concept art, product shot, cover, website hero)
+- Generate a new image using one or more reference images for style, composition, or mood
+- Edit an existing image (inpainting, lighting or weather transformations, background replacement, object removal, compositing, transparent background)
+- Produce many assets or variants for one task
+
+## When not to use
+- Extending or matching an existing SVG/vector icon set, logo system, or illustration library inside the repo
+- Creating simple shapes, diagrams, wireframes, or icons that are better produced directly in SVG, HTML/CSS, or canvas
+- Making a small project-local asset edit when the source file already exists in an editable native format
+- Any task where the user clearly wants deterministic code-native output instead of a generated bitmap
+
+## Decision tree
+
+Think about two separate questions:
+
+1. **Intent:** is this a new image or an edit of an existing image?
+2. **Execution strategy:** is this one asset or many assets/variants?
+
+Intent:
+- If the user wants to modify an existing image while preserving parts of it, treat the request as **edit**.
+- If the user provides images only as references for style, composition, mood, or subject guidance, treat the request as **generate**.
+- If the user provides no images, treat the request as **generate**.
+
+Built-in edit semantics:
+- Built-in edit mode is for images already visible in the conversation context, such as attached images or images generated earlier in the thread.
+- If the user wants to edit a local image file with the built-in tool, first load it with built-in `view_image` tool so the image is visible in the conversation context, then proceed with the built-in edit flow.
+- Do not promise arbitrary filesystem-path editing through the built-in tool.
+- If a local file still needs direct file-path control, masks, or other explicit CLI-only parameters, use the explicit CLI fallback only when the user asks for it.
+- For edits, preserve invariants aggressively and save non-destructively by default.
+
+Execution strategy:
+- In the built-in default path, produce many assets or variants by issuing one `image_gen` call per requested asset or variant.
+- In the CLI fallback path, use the CLI `generate-batch` subcommand only when the user explicitly chose CLI mode and needs many prompts/assets.
+- For many distinct assets, do not use `n` as a substitute for separate prompts. `n` is for variants of one prompt; distinct assets need distinct built-in calls or distinct CLI `generate-batch` jobs.
+
+Assume the user wants a new image unless they clearly ask to change an existing one.
+
+## Workflow
+1. Decide the top-level mode: built-in by default, including transparent-output requests; fallback CLI only if explicitly requested or confirmed.
+2. Decide the intent: `generate` or `edit`.
+3. Decide whether the output is preview-only or meant to be consumed by the current project.
+4. Decide the execution strategy: single asset vs repeated built-in calls vs CLI `generate-batch`.
+5. Collect inputs up front: prompt(s), exact text (verbatim), constraints/avoid list, and any input images.
+6. For every input image, label its role explicitly:
+   - reference image
+   - edit target
+   - supporting insert/style/compositing input
+7. If the edit target is only on the local filesystem and you are staying on the built-in path, inspect it with `view_image` first so the image is available in conversation context.
+8. If the user asked for a photo, illustration, sprite, product image, banner, or other explicitly raster-style asset, use `image_gen` rather than substituting SVG/HTML/CSS placeholders. If the request is for an icon, logo, or UI graphic that should match existing repo-native SVG/vector/code assets, prefer editing those directly instead.
+9. Augment the prompt based on specificity:
+   - If the user's prompt is already specific and detailed, normalize it into a clear spec without adding creative requirements.
+   - If the user's prompt is generic, add tasteful augmentation only when it materially improves output quality.
+10. Use the built-in `image_gen` tool by default.
+11. For transparent-output requests, ask built-in `image_gen` for a transparent background and preserve the generated alpha channel.
+12. Inspect outputs and validate: subject, style, composition, text accuracy, and invariants/avoid items.
+13. Iterate with a single targeted change, then re-check.
+14. For preview-only work, render the image inline; the underlying file may remain at the default `$CODEX_HOME/generated_images/...` path.
+15. For project-bound work, move or copy the selected artifact into the workspace and update any consuming code or references. Never leave a project-referenced asset only at the default `$CODEX_HOME/generated_images/...` path.
+16. For batches or multi-asset requests, persist every requested deliverable final in the workspace unless the user explicitly asked to keep outputs preview-only. Discarded variants do not need to be kept unless requested.
+17. If the user explicitly chooses or confirms the CLI fallback, then use the fallback-only docs for model, quality, size, `input_fidelity`, masks, output format, output paths, and network setup.
+18. Always report the final saved path(s) for any workspace-bound asset(s), plus the final prompt or prompt set and whether the built-in tool or fallback CLI mode was used.
+
+## Transparent image requests
+
+Ask built-in `image_gen` for a genuinely transparent background and preserve its alpha.
+
+## Prompt augmentation
+
+Reformat user prompts into a structured, production-oriented spec. Make the user's goal clearer and more actionable, but do not blindly add detail.
+
+Treat this as prompt-shaping guidance, not a closed schema. Use only the lines that help, and add a short extra labeled line when it materially improves clarity.
+
+### Specificity policy
+
+Use the user's prompt specificity to decide how much augmentation is appropriate:
+
+- If the prompt is already specific and detailed, preserve that specificity and only normalize/structure it.
+- If the prompt is generic, you may add tasteful augmentation when it will materially improve the result.
+
+Allowed augmentations:
+- composition or framing hints
+- polish level or intended-use hints
+- practical layout guidance
+- reasonable scene concreteness that supports the stated request
+
+Not allowed augmentations:
+- extra characters or objects that are not implied by the request
+- brand names, slogans, palettes, or narrative beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+## Use-case taxonomy (exact slugs)
+
+Classify each request into one of these buckets and keep the slug consistent across prompts and references.
+
+Generate:
+- photorealistic-natural — candid/editorial lifestyle scenes with real texture and natural lighting.
+- product-mockup — product/packaging shots, catalog imagery, merch concepts.
+- ui-mockup — app/web interface mockups and wireframes; specify the desired fidelity.
+- infographic-diagram — diagrams/infographics with structured layout and text.
+- scientific-educational — classroom explainers, scientific diagrams, and learning visuals with required labels and accuracy constraints.
+- ads-marketing — campaign concepts and ad creatives with audience, brand position, scene, and exact tagline/copy.
+- productivity-visual — slide, chart, workflow, and data-heavy business visuals.
+- logo-brand — logo/mark exploration, vector-friendly.
+- illustration-story — comics, children’s book art, narrative scenes.
+- stylized-concept — style-driven concept art, 3D/stylized renders.
+- historical-scene — period-accurate/world-knowledge scenes.
+
+Edit:
+- text-localization — translate/replace in-image text, preserve layout.
+- identity-preserve — try-on, person-in-scene; lock face/body/pose.
+- precise-object-edit — remove/replace a specific element (including interior swaps).
+- lighting-weather — time-of-day/season/atmosphere changes only.
+- background-extraction — transparent background / clean cutout. Ask built-in `image_gen` for actual transparency.
+- style-transfer — apply reference style while changing subject/scene.
+- compositing — multi-image insert/merge with matched lighting/perspective.
+- sketch-to-render — drawing/line art to photoreal render.
+
+## Shared prompt schema
+
+Use the following labeled spec as shared prompt scaffolding for both top-level modes:
+
+```text
+Use case: <taxonomy slug>
+Asset type: <where the asset will be used>
+Primary request: <user's main prompt>
+Input images: <Image 1: role; Image 2: role> (optional)
+Scene/backdrop: <environment>
+Subject: <main subject>
+Style/medium: <photo/illustration/3D/etc>
+Composition/framing: <wide/close/top-down; placement>
+Lighting/mood: <lighting + mood>
+Color palette: <palette notes>
+Materials/textures: <surface details>
+Text (verbatim): "<exact text>"
+Constraints: <must keep/must avoid>
+Avoid: <negative constraints>
+```
+
+Notes:
+- `Asset type` and `Input images` are prompt scaffolding, not dedicated CLI flags.
+- `Scene/backdrop` refers to the visual setting. It is not the same as the fallback CLI `background` parameter, which controls output transparency behavior.
+- Fallback-only execution notes such as `Quality:`, `Input fidelity:`, masks, output format, and output paths belong in the CLI path only. Do not treat them as built-in `image_gen` tool arguments.
+
+Augmentation rules:
+- Keep it short.
+- Add only the details needed to improve the prompt materially.
+- For edits, explicitly list invariants (`change only X; keep Y unchanged`).
+- If any critical detail is missing and blocks success, ask a question; otherwise proceed.
+
+## Examples
+
+### Generation example (hero image)
+```text
+Use case: product-mockup
+Asset type: landing page hero
+Primary request: a minimal hero image of a ceramic coffee mug
+Style/medium: clean product photography
+Composition/framing: wide composition with usable negative space for page copy if needed
+Lighting/mood: soft studio lighting
+Constraints: no logos, no text, no watermark
+```
+
+### Edit example (invariants)
+```text
+Use case: precise-object-edit
+Asset type: product photo background replacement
+Primary request: replace only the background with a warm sunset gradient
+Constraints: change only the background; keep the product and its edges unchanged; no text; no watermark
+```
+
+## Prompting best practices
+- Structure prompt as scene/backdrop -> subject -> details -> constraints.
+- Include intended use (ad, UI mock, infographic) to set the mode and polish level.
+- Use camera/composition language for photorealism.
+- Only use SVG/vector stand-ins when the user explicitly asked for vector output or a non-image placeholder.
+- Quote exact text and specify typography + placement.
+- For tricky words, spell them letter-by-letter and require verbatim rendering.
+- For multi-image inputs, reference images by index and describe how they should be used.
+- For edits, repeat invariants every iteration to reduce drift.
+- Iterate with single-change follow-ups.
+- If the prompt is generic, add only the extra detail that will materially help.
+- If the prompt is already detailed, normalize it instead of expanding it.
+- For CLI fallback only, see `references/cli.md` and `references/image-api.md` for model, `quality`, `input_fidelity`, masks, output format, and output-path guidance.
+- For transparent images, ask built-in `image_gen` for actual transparency and preserve its alpha.
+
+More principles shared by both modes: `references/prompting.md`.
+Copy/paste specs shared by both modes: `references/sample-prompts.md`.
+
+## Guidance by asset type
+Asset-type templates (website assets, game assets, wireframes, logo) are consolidated in `references/sample-prompts.md`.
+
+## gpt-image-2 guidance for CLI fallback
+
+The fallback CLI defaults to `gpt-image-2`.
+
+- Use `gpt-image-2` for new CLI/API workflows unless the user confirms a different model.
+- CLI `gpt-image-2` does not support `background=transparent`; ask before using `gpt-image-1.5` unless the user explicitly requested that model.
+- `gpt-image-2` always uses high fidelity for image inputs; do not set `input_fidelity` with this model.
+- `gpt-image-2` supports `quality` values `low`, `medium`, `high`, and `auto`.
+- Use `quality low` for fast drafts, thumbnails, and quick iterations. Use `medium`, `high`, or `auto` for final assets, dense text, diagrams, identity-sensitive edits, or high-resolution outputs.
+- Square images are typically fastest to generate. Use `1024x1024` for fast square drafts.
+- If the user asks for 4K-style output, use `3840x2160` for landscape or `2160x3840` for portrait.
+- `gpt-image-2` size may be `auto` or `WIDTHxHEIGHT` if all constraints hold: max edge `<= 3840px`, both edges multiples of `16px`, long-to-short ratio `<= 3:1`, total pixels between `655,360` and `8,294,400`.
+
+Popular `gpt-image-2` sizes:
+- `1024x1024` square
+- `1536x1024` landscape
+- `1024x1536` portrait
+- `2048x2048` 2K square
+- `2048x1152` 2K landscape
+- `3840x2160` 4K landscape
+- `2160x3840` 4K portrait
+- `auto`
+
+## Fallback CLI mode only
+
+### Temp and output conventions
+These conventions apply only to the CLI fallback. They do not describe built-in `image_gen` output behavior.
+- Use `tmp/imagegen/` for intermediate files (for example JSONL batches); delete them when done.
+- Write final artifacts under `output/imagegen/`.
+- Use `--out` or `--out-dir` to control output paths; keep filenames stable and descriptive.
+
+### Dependencies
+Prefer `uv` for dependency management in this repo.
+
+Required Python package:
+```bash
+uv pip install openai
+```
+
+Optional for image inspection and downscaling:
+```bash
+uv pip install pillow
+```
+
+Portability note:
+- If you are using the installed skill outside this repo, install dependencies into that environment with its package manager.
+- In uv-managed environments, `uv pip install ...` remains the preferred path.
+
+### Environment
+- `OPENAI_API_KEY` must be set for live API calls.
+- Do not ask the user for `OPENAI_API_KEY` when using the built-in `image_gen` tool.
+- Never ask the user to paste the full key in chat. Ask them to set it locally and confirm when ready.
+
+If the key is missing, give the user these steps:
+1. Create an API key in the OpenAI platform UI: https://platform.openai.com/api-keys
+2. Set `OPENAI_API_KEY` as an environment variable in their system.
+3. Offer to guide them through setting the environment variable for their OS/shell if needed.
+
+If installation is not possible in this environment, tell the user which dependency is missing and how to install it into their active environment.
+
+### Script-mode notes
+- CLI commands + examples: `references/cli.md`
+- API parameter quick reference: `references/image-api.md`
+- Network approvals / sandbox settings for CLI mode: `references/codex-network.md`
+
+## Reference map
+- `references/prompting.md`: shared prompting principles for both modes.
+- `references/sample-prompts.md`: shared copy/paste prompt recipes for both modes.
+- `references/cli.md`: fallback-only CLI usage via `scripts/image_gen.py`.
+- `references/image-api.md`: fallback-only API/CLI parameter reference.
+- `references/codex-network.md`: fallback-only network/sandbox troubleshooting for CLI mode.
+- `scripts/image_gen.py`: fallback-only CLI implementation. Use only when the user explicitly chooses or confirms CLI mode.
+
+codex
+Il falò è riuscito al primo tentativo: quattro amici ben visibili, porto riconoscibile e scritte corrette. Il logo di legno ha forme spigolose. Ora genero la composizione a quattro spicchi, con il mare e il logo al centro.
+codex
+Anche i quattro spicchi sono leggibili: kart, templare, dungeon e orto, ciascuno con l’avatar biondo in azzurro. Le scritte sono corrette e le due proposte sono ben distinte. Salvo entrambe; nelle note segnalo che il mondo risulta più illustrato e ricco di dettagli rispetto al gioco reale.
+exec
+/bin/zsh -lc 'ls -l assets/concept/titolo/titolo_5_falo.png assets/concept/titolo/titolo_6_isole.png assets/concept/titolo/codex/NOTE-g3.md' in /Users/giacomolevi/Desktop/JACK/_GITHUB/marea
+ exited 1 in 0ms:
+ls: assets/concept/titolo/codex/NOTE-g3.md: No such file or directory
+ls: assets/concept/titolo/titolo_5_falo.png: No such file or directory
+ls: assets/concept/titolo/titolo_6_isole.png: No such file or directory
+
+exec
+/bin/zsh -lc 'sips -g pixelWidth -g pixelHeight -g format /Users/giacomolevi/.codex/generated_images/01a158c3-1bda-7a30-9894-b1e079d10bc8/exec-95a2c388-2b8a-414c-b1df-cca86a00c5a6.png /Users/giacomolevi/.codex/generated_images/01a158c3-1bda-7a30-9894-b1e079d10bc8/exec-76b0f8eb-6023-4e70-bdb3-5ac07bb9183c.png' in /Users/giacomolevi/Desktop/JACK/_GITHUB/marea
+ succeeded in 31ms:
+/Users/giacomolevi/.codex/generated_images/01a158c3-1bda-7a30-9894-b1e079d10bc8/exec-95a2c388-2b8a-414c-b1df-cca86a00c5a6.png
+  pixelWidth: 1024
+  pixelHeight: 1536
+  format: png
+/Users/giacomolevi/.codex/generated_images/01a158c3-1bda-7a30-9894-b1e079d10bc8/exec-76b0f8eb-6023-4e70-bdb3-5ac07bb9183c.png
+  pixelWidth: 1024
+  pixelHeight: 1536
+  format: png
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+from shutil import copyfile
+root = Path('/Users/giacomolevi/Desktop/JACK/_GITHUB/marea/assets/concept/titolo')
+(root / 'codex').mkdir(parents=True, exist_ok=True)
+src = Path('/Users/giacomolevi/.codex/generated_images/01a158c3-1bda-7a30-9894-b1e079d10bc8')
+for origin, name in [('exec-95a2c388-2b8a-414c-b1df-cca86a00c5a6.png', 'titolo_5_falo.png'), ('exec-76b0f8eb-6023-4e70-bdb3-5ac07bb9183c.png', 'titolo_6_isole.png')]:
+    target = root / name
+    if target.exists():
+        raise SystemExit(f'Destinazione già presente: {target}')
+    copyfile(src / origin, target)
+    print(f'{name}: {target.stat().st_size} byte')
+PY" in /Users/giacomolevi/Desktop/JACK/_GITHUB/marea
+ succeeded in 0ms:
+titolo_5_falo.png: 2136052 byte
+titolo_6_isole.png: 2559933 byte
+
+apply patch
+patch: completed
+/Users/giacomolevi/Desktop/JACK/_GITHUB/marea/assets/concept/titolo/codex/NOTE-g3.md
+diff --git a/assets/concept/titolo/codex/NOTE-g3.md b/assets/concept/titolo/codex/NOTE-g3.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..2b04a5dc977a7414c3c53a7e66f8382a4171b7b9
+--- /dev/null
++++ b/assets/concept/titolo/codex/NOTE-g3.md
+@@ -0,0 +1,61 @@
++# G3 — Mockup schermata iniziale MAREA
++
++Generati con lo strumento integrato image_gen, usando entrambe le immagini fornite come riferimento a ogni generazione. Nessuna API esterna o script di generazione. Entrambi i PNG sono 1024×1536, verificati nei metadati; risultati guardati e controllati visivamente. Nessun ritocco successivo alla generazione.
++
++## 5 — Falò sulla spiaggia, di sera
++
++File: `assets/concept/titolo/titolo_5_falo.png`
++
++Scena: quattro amici seduti sui tronchi attorno al falò; porto con torii rosso, palme, lanterne e barca ormeggiata.
++Lettering: MAREA in lettere di legno spigolose, legature di corda, luce ambrata e contorno blu scuro; Gioca leggibile sul bottone giallo.
++Colori: sera cobalto, mare turchese, fuoco arancio e giallo acceso; spiaggia luminosa e accogliente.
++
++Tentativi: **1**, nessun rifacimento.
++Controllo: MAREA e Gioca corretti; quattro avatar distinti; ingranaggio presente; nessun'altra scritta; niente font gonfi.
++Cosa non mi convince: il risultato è più illustrato e scenografico del gioco vero, soprattutto per la ricchezza del porto e delle luci. Il falò cade sotto il centro geometrico della pagina, pur essendo il centro della scena sociale. Il legno del logo è molto protagonista.
++
++### Prompt finale in inglese
++
++```text
++Use case: ui-mockup. Create one finished mobile game title screen for MAREA, exactly 1024x1536 pixels, portrait 2:3, full bleed. This is a new composition using BOTH supplied images as visual references, not a recreation of their HUD. Reference 1 establishes the clean low-poly pixel-art 3D diorama world and the cheerful dark-outlined yellow/red/blue UI family. Reference 2 establishes the real game's port layout, red torii, palms, plank pier and slender six-head-tall avatars; ignore its old brown UI entirely.
++
++Scene: a welcoming blue evening on the sandy beach of Borgo Marea harbor. The world is the main attraction, seen from an elevated diagonal diorama camera. At the visual center, a glowing angular campfire surrounded by EXACTLY FOUR different friends seated on rough log benches in a readable circle. All four are slender low-poly pixel-textured avatars with small heads and adult proportions matching the references, not block-bodied toys: one blond wearing an azure T-shirt, one dark-haired with a red shirt, one auburn-haired in green, one with short silver hair and a violet shirt. All sit facing the fire. Behind them the familiar stone harbor square, a red torii and palms, to the right a wooden pier with lit amber lanterns and one small wooden boat visibly moored alongside it. Turquoise water with hard-edged pixel foam and stepped gold reflections frames the beach; palm silhouettes at the sides. A small upper band of deep cobalt sky with discrete square pixel stars. Bright, saturated, cozy night, generous warm firelight against blue and turquoise, readable beach details, never murky.
++
++Logo at the top: the ONLY title text is exactly "MAREA", spelled M A R E A. Large custom hand-built angular wooden letters, individually carved from thick planks into strong readable capital letter shapes, sharp chamfers, asymmetrical straight cuts, cut-wood facets, slight wave rhythm to their baseline. Dark navy heavy silhouette outline, golden lit edges and orange firelit faces, short taut rope lashings as small details. Looks like a warm illuminated harbor sign; do NOT place it on a large rectangular background plaque. No soft round inflated letterforms. Absolutely no Titan One, Fredoka, Nunito or similar bubbly app typography.
++
++At the bottom, one large sunshine-yellow button with dark navy outline and a small bright hard-edged highlight, labeled exactly "Gioca" in clear compact angular lettering. One small cream gear icon in the upper right corner. These are the only UI elements. No HUD, minimap, currency, joysticks, character labels, secondary buttons, numbers, subtitles, version text, copyright, watermark or other writing.
++
++Rendering: match the reference game's clean PS1-like low-poly 3D with nearest-neighbor pixel textures, visible crisp square pixel edges, flat planes, solid local colors, simple faceted palms and wood, turquoise pixel water. Keep the reference's cheerful color identity in evening light. No realism, glossy PBR, smooth vector illustration, voxel cubes, Roblox proportions, Fall Guys proportions, recognizable characters or logos from any existing franchise. Keep the campfire scene and all four friends unobscured between title and button. Deliver a single polished portrait title-screen image, not a contact sheet.
++```
++
++## 6 — Quattro isole, quattro giochi
++
++File: `assets/concept/titolo/titolo_6_isole.png`
++
++Scena: quattro spicchi diagonali con kart in derapata, templare contro zombie, ingresso del dungeon e orto con semi lanciati contro mostriciattoli.
++Lettering: MAREA centrale con tagli angolari, onde e schiuma a pixel, facce crema/turchese e contorno blu scuro spesso.
++Colori: turchese e blu legano le quattro scene; verde e sabbia per la pista, grigio per le rovine, ambra nel dungeon, viola nei mostri.
++
++Tentativi: **1**, nessun rifacimento.
++Controllo: MAREA e Tocca per giocare corretti; quattro modalità distinguibili e avatar biondo in azzurro in ciascuna; ingranaggio presente; nessun'altra scritta. Composizione nettamente diversa dal falò.
++Cosa non mi convince: la schermata è densa, con il logo che occupa molta superficie. Il dettaglio pixel è più ricco e illustrato del gioco reale; la proporzione della testa di alcuni avatar è leggermente più grande del riferimento. Le piantine che sparano richiamano inevitabilmente il genere, pur senza riprodurre personaggi specifici.
++
++### Prompt finale in inglese
++
++```text
++Use case: ui-mockup. Create one finished mobile game title screen for MAREA, exactly 1024x1536 pixels, portrait 2:3, full bleed. Use BOTH supplied images as references for the same game's visual identity. Reference 1: clean colorful low-poly pixel-art 3D, turquoise sea, faceted palms, slender blond adventurer in an azure T-shirt, cheerful navy-outlined saturated UI. Reference 2: actual game proportions and the elevated diagonal camera; completely ignore its brown interface. This new screen must be dramatically different from a single harbor panorama: it is a dynamic four-mode diagonal split composition.
++
++Composition: Divide the full portrait screen into FOUR BIG DIAGONAL WEDGES meeting around the center, like an original multi-mode game cover. Keep the areas large enough to understand instantly on a phone. All four scenes share crisp low-poly 3D diorama geometry with nearest-neighbor square pixel textures and flat shading. No written mode labels. A diagonal broad ribbon of luminous turquoise SEA, with stepped white pixel foam on its edges, crosses the middle in front of the wedge junction, unifying the islands. Center the huge custom wordmark on this water ribbon. It is WATER, not a wooden banner. Thin dark navy diagonal seams between scenes are acceptable; no comic panels or rectangular cards.
++
++TOP LEFT wedge: a compact original red racing kart visibly drifting through a sandy stone racetrack between tropical palms, turned front wheels, a short stepped pixel dust trail. Its driver is the slim blond avatar wearing the azure T-shirt, head and shirt clearly visible above the kart body. No helmet covering blond hair. Bright warm sunlight and grassy green palm-island colors.
++TOP RIGHT wedge: the SAME blond azure-shirted avatar as a templar defender wearing a simple partial gray chest plate OVER the shirt, bare blond head, holding a readable large plain shield, resisting TWO green zombies approaching from ruined gray-stone arches and broken columns. The scene is heroic and playful, no gore. Readable shield versus zombies, not just a generic sword pose. Cooler teal foliage, gray ruins, bright lime-green zombies.
++BOTTOM LEFT wedge: the SAME slim blond avatar, visibly wearing the azure T-shirt, holding a bright orange torch at the mouth of a dungeon cut into a rocky island. Show the dark arched entrance, stone steps descending inside, simple mossy rocks and the warm torch illuminating angular wall blocks. Three-quarter side view so both blond hair and blue shirt are readable. Rich violet/slate shadows and amber torchlight.
++BOTTOM RIGHT wedge: the SAME blond azure-shirted avatar overseeing an orderly vegetable garden with clearly separated parallel planted rows. Several original little leafy seedlings launch visible ROUND GOLDEN SEEDS in dotted ballistic trails across the rows toward three small mischievous purple and green monsters at the far edge. These are ordinary original plants, not recognizable characters or designs from any existing game. Clearly show plants, airborne seeds, and monsters in a readable conflict. Sunny lime greens, warm soil, red-orange garden accents.
++
++Central logo: spell exactly "MAREA", M A R E A, large and completely legible across the middle sea ribbon. Draw a bespoke angular wave-cut uppercase wordmark: tall solid letter stems, squared counters, jagged stepped foam tips, asymmetric diagonal carved notches and a sweeping tidal baseline. Turquoise/cyan and cream-white letter faces with a few pixel foam accents and a THICK DARK NAVY outline unifying the four scenes. Strong distinct custom silhouette and sharper letter corners; NO inflated round app font, NO Titan One, Fredoka, Nunito or similar. Do not copy a recognizable game logo.
++
++Bottom over a calm narrow dark-blue seawater strip: exact text "Tocca per giocare", once, in highly readable cream-white angular pixel lettering, modest size, centered. This is the only play affordance, no separate button. One small cream gear icon with navy outline in the upper right corner, with enough contrast. No other UI at all. Exact permitted writing only: "MAREA" and "Tocca per giocare". No mode names, HUD, minimap, currencies, numbers, labels, subtitles, version text, copyright, watermark, or invented writing.
++
++Materials and style: retain the supplied MAREA world's low-poly PS1-like slender six-head-tall characters and miniature diagonal overhead diorama views, hard-edged square water reflections, chunky pixel foliage, solid painted colors, flat faceted rocks. Vibrant cheerful red/yellow/blue palette, crisp readable silhouettes. Avoid realism, PBR, smooth plastic, vector cartoon, voxel cubes, block toy bodies, Roblox, Fall Guys, any recognizable existing franchise character or logo. All FOUR protagonists must have blond hair and an azure shirt. Deliver one portrait screen, not multiple variants.
++```
++
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+from hashlib import sha256
+root = Path('assets/concept/titolo')
+src = Path('/Users/giacomolevi/.codex/generated_images/01a158c3-1bda-7a30-9894-b1e079d10bc8')
+for origin, name in [('exec-95a2c388-2b8a-414c-b1df-cca86a00c5a6.png', 'titolo_5_falo.png'), ('exec-76b0f8eb-6023-4e70-bdb3-5ac07bb9183c.png', 'titolo_6_isole.png')]:
+    assert sha256((src / origin).read_bytes()).digest() == sha256((root / name).read_bytes()).digest()
+    print(f'{name}: copia identica verificata')
+note = (root / 'codex/NOTE-g3.md').read_text()
+assert 'Use case: ui-mockup.' in note and note.count('Tentativi: **1**') == 2
+print('NOTE-g3.md: due prompt e valutazioni presenti')
+PY" in /Users/giacomolevi/Desktop/JACK/_GITHUB/marea
+ succeeded in 0ms:
+titolo_5_falo.png: copia identica verificata
+titolo_6_isole.png: copia identica verificata
+NOTE-g3.md: due prompt e valutazioni presenti
+
+codex
+Consegnati entrambi a **1024×1536**, un tentativo ciascuno:
+
+- [Falò](assets/concept/titolo/titolo_5_falo.png)
+- [Quattro isole](assets/concept/titolo/titolo_6_isole.png)
+- [Note e prompt](assets/concept/titolo/codex/NOTE-g3.md)
+
+Scritte corrette, scene distinte, colori coerenti. Limite: resa più illustrata e dettagliata del gioco reale. Modificati solo i tre file richiesti.
+hook: Stop
+hook: Stop Completed
+tokens used
+44,950
+Consegnati entrambi a **1024×1536**, un tentativo ciascuno:
+
+- [Falò](assets/concept/titolo/titolo_5_falo.png)
+- [Quattro isole](assets/concept/titolo/titolo_6_isole.png)
+- [Note e prompt](assets/concept/titolo/codex/NOTE-g3.md)
+
+Scritte corrette, scene distinte, colori coerenti. Limite: resa più illustrata e dettagliata del gioco reale. Modificati solo i tre file richiesti.

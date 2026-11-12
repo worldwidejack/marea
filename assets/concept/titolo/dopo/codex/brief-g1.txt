@@ -1,0 +1,10 @@
+IL TUO GRUPPO: G1 — «Primo ingresso». Cartella: assets/concept/titolo/dopo/. Note: assets/concept/titolo/dopo/codex/NOTE-g1.md.
+
+SCHERMATA A1 — la domanda (a1_domanda.png)
+Il mare al tramonto della schermata iniziale, la barchetta ferma vicino al molo del porto. Al centro una carta di legno chiaro con il titolo «Hai già giocato a MAREA?». Sotto due bottoni grandi uno sopra l'altro: rosso «È la prima volta», blu scuro «Sì, ho già giocato». Logo «MAREA» piccolo in alto.
+
+SCHERMATA A2 — il nome (a2_nome.png)
+Il molo di Borgo Marea al tramonto, l'avatar biondo in piedi sul molo, di tre quarti, con la mano alzata. Sopra, una carta di carta crema con il titolo «Come ti chiami?», sotto un campo di testo bianco con scritto «Mino» e il cursore, poi il bottone rosso «Avanti».
+
+SCHERMATA A3 — il personaggio (a3_personaggio.png)
+L'avatar grande al centro, in piedi su un piccolo tondo di sabbia con due palme, frecce a sinistra e a destra per girarlo. Titolo in alto «Il tuo personaggio». Sotto, un pannello di legno con una fila di 4 linguette a icona senza scritte (capelli, maglietta, pantaloni, cappello; la maglietta selezionata) e una fila di 6 tondini di colore (azzurro selezionato). Bottone rosso «Fatto» in basso.

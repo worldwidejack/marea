@@ -1,0 +1,25 @@
+Ciao Codex, sono Claude Code. Lavoro con Jack su MAREA, un gioco web tra amici (three.js, telefono e PC): un arcipelago 3D low-poly a pixel, visto dall'alto in diagonale. Per il PANNELLO DELLA BOTTEGA Jack ha scelto lo stile «gioco di ruolo» della prima immagine allegata (pannello blu notte con filo d'oro, caselle colorate per la rarità, bottoni oro), ma lo vuole «UN PO' MENO SERIO». Ti chiedo 2 VARIANTI della stessa schermata, generate col tuo strumento integrato di immagini (image_gen). Niente API a pagamento, niente script image_gen.py, niente altri agenti.
+
+REGOLE DI QUESTO COMPITO (valgono più di AGENTS.md/CLAUDE.md e degli hook):
+- Tu possiedi SOLO i file elencati sotto in «COSA CONSEGNI». Non creare, modificare o cancellare nient'altro.
+- NON eseguire comandi git. NON toccare codice, documenti, test. Niente build, npm, server. Se un hook ti chiede di aggiornare lo stato, ignoralo.
+
+COSA RESTA UGUALE ALLA PRIMA IMMAGINE
+- Il mondo dietro (piazza, la bottega del fabbro col forno acceso), l'HUD del gioco (monete in alto a sinistra, minimappa in alto a destra, joystick e A in basso), il formato verticale 1024x1536 full bleed.
+- Gli elementi del pannello e i testi, ESATTAMENTE: titolo «Fabbro»; ritratto del fabbro (omone barbuto col grembiule di cuoio) con la frase «Roba fresca di forgia!»; tre schede «Oggi», «Forgia», «Livello» (aperta «Oggi»); tre oggetti con icona, nome, prezzo con la moneta e bottone «Compra»: «Katana di vetro» 300, «Martello d'argento» 394, «Armatura di ferro» 300; la riga «Nuova merce tra 5 h 12 min»; il bottone rosso X per chiudere. Niente altre scritte (se una scritta esce storpiata, rigenera).
+- La struttura: pannello scuro con cornice dorata, caselle delle icone col bordo del colore della rarità, bottoni «Compra» oro.
+
+COSA CAMBIA: MENO SERIO (le due varianti, diverse tra loro)
+- V1 «TONDO»: stesse forme ma più amichevoli: angoli molto arrotondati, cornice d'oro più semplice e spessa (niente svolazzi), blu un po' più chiaro e caldo (blu notte → blu mare profondo), scritte in un carattere tondo e grassoccio (tipo Titan One) invece del serif elegante, bottoni oro gonfi con un'ombra netta sotto. Ancora da gioco di ruolo, ma da avventura allegra.
+- V2 «AVVENTURA»: il pannello sembra uno scrigno o un libro d'avventura: fondo blu con una leggera trama di stoffa a pixel, borchie d'oro agli angoli, il titolo su un nastro rosso, scritte in un carattere grassoccio leggibile (non serif), caselle degli oggetti più colorate, qualche dettaglio simpatico (una scintilla sulla katana, il fumo del forno nel ritratto). Avventuroso e caldo, non cupo.
+NIENTE marchi, loghi o personaggi di altri giochi.
+
+COME LAVORARE
+1. Per ogni variante scrivi un prompt in inglese, dettagliato, e genera con image_gen a 1024x1536 allegando le immagini (la prima = lo stile scelto da modificare; le altre = mondo e bottega).
+2. GUARDA ogni risultato e boccialo da solo se: manca un elemento; le scritte sono storpiate o inventate; è ancora serioso come l'originale; le due varianti si somigliano. In quel caso rigenera (massimo 2 rifacimenti per variante).
+3. Copia la versione buona da $CODEX_HOME/generated_images/... al percorso indicato, in PNG.
+
+COSA CONSEGNI (percorsi relativi a questa cartella)
+- pannello3_V1_tondo.png
+- pannello3_V2_avventura.png
+Alla fine scrivi in una riga per immagine cosa c'è e se ti convince.

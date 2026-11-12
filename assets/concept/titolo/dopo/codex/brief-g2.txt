@@ -1,0 +1,8 @@
+IL TUO GRUPPO: G2 — «La presentazione del gioco» (4 schede da sfogliare, come le pagine di un diario di bordo). Cartella: assets/concept/titolo/dopo/. Note: assets/concept/titolo/dopo/codex/NOTE-g2.md.
+
+Uguali in tutte e 4: una grande illustrazione low-poly a pixel nella metà alta, incorniciata come una pagina di diario di bordo (carta crema, bordo blu scuro, un angolo con la corda); sotto il titolo e una riga di testo; in basso 4 pallini (quello della scheda attuale pieno), il bottone rosso, e in alto a destra la scritta piccola «Salta». Sfondo dietro la pagina: il mare al tramonto della schermata iniziale.
+
+B1 (b1_nasci.png) — illustrazione: l'avatar appena arrivato nella piazza del porto, torii rosso, palme, molo, Nonna Pina che saluta. Titolo «Nasci a Borgo Marea». Testo «La tua avventura parte dal porto.» Pallino 1. Bottone «Avanti».
+B2 (b2_monete.png) — illustrazione: l'avatar che salta di gioia con monete d'oro che gli piovono intorno, in piazza, con una bancarella dietro. Titolo «Fai monete». Testo «Ogni gioco e ogni consegna ti dà monete.» Pallino 2. Bottone «Avanti».
+B3 (b3_barca.png) — illustrazione: al molo, l'avatar consegna un sacchetto di monete a un vecchio barcaiolo e indica una barchetta di legno nuova con la vela bianca. Titolo «Compra la barca». Testo «Al molo ti aspetta la tua prima barca.» Pallino 3. Bottone «Avanti».
+B4 (b4_salpa.png) — illustrazione: la barchetta con l'avatar che naviga verso 4 isole all'orizzonte, ognuna con sopra un piccolo cartello a icona senza scritte: bandiera a scacchi (Corse), scudo (Templari), torcia (Dungeon), germoglio (Orto). Titolo «Salpa verso le isole». Testo «Ogni isola è un gioco diverso.» Pallino 4. Bottone «Salpa!».

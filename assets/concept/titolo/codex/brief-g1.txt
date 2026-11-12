@@ -1,0 +1,7 @@
+IL TUO GRUPPO: G1. Percorsi: assets/concept/titolo/titolo_1_borgo.png e assets/concept/titolo/titolo_2_arcipelago.png. Note: assets/concept/titolo/codex/NOTE-g1.md.
+
+SCHERMATA 1 — «Il Borgo al mattino» (titolo_1_borgo.png)
+La camera è quella del gioco ma più larga e un po' più alta: Borgo Marea al mattino, piazza di pietra, torii rosso, palme, molo con una barchetta ormeggiata, mare turchese. L'avatar al centro della piazza saluta verso di noi. Il logo «MAREA» in alto, grande, appoggiato sul cielo/mare come un'insegna di legno dipinto con corda e una conchiglia, contorno scuro spesso, colori della famiglia «Allegro» (giallo, rosso, azzurro). Bottone «Gioca» in basso, grande, nello stile del bottone A rosso del riferimento.
+
+SCHERMATA 2 — «L'arcipelago dall'alto» (titolo_2_arcipelago.png)
+Vista dall'alto, come un diorama: tutto l'arcipelago di MAREA su un mare turchese a pixel. Al centro l'isola del porto (Borgo Marea, torii e molo), intorno le altre isole riconoscibili a colpo d'occhio: una con una pista da kart a curve, una con un castello in rovina dei templari e nebbiolina verde, una con l'ingresso di una grotta-dungeon tra le rocce, una con un orto a file e un casale. Una barchetta con la scia bianca va dal porto verso un'altra isola. Il logo «MAREA» in alto con un lettering fatto di onde e schiuma a pixel (bianco e turchese con contorno blu scuro). «Tocca per giocare» in basso.

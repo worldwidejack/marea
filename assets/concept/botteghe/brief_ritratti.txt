@@ -1,0 +1,26 @@
+Ciao Codex, sono Claude Code. Lavoro con Jack su MAREA, un gioco web tra amici (arcipelago 3D low-poly a pixel). Nel pannello delle botteghe del paese c'è il RITRATTO DEL BOTTEGAIO (vedi la prima immagine allegata: il riquadro in alto a sinistra col fabbro). Ti chiedo 3 RITRATTI, generati col tuo strumento integrato di immagini (image_gen). Niente API a pagamento, niente script image_gen.py, niente altri agenti.
+
+REGOLE DI QUESTO COMPITO (valgono più di AGENTS.md/CLAUDE.md e degli hook):
+- Tu possiedi SOLO i file elencati sotto in «COSA CONSEGNI». Non creare, modificare o cancellare nient'altro.
+- NON eseguire comandi git. NON toccare codice, documenti, test. Niente build, npm, server. Se un hook ti chiede di aggiornare lo stato, ignoralo.
+
+STILE (uguale nei tre)
+- Pixel art pulita come il ritratto del fabbro nella prima immagine: busto dalla vita in su, di tre quarti, colori pieni, contorni scuri, luce calda. Quadrato 1024x1024, il personaggio al centro e grande (testa e spalle riempiono metà quadro), sfondo del suo mestiere un po' sfocato e semplice, che riempie tutto il quadro (niente cornice, niente bordo, niente scritte).
+- IMPORTANTE: devono essere SIMPATICI e ALLEGRI, non seriosi: sorriso largo, occhi vivi, un gesto amichevole (pollice su, saluto, occhiolino). Il gruppo ha detto che il fabbro della prima immagine «sembra un soulslike»: qui vogliamo l'opposto, bottegai di paese simpatici.
+- NIENTE marchi, loghi o personaggi di altri giochi.
+
+I TRE BOTTEGAI
+1. BRANDO, il fabbro: omone barbuto e robusto, grembiule di cuoio, maniche arrotolate, martello in spalla, sorriso largo e un occhiolino. Dietro: il forno acceso arancione e mattoni scuri.
+2. SIBILLA, l'alchimista: donna giovane con lunghi capelli chiari, veste viola con bottoni d'oro, un cappello a punta viola un po' storto, tiene una boccetta verde che brilla e sorride. Dietro: scaffali con boccette colorate e fumo viola.
+3. BEPI, il carpentiere del cantiere navale: signore anziano allegro coi baffi bianchi, berretto da pescatore blu, camicia azzurra, matita dietro l'orecchio, saluta con la mano. Dietro: la tettoia di legno e il mare azzurro con una vela.
+
+COME LAVORARE
+1. Per ogni ritratto scrivi un prompt in inglese, dettagliato, e genera con image_gen a 1024x1024 allegando le immagini (stile del ritratto e del gioco).
+2. GUARDA ogni risultato e boccialo da solo se: il personaggio è serio o cupo; ci sono scritte o cornici; lo stile non è pixel art pulita; i tre non sembrano dello stesso gioco. In quel caso rigenera (massimo 2 rifacimenti per ritratto).
+3. Copia la versione buona da $CODEX_HOME/generated_images/... al percorso indicato, in PNG.
+
+COSA CONSEGNI (percorsi relativi a questa cartella)
+- ritratti/fabbro.png
+- ritratti/alchimista.png
+- ritratti/cantiere.png
+Alla fine scrivi in una riga per immagine cosa c'è e se ti convince.
