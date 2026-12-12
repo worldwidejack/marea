@@ -120,7 +120,8 @@ export async function preparaCorsa(o: Opzioni): Promise<Corsa | undefined> {
       if (contro) {
         const rivale = verificaLucciole(giorno, contro.tocchi)!;
         const distacco = tempo(Math.abs(gara.tick - rivale));
-        if (contro.nome === 'Il tuo record') dove.textContent = gara.tick === rivale ? 'Record eguagliato' : gara.tick < rivale ? 'Migliorato di ' + distacco : 'A ' + distacco + ' dal tuo record';
+        if (contro.tocchi === link?.tocchi) dove.textContent = gara.tick === rivale ? 'Pari al centesimo!' : gara.tick < rivale ? 'Hai vinto per ' + distacco + '!' : 'Ti mancano ' + distacco + ' per il pari';
+        else if (contro.nome === 'Il tuo record') dove.textContent = gara.tick === rivale ? 'Record eguagliato' : gara.tick < rivale ? 'Migliorato di ' + distacco : 'A ' + distacco + ' dal tuo record';
         else dove.textContent = gara.tick === rivale ? 'Pari con ' + contro.nome : distacco + (gara.tick < rivale ? ' davanti a ' : ' dietro a ') + contro.nome;
       } else if (migliorato) dove.textContent = 'Nuovo record personale';
     }

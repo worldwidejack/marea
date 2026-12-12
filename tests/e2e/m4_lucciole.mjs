@@ -47,6 +47,9 @@ export default async function (ctx) {
     await ctx.waitState(q.page, (s) => s.lucciole?.fase === 'pronto', 30000);
     await q.page.keyboard.press('Space');
     await ctx.waitState(q.page, (s) => s.lucciole?.ombre === 1 && s.lucciole.tick > 0, 15000);
+    await q.page.evaluate(() => window.__game.test.luccioleFinoA(3000));
+    const esito = await q.page.locator('#mzLucciole .cartello small').first().textContent();
+    assert.ok(/^(Hai vinto|Pari al centesimo|Ti mancano)/.test(esito), esito);
     ctx.noErrors(q, 'link');
     await q.close();
   });
