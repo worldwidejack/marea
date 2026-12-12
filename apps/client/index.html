@@ -62,6 +62,28 @@
   #mzHome.carica .carico { display: block; }
   #mzHome .barra { height: 10px; margin-top: 6px; background: #2E1E14; border: 2px solid #F2A33A; box-shadow: 0 0 0 2px #2E1E14; }
   #mzHome .barra i { display: block; width: 0; height: 100%; background: #F5D547; }
+  #mzHome .marchio { position: absolute; left: 50%; top: max(4%,env(safe-area-inset-top)); transform: translateX(-50%) rotate(-4deg); color: #FDF2DA; text-align: center; font-size: min(29vw,20vh,188px); line-height: 1; font-weight: 900; letter-spacing: -.055em; -webkit-text-stroke: .055em #2E2118; paint-order: stroke fill; text-shadow: 0 .036em #D9AA45, 0 .062em #2E2118, 0 .076em #2E2118; }
+  #mzHome .marchio svg { position: absolute; left: -9%; width: 120%; bottom: -19%; filter: drop-shadow(0 3px #2E2118); }
+  #mzHome .bot { width: min(92vw,400px); gap: 12px; bottom: max(18px,env(safe-area-inset-bottom)); align-items: flex-start; }
+  #mzHome .gioca { font-size: 30px; letter-spacing: 0; width: auto; flex: 1; height: 57px; border-width: 3px; margin-top: 0; border-radius: 20px; box-shadow: 0 0 0 2px #2E2118,inset 0 -5px #8E2A24,0 4px 0 2px #2E2118; }
+  #mzHome .tondo { width: 68px; gap: 6px; }
+  #mzHome .tondo b { width: 50px; height: 50px; border-width: 2px; background: #0A4F63; box-shadow: 0 0 0 2px #2E2118,inset 0 -4px #163F73,0 3px 0 2px #2E2118; }
+  #mzHome .tondo span { font-size: 13px; letter-spacing: 0; }
+  #mzHome .sfida { position: absolute; display: flex; align-items: center; bottom: max(117px,calc(env(safe-area-inset-bottom) + 99px)); left: 50%; margin-left: max(-46vw,-200px); width: min(92vw,400px); height: 78px; color: #FDF2DA; border: 2px solid #F2CF72; border-radius: 16px; background: #0A4F63; box-shadow: 0 0 0 2px #2E2118, inset 0 -5px #163F73, 0 4px 0 2px #2E2118; padding: 0 15px 3px 85px; text-align: left; }
+  #mzHome .sfida[hidden], #mzHome.carica .sfida { display: none; }
+  #mzHome .sfida:disabled i { font-size:0; }
+  #mzHome .sfida:disabled i::after { content:'…'; font-size:24px; }
+  #mzHome .sfida canvas { position: absolute; bottom: 4px; left: 0; width: 88px; height: 102px; image-rendering: pixelated; }
+  #mzHome .sfida strong { font-size: clamp(18px,5.6vw,24px); display: block; line-height: 1.07; }
+  #mzHome .sfida small { font-size: 15px; font-weight: 700; color: #F2CF72; }
+  #mzHome .sfida i { position: absolute; right: 14px; font: 800 30px/1 'MzAlegreya'; color: #F2CF72; }
+  #mzHome .carico { bottom: max(118px,calc(env(safe-area-inset-bottom) + 104px)); }
+  #mzHome button:hover:not(:disabled) { border-color: #FDF2DA; }
+  @media (max-height: 480px) {
+    #mzHome .bot { bottom: 4px; }
+    #mzHome .sfida { height: 64px; bottom: 91px; }
+    #mzHome .sfida canvas { width: 72px; height: 83px; }
+  }
 </style>
 </head>
 <body>
@@ -70,11 +92,20 @@
   <div class="lato sx"></div><div class="lato dx"></div>
   <div class="q"><i class="mini"></i><i class="img"></i></div>
   <video class="video" muted loop playsinline aria-hidden="true"></video>
+  <div class="marchio">Marea<svg viewBox="0 0 320 88" aria-hidden="true">
+    <path d="M37 68 Q71 44 156 57 T289 47 Q259 81 158 68 T37 68Z" fill="#7FE3E0" stroke="#2E2118" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M46 63 Q96 43 159 56 T278 53 Q233 69 162 61 T46 63Z" fill="#FDF2DA"/>
+    <path d="M13 21h5v9h8v5h-8v10h-5V35H4v-5h9zM303 5h4v8h8v4h-8v8h-4v-8h-8v-4h8zM287 28h3v5h5v3h-5v5h-3v-5h-5v-3h5z" fill="#F2CF72"/>
+  </svg></div>
+  <button type="button" class="sfida" data-home="lucciole" disabled>
+    <canvas width="88" height="102" aria-hidden="true"></canvas>
+    <span><small>Sfida del giorno</small><strong>Corsa delle lucciole</strong></span><i aria-hidden="true">›</i>
+  </button>
   <div class="carico" aria-live="polite"><span>Carico… 0%</span><div class="barra"><i></i></div></div>
   <div class="bot">
-    <button type="button" class="tondo" data-home="impostazioni" disabled><b><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#23201F" d="M6 0h4v1h-4zM5 1h1v1h-1zM10 1h1v1h-1zM2 2h2v1h-2zM5 2h1v1h-1zM10 2h1v1h-1zM12 2h2v1h-2zM1 3h1v1h-1zM4 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM2 5h1v1h-1zM7 5h2v1h-2zM13 5h1v1h-1zM1 6h1v1h-1zM6 6h1v1h-1zM9 6h1v1h-1zM14 6h1v1h-1zM0 7h1v1h-1zM5 7h1v1h-1zM10 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM5 8h1v1h-1zM10 8h1v1h-1zM15 8h1v1h-1zM1 9h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM14 9h1v1h-1zM2 10h1v1h-1zM7 10h2v1h-2zM13 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM4 12h1v1h-1zM11 12h1v1h-1zM14 12h1v1h-1zM2 13h2v1h-2zM5 13h1v1h-1zM10 13h1v1h-1zM12 13h2v1h-2zM5 14h1v1h-1zM10 14h1v1h-1zM6 15h4v1h-4z"/><path fill="#E8E1D6" d="M6 1h4v1h-4zM6 2h1v1h-1zM9 2h1v1h-1zM2 3h2v1h-2zM5 3h6v1h-6zM12 3h2v1h-2zM2 4h12v1h-12zM3 5h4v1h-4zM9 5h4v1h-4zM2 6h4v1h-4zM10 6h4v1h-4zM1 7h4v1h-4zM11 7h4v1h-4zM1 8h4v1h-4zM11 8h4v1h-4zM2 9h4v1h-4zM10 9h4v1h-4zM3 10h4v1h-4zM9 10h4v1h-4zM2 11h12v1h-12zM2 12h2v1h-2zM5 12h6v1h-6zM12 12h2v1h-2zM6 13h1v1h-1zM9 13h1v1h-1zM6 14h4v1h-4z"/><path fill="#B9AFA3" d="M7 2h2v1h-2zM7 13h2v1h-2z"/></svg></b><span>IMPOSTAZIONI</span></button>
-    <button type="button" class="gioca" data-home="gioca">GIOCA</button>
-    <button type="button" class="tondo" data-home="crediti"><b><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#23201F" d="M1 2h6v1h-6zM9 2h6v1h-6zM0 3h1v1h-1zM7 3h2v1h-2zM15 3h1v1h-1zM0 4h1v1h-1zM7 4h2v1h-2zM15 4h1v1h-1zM0 5h1v1h-1zM7 5h2v1h-2zM15 5h1v1h-1zM0 6h1v1h-1zM7 6h2v1h-2zM15 6h1v1h-1zM0 7h1v1h-1zM7 7h2v1h-2zM15 7h1v1h-1zM0 8h1v1h-1zM7 8h2v1h-2zM15 8h1v1h-1zM0 9h1v1h-1zM7 9h2v1h-2zM15 9h1v1h-1zM0 10h1v1h-1zM7 10h2v1h-2zM15 10h1v1h-1zM0 11h1v1h-1zM7 11h2v1h-2zM15 11h1v1h-1zM0 12h16v1h-16zM0 13h1v1h-1zM15 13h1v1h-1zM0 14h16v1h-16z"/><path fill="#F4E3C1" d="M1 3h6v1h-6zM9 3h6v1h-6zM1 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM14 4h1v1h-1zM1 5h6v1h-6zM9 5h6v1h-6zM1 6h1v1h-1zM6 6h1v1h-1zM9 6h1v1h-1zM14 6h1v1h-1zM1 7h6v1h-6zM9 7h6v1h-6zM1 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM14 8h1v1h-1zM1 9h6v1h-6zM9 9h6v1h-6zM1 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM14 10h1v1h-1zM1 11h6v1h-6zM9 11h6v1h-6z"/><path fill="#B9AFA3" d="M2 4h4v1h-4zM10 4h4v1h-4zM2 6h4v1h-4zM10 6h4v1h-4zM2 8h4v1h-4zM10 8h4v1h-4zM2 10h4v1h-4zM10 10h4v1h-4z"/><path fill="#8E5A2B" d="M1 13h14v1h-14z"/></svg></b><span>CREDITI</span></button>
+    <button type="button" class="tondo" data-home="impostazioni" disabled><b><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#23201F" d="M6 0h4v1h-4zM5 1h1v1h-1zM10 1h1v1h-1zM2 2h2v1h-2zM5 2h1v1h-1zM10 2h1v1h-1zM12 2h2v1h-2zM1 3h1v1h-1zM4 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM1 4h1v1h-1zM14 4h1v1h-1zM2 5h1v1h-1zM7 5h2v1h-2zM13 5h1v1h-1zM1 6h1v1h-1zM6 6h1v1h-1zM9 6h1v1h-1zM14 6h1v1h-1zM0 7h1v1h-1zM5 7h1v1h-1zM10 7h1v1h-1zM15 7h1v1h-1zM0 8h1v1h-1zM5 8h1v1h-1zM10 8h1v1h-1zM15 8h1v1h-1zM1 9h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM14 9h1v1h-1zM2 10h1v1h-1zM7 10h2v1h-2zM13 10h1v1h-1zM1 11h1v1h-1zM14 11h1v1h-1zM1 12h1v1h-1zM4 12h1v1h-1zM11 12h1v1h-1zM14 12h1v1h-1zM2 13h2v1h-2zM5 13h1v1h-1zM10 13h1v1h-1zM12 13h2v1h-2zM5 14h1v1h-1zM10 14h1v1h-1zM6 15h4v1h-4z"/><path fill="#E8E1D6" d="M6 1h4v1h-4zM6 2h1v1h-1zM9 2h1v1h-1zM2 3h2v1h-2zM5 3h6v1h-6zM12 3h2v1h-2zM2 4h12v1h-12zM3 5h4v1h-4zM9 5h4v1h-4zM2 6h4v1h-4zM10 6h4v1h-4zM1 7h4v1h-4zM11 7h4v1h-4zM1 8h4v1h-4zM11 8h4v1h-4zM2 9h4v1h-4zM10 9h4v1h-4zM3 10h4v1h-4zM9 10h4v1h-4zM2 11h12v1h-12zM2 12h2v1h-2zM5 12h6v1h-6zM12 12h2v1h-2zM6 13h1v1h-1zM9 13h1v1h-1zM6 14h4v1h-4z"/><path fill="#B9AFA3" d="M7 2h2v1h-2zM7 13h2v1h-2z"/></svg></b><span>Impostazioni</span></button>
+    <button type="button" class="gioca" data-home="gioca">Gioca</button>
+    <button type="button" class="tondo" data-home="crediti"><b><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#23201F" d="M1 2h6v1h-6zM9 2h6v1h-6zM0 3h1v1h-1zM7 3h2v1h-2zM15 3h1v1h-1zM0 4h1v1h-1zM7 4h2v1h-2zM15 4h1v1h-1zM0 5h1v1h-1zM7 5h2v1h-2zM15 5h1v1h-1zM0 6h1v1h-1zM7 6h2v1h-2zM15 6h1v1h-1zM0 7h1v1h-1zM7 7h2v1h-2zM15 7h1v1h-1zM0 8h1v1h-1zM7 8h2v1h-2zM15 8h1v1h-1zM0 9h1v1h-1zM7 9h2v1h-2zM15 9h1v1h-1zM0 10h1v1h-1zM7 10h2v1h-2zM15 10h1v1h-1zM0 11h1v1h-1zM7 11h2v1h-2zM15 11h1v1h-1zM0 12h16v1h-16zM0 13h1v1h-1zM15 13h1v1h-1zM0 14h16v1h-16z"/><path fill="#F4E3C1" d="M1 3h6v1h-6zM9 3h6v1h-6zM1 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM14 4h1v1h-1zM1 5h6v1h-6zM9 5h6v1h-6zM1 6h1v1h-1zM6 6h1v1h-1zM9 6h1v1h-1zM14 6h1v1h-1zM1 7h6v1h-6zM9 7h6v1h-6zM1 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM14 8h1v1h-1zM1 9h6v1h-6zM9 9h6v1h-6zM1 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM14 10h1v1h-1zM1 11h6v1h-6zM9 11h6v1h-6z"/><path fill="#B9AFA3" d="M2 4h4v1h-4zM10 4h4v1h-4zM2 6h4v1h-4zM10 6h4v1h-4zM2 8h4v1h-4zM10 8h4v1h-4zM2 10h4v1h-4zM10 10h4v1h-4z"/><path fill="#8E5A2B" d="M1 13h14v1h-14z"/></svg></b><span>Crediti</span></button>
   </div>
 </div><div id="perf"></div><div id="toast"></div></div>
 <!-- la home si salta come in flags.ts (FLAGS.home): test senza ?home=1, banchi, gara tra amici; e una volta sola dopo il modulo dell'invito (ui/entra.ts) -->
@@ -85,7 +116,7 @@
   // niente controllo su prefers-reduced-motion: su molti PC Windows è acceso (animazioni di sistema spente) e la home restava ferma;
   // il video è muto, lento e senza lampi
   if (!video) return;
-  var verticale = matchMedia('(orientation: portrait) and (pointer: coarse)');
+  var verticale = matchMedia('(orientation: portrait)');
   function scegli() {
     if (!home.isConnected) return;
     video.classList.remove('pronto');

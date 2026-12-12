@@ -36,16 +36,24 @@ async function prendi(nome: string): Promise<Atlante> {
   };
 }
 
-const pronti = new Map<string, Atlante>(), attesi = new Map<string, Promise<void>>();
+const pronti = new Map<string, Atlante>(), attesi = new Map<string, Promise<Atlante>>();
+export function caricaAtlante(nome: string): Promise<Atlante> {
+  const gia = pronti.get(nome);
+  if (gia) return Promise.resolve(gia);
+  const p = attesi.get(nome);
+  if (p) return p;
+  const carico = prendi(nome).then((x) => { pronti.set(nome, x); attesi.delete(nome); return x; });
+  attesi.set(nome, carico);
+  void carico.catch((e: unknown) => {
+    console.warn('[marea]', e);
+    setTimeout(() => attesi.delete(nome), 10_000);
+  });
+  return carico;
+}
 /** L'atlante se è già qui; se no lo chiede e intanto undefined. Se non arriva, si riprova dopo un po'. */
 export function atlante(nome: string): Atlante | undefined {
   const a = pronti.get(nome);
-  if (!a && !attesi.has(nome)) {
-    attesi.set(nome, prendi(nome).then((x) => { pronti.set(nome, x); attesi.delete(nome); }, (e: unknown) => {
-      console.warn('[marea]', e);
-      setTimeout(() => attesi.delete(nome), 10_000);
-    }));
-  }
+  if (!a && !attesi.has(nome)) void caricaAtlante(nome);
   return a;
 }
 /** Libera la memoria video degli atlanti il cui nome comincia così (le immagini restano: se servono tornano su da sole). */

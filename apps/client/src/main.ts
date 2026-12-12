@@ -253,7 +253,11 @@ async function boot(): Promise<void> {
     puo: () => !reg.aperto(['gioco']),
     prima: () => { reg.chiudi(); mappa?.close(); impostazioni.close(); },
   });
-  allegro = createHudAllegro({ root, net: world.net, loader, gl: renderer.gl, look: me?.look ?? null, nome: me?.nome ?? '' });
+  allegro = createHudAllegro({ root, net: world.net, loader, gl: renderer.gl, look: me?.look ?? null, nome: me?.nome ?? '', sprite: () => impostazioni.value.sprite });
+  let gara: import('./game/lucciole.ts').Corsa | undefined;
+  if (home.aperta()) void import('./game/lucciole.ts').then(async (m) => {
+    gara = await m.preparaCorsa({ root, world, renderer, vis: vis.get, api: net, me: me?.id ?? '', home, porto });
+  }).catch((e: unknown) => { console.warn('[marea] lucciole', e); document.querySelector('[data-home=lucciole]')?.remove(); });
 
   // ——— il ciclo: passi fissi a 60 Hz, poi la resa ———
   const FERMO: Frame = { mx: 0, my: 0, a: false, b: false }; // in modalità foto l'avatar sta fermo (il mondo no)
@@ -275,6 +279,7 @@ async function boot(): Promise<void> {
   const frame = (now: number) => {
     if (dif?.aperta) { last = now; requestAnimationFrame(frame); return; } // il gioco della Difesa è aperto sopra: il mondo sta fermo e non si disegna
     const dt = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now; acc += dt; t += dt; // il primo rAF può avere un orario prima di performance.now() qui sopra
+    if (gara?.attiva()) { acc = 0; gara.frame(now, dt, t); hud.setPerf(renderer.stats()); requestAnimationFrame(frame); return; }
     let passi = 0;
     while (acc >= DT && passi < 5) {
       const f0 = input.sample(), f = foto.isOpen() ? FERMO : f0;

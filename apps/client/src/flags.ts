@@ -38,3 +38,4 @@ function read(): Flags {
   };
 }
 export const FLAGS: Readonly<Flags> = Object.freeze(read());
+export const SFIDA = new URLSearchParams(location.search).get('lucciole')?.slice(0, 100) ?? '';

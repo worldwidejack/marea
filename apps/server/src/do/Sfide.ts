@@ -24,6 +24,7 @@ import { migliora } from '@marea/sim/adrenalina/classifica.ts';
 import { classificaDiscese, creaTabellaDiscese, fantasmaDiscesa, scriviDiscesa } from './disceseStore.ts';
 import { CON_CLASSIFICA, migliora as migliorato, ordina, posto, vetrina } from '@marea/sim/economy/classifica.ts';
 import { giornoDi } from '@marea/sim/economy/missioni.ts';
+import { giornoLucciole, verificaLucciole } from '@marea/sim/lucciole.ts';
 import { creaTabellaPunteggi, leggiPunteggi, potaPunteggi, scriviPunteggio } from './punteggiStore.ts';
 import type { Env } from '../env.ts';
 import { json } from '../http.ts';
@@ -66,6 +67,7 @@ export class Sfide extends DurableObject<Env> {
         if (req.method === 'GET' && act === 'feed') return json({ rows: leggiFeed(sql, me), nonLetti: nonLetti(sql, me) });
         if (req.method === 'GET' && act === 'record') return json({ tab: recordDi(leggiTabellone(sql), now) });
         if (req.method === 'GET' && act === 'collezione') return json({ collezione: leggiCollezione(sql) });
+        if (act === 'lucciole' && (req.method === 'GET' || req.method === 'POST')) return this.lucciole(me, now, req.method === 'POST' ? body : undefined);
         if (req.method === 'GET' && act === 'classifica') {
           const mg = url.searchParams.get('minigame') ?? '';
           return CON_CLASSIFICA.includes(mg) ? json(this.vistaClassifica(me, mg, now)) : json({ error: 'Questo gioco non ha la classifica' }, 400);
@@ -105,6 +107,28 @@ export class Sfide extends DurableObject<Env> {
   }
 
   // ---------- Porto tra amici ----------
+  /** Una sola classifica in memoria persistente, col replay del giro migliore di ognuno. La prima richiesta del giorno la azzera. */
+  private lucciole(me: string, now: number, corsa?: Record<string, unknown>): Response {
+    const giorno = giornoLucciole(now), kv = this.ctx.storage.kv;
+    if (corsa && !Number.isSafeInteger(corsa['giorno'])) return json({ error: 'Giorno della corsa non valido' }, 400);
+    const prima = kv.get<{ giorno: number; righe: { id: string; tick: number; tocchi: number[] }[] }>('lucciole');
+    // Una richiesta arrivata in ritardo a mezzanotte non può cancellare i giri del giorno nuovo.
+    if ((prima && prima.giorno > giorno) || (corsa && corsa['giorno'] !== giorno)) return json({ error: 'Il percorso è cambiato. Riprova sul giro di oggi.' }, 409);
+    const righe = prima?.giorno === giorno ? prima.righe : [];
+    if (corsa) {
+      const tocchi = corsa['tocchi'], tick = verificaLucciole(giorno, tocchi);
+      if (tick === null) return json({ error: 'Tocchi della corsa non validi' }, 400);
+      const i = righe.findIndex((r) => r.id === me);
+      if (i < 0 || tick < righe[i]!.tick) {
+        if (i >= 0) righe.splice(i, 1);
+        righe.push({ id: me, tick, tocchi: tocchi as number[] });
+        righe.sort((a, b) => a.tick - b.tick); // a pari tempo resta davanti chi lo ha fatto prima
+        kv.put('lucciole', { giorno, righe });
+      }
+    } else if (prima && prima.giorno < giorno) kv.put('lucciole', { giorno, righe });
+    return json({ giorno, righe });
+  }
+
   /** Partita da solo verificata dal DO del lotto: se è un record entra nel tabellone; chi perde il record di sempre lo legge nel feed. */
   private record(me: string, body: Record<string, unknown>, now: number): Response {
     const mg = body['minigame'], score = body['score'], medal = body['medal'] ?? null;
