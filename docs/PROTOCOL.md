@@ -25,6 +25,8 @@ Tutte le rotte stanno in `apps/server/src/worker.ts`, una dopo l'altra (`grep -n
 ## 5. Input log compresso (`PackedInputs`)
 Array di run-length `[[ticks, mx, my, a, b], …]` con `mx, my` quantizzati a 1/32, `a` 0/1, `b` 0/1/2 (2 = `b` con `c`, «dall'altra parte»). Il server controlla la forma con `isPackedInputs` e rigioca con `replay(minigioco, seed, difficoltà, inputs)` di `packages/sim/src/replay.ts`. Una Regata da 60 s pesa meno di 4 KB.
 
+Per la corsa delle lucciole basta registrare i tick dei tocchi. `GET /api/lucciole` restituisce la classifica di oggi (giorno UTC del server) con i tocchi per riprodurre le scie. `POST /api/lucciole` riceve `{giorno, tocchi}` e restituisce la classifica aggiornata. Il DO `Sfide` rigioca il giro e conserva il tempo migliore di ciascuno, a parità in ordine di arrivo. Un giro di un altro giorno riceve 409. La corsa non modifica il lotto.
+
 ## 6. Errori
 Sempre `{ error: string }` in italiano con lo status HTTP giusto: 400 richiesta rotta, 401 token, 403 non tuo, 404, 409 conflitto (per esempio monete che non bastano), 413 troppo grande, 429 troppi messaggi, 500 interno (mai il dettaglio tecnico al client).
 

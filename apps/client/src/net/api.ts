@@ -3,7 +3,7 @@
 // Orologio: ogni risposta porta l'ora del server (`now` o `LotState.nowMs`); serverNow() la proietta con l'orologio locale
 // SOLO per animare i conti alla rovescia. L'economia la decide il server.
 import type { LotState, Mancanza, Medal, PackedInputs, Riepilogo } from '@marea/sim';
-import type { BarcaLook, CollezioneRiga, Fantasma, FeedItem, Look, Me, PersonaVista, RecordRiga, Rientro, RispostaClassifica } from '@marea/protocol';
+import type { BarcaLook, ClassificaLucciole, CollezioneRiga, Fantasma, FeedItem, Look, Me, PersonaVista, RecordRiga, Rientro, RispostaClassifica } from '@marea/protocol';
 import type { HeroState, RpgAction, RunHero, RunResult } from '@marea/sim/rpg/types.ts';
 import type { DungeonAzioni, PackedDungeon } from '@marea/sim/dungeon/types.ts';
 import type { TAzioni, TRisultato } from '@marea/sim/templari/types.ts';
@@ -106,6 +106,8 @@ export type Api = {
   // ---- Porto tra amici ----
   /** Tabellone dei record: una riga per minigioco da solo. */
   record(): Promise<RecordRiga[]>;
+  /** Classifica del giorno con le scie. Passando i tocchi il server rigioca il giro prima di rispondere. */
+  lucciole(corsa?: { giorno: number; tocchi: number[] }): Promise<ClassificaLucciole>;
   /** La classifica a punti di un minigioco (Fuga dalla lava): null = non risponde. */
   classifica(minigame: string): Promise<RispostaClassifica | null>;
   /** La classifica dei collezionisti (#457): chi ha consegnato più pesci e insetti al mobiliere, tra chi ha un'isola. */
@@ -254,6 +256,11 @@ export function createApi(o: { token: string; base?: string; timeoutMs?: number;
       const d = await call('GET', '/api/record');
       const list = isObj(d) && Array.isArray(d['voci']) ? d['voci'] : [];
       return (list as unknown[]).filter((x): x is RecordRiga => isObj(x) && typeof x['minigame'] === 'string');
+    },
+    async lucciole(corsa) {
+      const d = await call(corsa ? 'POST' : 'GET', '/api/lucciole', corsa);
+      if (!isObj(d) || !Number.isInteger(d['giorno']) || !Array.isArray(d['righe'])) throw new ApiError(500, 'Classifica non disponibile');
+      return d as unknown as ClassificaLucciole;
     },
     async classifica(minigame) {
       try {

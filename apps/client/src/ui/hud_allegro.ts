@@ -15,7 +15,7 @@ import { topButton } from './topbar.ts';
 
 export type HudAllegro = { setLook(look: Look | null): void; update(): void; chiudi(): void; isOpen(): boolean };
 
-export function createHudAllegro(o: { root: HTMLElement; net: NetClient; loader: Loader; gl: WebGLRenderer; look: Look | null; nome: string }): HudAllegro {
+export function createHudAllegro(o: { root: HTMLElement; net: NetClient; loader: Loader; gl: WebGLRenderer; look: Look | null; nome: string; sprite(): boolean }): HudAllegro {
   injectAllegro();
   let look = o.look, url = '';
   const ritratti = (): Promise<typeof import('./ritratto_avatar.ts')> => import('./ritratto_avatar.ts');
@@ -37,15 +37,20 @@ export function createHudAllegro(o: { root: HTMLElement; net: NetClient; loader:
   // il ritratto vero (ui/ritratto_avatar.ts, col renderer del gioco) si fa una volta per look, 8 s dopo l'avvio quando il browser
   // respira, e si tiene in localStorage; intanto il bottone mostra la testa disegnata coi colori del look
   const CHIAVE = 'mz-ritratto:eroe:'; // «eroe»: il protagonista nuovo, i ritratti salvati prima hanno la faccia vecchia
+  let pixel = o.sprite();
   const disegna = () => {
     const l = look;
     btn.el.style.setProperty('--mz-testa', testaSvg(l));
+    if (pixel) {
+      void import('../sprite/viaggiatore.ts').then((m) => m.volto()).then((u) => { if (pixel) mostra(u); }).catch(() => {});
+      return;
+    }
     if (!l) { mostra(''); return; }
     const k = CHIAVE + JSON.stringify(l);
     try { const u = localStorage.getItem(k); if (u) { mostra(u); return; } } catch { /* storage bloccato: si rifà */ }
     mostra('');
     const via = () => void ritratti().then((m) => m.ritrattoAvatar(l, o.loader, o.gl)).then((u) => {
-      if (look !== l || !u) return;
+      if (pixel || look !== l || !u) return;
       mostra(u);
       try { for (const x of Object.keys(localStorage)) if (x.startsWith('mz-ritratto:')) localStorage.removeItem(x); localStorage.setItem(k, u); } catch { /* pieno o bloccato: pazienza */ }
     }).catch(() => {});
@@ -80,7 +85,7 @@ export function createHudAllegro(o: { root: HTMLElement; net: NetClient; loader:
 
   return {
     setLook(l) { if (JSON.stringify(l) === JSON.stringify(look)) return; look = l; disegna(); },
-    update() { const c = document.getElementById('compass'); flag.classList.toggle('on', !!c?.classList.contains('open')); },
+    update() { if (pixel !== o.sprite()) { pixel = !pixel; disegna(); } const c = document.getElementById('compass'); flag.classList.toggle('on', !!c?.classList.contains('open')); },
     chiudi,
     isOpen: () => !!menu?.isOpen(),
   };
