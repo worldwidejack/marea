@@ -4,7 +4,7 @@ import { DIARIO } from '@marea/content/diario.ts';
 import type { RecordVoce } from '@marea/sim/economy/record.ts';
 import { CON_CLASSIFICA } from '@marea/sim/economy/classifica.ts';
 import type { VocePunteggio } from '@marea/sim/economy/classifica.ts';
-import type { RispostaClassifica, RispostaCollezione, RispostaRecord } from '@marea/protocol';
+import type { ClassificaLucciole, RispostaClassifica, RispostaCollezione, RispostaRecord } from '@marea/protocol';
 import type { Env } from './env.ts';
 import { elencoPersone } from './db.ts';
 import { json } from './http.ts';
@@ -40,6 +40,14 @@ export async function classificaConNomi(env: Env, sfide: Sfide, minigame: string
   const r = await sfide('classifica?minigame=' + encodeURIComponent(minigame));
   if (!r.ok) return r;
   return json(await classificaCoiNomi(env, (await r.json()) as ClassificaGrezza));
+}
+/** I nomi sono quelli di oggi anche se un amico si è rinominato dopo la corsa. */
+export async function luccioleConNomi(env: Env, sfide: Sfide, corsa?: Record<string, unknown>): Promise<Response> {
+  const r = await sfide('lucciole', corsa);
+  if (!r.ok) return r;
+  const { giorno, righe } = await r.json() as { giorno: number; righe: Omit<ClassificaLucciole['righe'][number], 'nome'>[] };
+  const { nomeDi } = await nomi(env);
+  return json({ giorno, righe: righe.map((v) => ({ ...v, nome: nomeDi(v.id) })) } satisfies ClassificaLucciole);
 }
 /** I collezionisti (GET /api/collezione): chi ha consegnato più pesci e insetti al mobiliere, tra chi ha un'isola. */
 export async function collezioneConNomi(env: Env, sfide: Sfide): Promise<Response> {

@@ -4,7 +4,7 @@
 > I numeri veri stanno nei JSON di `packages/content/src/`: qui ci sono solo quelli che servono a capire il gioco.
 
 ## 0. In tre righe
-Un arcipelago 3D low-poly in stile pixel art, condiviso tra un gruppo di amici, nel browser, da un link, anche dal telefono. Si vive a **Borgo Marea**, la città del Porto: una casa da arredare, negozi e botteghe con le vetrine che cambiano ogni giorno. Le **monete**, l'unica valuta, si vincono nei minigiochi e nelle **isole a tema**, ognuna con un format intero (Corse, Templari, Dungeon, Adrenalina, Arena, Difesa), e si spendono nel Borgo.
+Un arcipelago 3D low-poly in pixel art fra amici, da un link anche sul telefono. A **Borgo Marea** hai una casa da arredare e vetrine nuove ogni giorno. Le **monete**, unica valuta, si vincono nei minigiochi e sulle isole a tema (Corse, Templari, Dungeon, Adrenalina, Arena, Difesa) e si spendono nel Borgo.
 
 ## 1. Pilastri (ogni scelta si misura su questi)
 1. **Un format, un'isola intera** (`VISIONE.md` §0): niente minigiochi piccoli e scollegati. Ogni format ha la sua isola, con più mappe, livelli e modalità, e si lega al resto con lore, progressione e oggetti condivisi.
@@ -15,7 +15,7 @@ Un arcipelago 3D low-poly in stile pixel art, condiviso tra un gruppo di amici, 
 Riferimenti: ogni format prende da un gioco di grande successo (Mario Kart e Diddy Kong Racing, Call of Duty Zombies, Skyrim, Plants vs Zombies, Brawl Stars: `VISIONE.md` §3 e i documenti delle modalità); la casa e il Borgo da Animal Crossing. Anti-riferimenti: niente grinding, niente PvP distruttivo nel mondo, mai soldi veri.
 
 ## 2. Un giorno a MAREA (il rientro: 2-10 minuti, 1-2 volte al giorno)
-1. **Entri** dal tuo link: prima la schermata iniziale (il disegno del Porto al tramonto, GIOCA · IMPOSTAZIONI · CREDITI) mentre il mondo carica dietro, poi GIOCA e sei a Borgo Marea, davanti alla porta di casa.
+1. **Entri** dal tuo link sul Porto al tramonto. Mentre il mondo carica puoi aprire Impostazioni e Crediti. Con Gioca sei davanti a casa. La **Corsa delle lucciole** si apre anche da ospite (§6).
 2. Se mancavi da un po' (`rientro.json`), la cartolina **«Mentre eri via»** dice da quanto mancavi, chi ha firmato il tuo libro degli ospiti, le novità della campanella e le missioni nuove della Bacheca. L'assenza la misura il server.
 3. **Il giro del Borgo**: a mezzanotte (ora di Roma, uguale per tutti) sono cambiate le vetrine del negozio dei mobili e delle botteghe; c'è un bottino seppellito da trovare con la pala, ci sono insetti da prendere col retino e pesci da pescare con la canna, e i paesani hanno favori da chiedere. Alla Bacheca del Porto, 3 missioni al giorno.
 4. **In barca** verso un'isola a tema o un minigioco: medaglie e monete, con un tetto al giorno (§5).
@@ -53,7 +53,7 @@ Sotto le isole c'è il **Mondo Sotterraneo**, coi dungeon (§12, `RPG.md`); sull
 - **Tolti** (il codice sta nei tag `archivio/spenti-*`): il giardino dietro la casa con gli edifici che producevano Legno e Pietra, le sfide con posta (§7), il Faro comune, i traguardi e i titoli.
 
 ## 4. Chi sei: l'avatar
-L'**avatar** (`protagonista` in `avatar.json`, Riccardo, 3 nov 2026; non è il protagonista a sprite dell'Atelier): il ragazzo con fascia rossa, cicatrice a X e borsa a tracolla; disegno di Riccardo, 3D di Meshy (`chr_eroe`, 3.000 triangoli, 1,62 m). **Una texture sola**, niente tinte: ci si veste con le **skin**, altre texture con le stesse UV (`tools/meshy/`), voci di `avatar.json` `abiti` col campo `skin`, vendute dal Mercante. `chr_base` (27 vestiti `abt_<id>`) resta per Gente del Porto e bottegai. I **cappelli** sono modelli (`cap_<id>`): 27, 3 gratis (nessuno, paglia, berretto), gli altri uno per uno dal Mercante; si indossano dalla **Borsa**. Il **Casco** (105 monete) serve per la funivia dell'Adrenalina, la **Lanterna in testa** per il Vulcano. 8 emote al posto della chat (§8). Animazioni: respiro e sguardi da fermo, camminata, corsa, seduto e remata. **Schiva (V)**: roll gratuito nel mondo; nei dungeon costa stamina (`RPG.md` §4).
+Il **protagonista** del Borgo e dell'Arena è lo sprite PixelLab a 8 direzioni, con camicia di lino e zaino. Lo vedi anche nel ritratto, nel titolo e nella corsa. L'opzione 3D conserva il ragazzo di Riccardo con fascia rossa, cicatrice a X e tracolla (Meshy, `chr_eroe`, 3.000 triangoli, 1,62 m). Le skin del Mercante cambiano la texture 3D (stesse UV, `avatar.json`, campo `skin`). Paesani e bottegai usano `chr_base` (27 vestiti). Dei 27 **cappelli** della Borsa sono gratis nessuno, paglia e berretto. Gli altri si comprano dal Mercante. Casco (105 monete) per la funivia, Lanterna in testa per il Vulcano. 8 emote (§8), respiro e sguardi, camminata, corsa, seduta e remata. Schiva (V) gratis nel mondo, costa stamina nei dungeon (`RPG.md` §4).
 
 ## 5. Economia
 **Una valuta sola: le monete** (Jack e gli amici, 18 ott 2026, #414, VISIONE §2). Si vincono nei minigiochi e nei format, si trovano nei dungeon, si spendono nelle botteghe e dai negozi del Borgo e del Porto. Legno, Pietra e Perle non ci sono più: i salvataggi di prima si convertono (sotto). Nell'HUD un contatore solo. Numeri in `balance.json` (`monete`, `solo`), nei json dei format e nei cataloghi; la taratura si verifica con `economy_30days.test.ts` (tre archetipi, sotto).
@@ -106,9 +106,15 @@ I livelli si comprano subito, uno alla volta, dal bottegaio (niente cantieri né
 - **Faro comune: tolto** (VISIONE §2; il codice di prima sta nel tag `archivio/spenti-faro`). Sullo scoglio resta il Grande Faro come scenografia, acceso, col fascio che gira di notte.
 
 ## 6. Minigiochi
+### Sfida dal titolo
+| Gioco | Regole | Record | Numeri |
+|---|---|---|---|
+| **Corsa delle lucciole** | 3 giri del Borgo nei due sensi, uno al giorno (UTC). Tocca o premi Spazio per scattare su 12 luci. | Tempo più basso, 2 scie, link condivisibile. Classifica per chi ha un account, nessun premio. | `lucciole.json`, [regole e piste](LUCCIOLE.md) |
+
+### Prove nel mondo
 **Formato comune** (in `packages/sim/src/minigames/`): modulo puro e deterministico, 60 Hz, `create({seed, difficulty})`, `step(state, input)`, `result(state)`, `autopilot`. Stesso seed = stessa partita, sempre. Il punteggio è **sempre «più alto vince»**; i dettagli (tempo, combo) stanno in `result().detail`.
 
-**Ogni minigioco ha il suo posto** su un'isola (ogni isola ha giochi diversi): la Regata parte dal molo della Laguna. Nel mondo una boa grande con il cartello «REGATA» che si vede da lontano, nella bussola una riga con la distanza; vicino compare **GIOCA** (A). La Regata fa eccezione (8 ott 2026, Riccardo): la boa del via sta accanto al molo della Laguna, dove **A attracca e fa scendere a terra** (sull'anello della Laguna ci sono i dungeon dell'Epopea, `RPG.md`); la gara parte **solo dalla barca**, col bottone **GIOCA · REGATA** o il tasto **R**. Si gioca da soli quando si vuole: il seed lo dà il server, che rigioca gli input e paga il premio (§5).
+**Ogni minigioco ha il suo posto**. Nel mondo la boa col cartello si vede da lontano e la bussola indica la distanza. Vicino compare Gioca (A). La Regata fa eccezione al molo della Laguna, dove A attracca per i dungeon dell'Epopea (`RPG.md`). Si parte dalla barca con Gioca · Regata o R. Per le prove in solitaria il server dà il seed, rigioca gli input e paga il premio (§5).
 
 **Regata** — gara in barca a tempo tra 5 boe fisse nella laguna del Porto, con raffiche di vento da seed che spingono di lato. Riusa barca, mondo e camera. Tempo massimo 120 s; `score = max(0, 12000 − floor(ms/10))`. Medaglie relative al pilota di riferimento con le stesse raffiche: oro ≤ 1,04×, argento ≤ 1,3×, bronzo ≤ 2,0× (giro di ~167 m). Le boe si passano in ordine, la prossima è evidenziata. Controllo: joystick per virare, A per accelerare.
 

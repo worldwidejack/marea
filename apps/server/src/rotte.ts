@@ -12,7 +12,7 @@ import { toFeedItem } from './feed.ts';
 import type { FeedRow } from './feed.ts';
 import { json } from './http.ts';
 import { avvisaZona, avvisaZonaNome, conSalvato, hatId, sincIndossa, validaLook } from './look.ts';
-import { classificaConNomi, collezioneConNomi, recordConNomi, segnaCollezioneDa, segnaRecordDa } from './porto_amici.ts';
+import { classificaConNomi, collezioneConNomi, luccioleConNomi, recordConNomi, segnaCollezioneDa, segnaRecordDa } from './porto_amici.ts';
 import { disceseConNomi, giocaSolo } from './adrenalina.ts';
 
 const MAX_BODY = 4096;
@@ -225,6 +225,8 @@ const ROTTE: readonly Rotta[] = [
   { m: 'GET', via: /^\/api\/adrenalina\/(discese|fantasma)$/, fa: (c, _b, x) => disceseConNomi(x[1] as 'discese' | 'fantasma', c.url.searchParams.get('pista') ?? '', c.env, c.sfide) },
   // Porto tra amici: tabellone dei record e collezionisti coi nomi; le buche della pala del Borgo (stato nel DO Sfide)
   { m: 'GET', via: '/api/record', fa: (c) => recordConNomi(c.env, c.sfide) },
+  { m: 'GET', via: '/api/lucciole', fa: (c) => luccioleConNomi(c.env, c.sfide) },
+  { m: 'POST', via: '/api/lucciole', fa: (c, b) => luccioleConNomi(c.env, c.sfide, scegli(b, ['giorno', 'tocchi'])) },
   { m: 'GET', via: '/api/collezione', fa: (c) => collezioneConNomi(c.env, c.sfide) },
   { m: 'GET', via: '/api/classifica', fa: (c) => classificaConNomi(c.env, c.sfide, c.url.searchParams.get('minigame') ?? '') },
   { m: 'GET', via: '/api/borgo/buche', fa: (c) => c.sfide('buche') },

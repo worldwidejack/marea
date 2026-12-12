@@ -19,6 +19,8 @@ export type RecordVista = { chi: string; nome: string; score: number; medal: Med
 export type RecordRiga = { minigame: string; nome: string; oggi: RecordVista | null; sempre: RecordVista | null };
 /** GET /api/record: per minigioco il migliore di oggi e di sempre tra gli amici. */
 export type RispostaRecord = { voci: RecordRiga[] };
+/** GET e POST /api/lucciole: i giri migliori di oggi con i tocchi per correre contro le scie. */
+export type ClassificaLucciole = { giorno: number; righe: { id: string; nome: string; tick: number; tocchi: number[] }[] };
 /** Una riga della classifica a punti di un minigioco (Fuga dalla lava): il miglior punteggio di una persona. */
 export type RigaPunteggio = { chi: string; nome: string; score: number; detail: Record<string, number>; quando: number };
 /** Le prime righe (più la tua, se sei più giù), il tuo posto (0 = non ancora in classifica) e quanti ci sono. */
